@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+.audit-page{--ink:#17283d;--muted:#738398;--line:#e6edf3;--teal:#087f83;--navy:#10263d;color:var(--ink);font-family:'DM Sans',sans-serif;padding:28px;max-width:1600px;margin:auto}
+.audit-hero{background:linear-gradient(115deg,#10263d 0%,#173b52 62%,#087f83 130%);color:#fff;border-radius:22px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 16px 42px #18334b20}
+.audit-hero h1{font:800 clamp(27px,3vw,38px) 'Manrope',sans-serif;margin:9px 0}.audit-hero p{margin:0;color:#d2e1e8}.audit-eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:700;color:#0a8587;display:flex;align-items:center;gap:7px}.audit-hero .audit-eyebrow{color:#a5d9d7}
+.audit-button{border:1px solid #dce5ec;background:#fff;color:#244057;border-radius:10px;padding:10px 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 12px 'DM Sans';cursor:pointer;white-space:nowrap}.audit-button:hover{border-color:#0b8b8c;color:#087f83}.audit-button:disabled{opacity:.5;cursor:not-allowed}.audit-button-light{background:#ffffff16;border-color:#ffffff50;color:#fff}.audit-button-light:hover{background:#fff;color:#17364b}
+.audit-alert,.audit-notice{margin:16px 0;padding:13px 16px;border-radius:11px;display:flex;gap:10px;align-items:center;font-size:13px}.audit-alert{background:#fff1ef;color:#a23b35;border:1px solid #f4d2ce}.audit-notice{background:#eaf8f5;color:#08765f;border:1px solid #c8e9df}
+.audit-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}.audit-metrics article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;display:grid;gap:7px;box-shadow:0 5px 18px #193c5008}.audit-metrics article>span{width:34px;height:34px;border-radius:10px;background:#e9f5f4;color:#087f83;display:grid;place-items:center}.audit-metrics svg{width:18px}.audit-metrics small{color:var(--muted);font-size:12px}.audit-metrics strong{font:800 28px 'Manrope'}.audit-metrics em{font-style:normal;font-size:11px;color:#98a5b2}
+.audit-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;margin:17px 0;box-shadow:0 6px 24px #18334b08}.audit-section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px}.audit-section-head h2{font:750 20px 'Manrope';margin:5px 0}.audit-section-head p{font-size:12px;color:var(--muted);margin:0}.audit-toolbar{display:flex;gap:10px;margin:15px 0}.audit-search{border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:9px;padding:0 12px;flex:1;color:#8b9bad}.audit-search input{border:0;outline:0;padding:11px 0;width:100%;font:13px 'DM Sans';color:var(--ink)}.audit-toolbar select{border:1px solid var(--line);border-radius:10px;padding:0 12px;color:#385168;background:#fff;font:12px 'DM Sans'}
+.audit-table-wrap{overflow-x:auto}.audit-table{width:100%;border-collapse:collapse;text-align:left;min-width:700px}.audit-table th{background:#f6f9fb;color:#8292a3;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:12px}.audit-table td{padding:13px 12px;border-bottom:1px solid #edf1f5;font-size:12px}.audit-table td b{font-size:12px;color:#244057}.audit-table td small,.audit-review-copy small,.audit-hidden-row small{display:block;color:#8b9aaa;font-size:10px;margin-top:5px}.audit-icon-button{border:0;background:#eff6f6;color:#087f83;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;cursor:pointer}.audit-empty{text-align:center;color:#8b9aaa;padding:26px!important}.audit-footnote{font-size:10px;color:#94a2b1;margin-top:12px}
+.audit-progress{display:flex;align-items:baseline;gap:7px;color:#8190a0;font-size:11px}.audit-progress strong{font:800 25px 'Manrope';color:#087f83}.audit-progress-track{height:7px;border-radius:20px;background:#edf2f4;overflow:hidden;margin:4px 0 17px}.audit-progress-track span{height:100%;display:block;background:linear-gradient(90deg,#087f83,#55b9a7);border-radius:20px;transition:width .25s}
+.audit-review-list{display:grid;gap:9px}.audit-review{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid #edf1f4;border-radius:13px}.audit-review-icon{width:38px;height:38px;border-radius:11px;background:#eaf5f4;color:#087f83;display:grid;place-items:center;flex-shrink:0}.audit-review-copy{flex:1;min-width:0}.audit-review-copy b{font-size:13px}.audit-review-copy p{margin:4px 0 0;color:var(--muted);font-size:11px}.audit-review-actions{display:flex;align-items:center;gap:10px}.audit-status,.audit-count{font-size:10px;font-weight:700;padding:7px 9px;border-radius:30px;background:#f0f3f6;color:#6c7c8d;white-space:nowrap}.audit-status.in_review{background:#fff4df;color:#9b6a16}.audit-status.reviewed{background:#e6f6ee;color:#20815a}
+.audit-history-list{display:grid;gap:8px}.audit-history{border:1px solid #edf1f4;border-radius:11px;padding:12px 14px}.audit-history summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}.audit-history summary::-webkit-details-marker{display:none}.audit-history summary b,.audit-hidden-row b{font-size:12px}.audit-history summary small{display:block;color:#8999a9;font-size:10px;margin-top:4px}.audit-history time{font-size:10px;color:#8494a4}.audit-history pre,.audit-modal pre{background:#f4f7f9;border-radius:9px;padding:13px;overflow:auto;font:11px/1.6 ui-monospace,monospace;color:#3c5368;max-height:260px}.audit-hidden-row{display:flex;align-items:center;justify-content:space-between;border:1px solid #edf1f4;border-radius:10px;padding:12px}
+.audit-disclaimer{display:flex;gap:10px;align-items:center;padding:14px 17px;border-radius:12px;background:#f0f6f7;color:#62798a;font-size:11px}.audit-disclaimer svg{color:#087f83;flex-shrink:0}
+.audit-modal-backdrop{position:fixed;inset:0;background:#0d203b80;z-index:1000;display:grid;place-items:center;padding:20px}.audit-modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 24px 80px #07182d50}.audit-modal header{display:flex;justify-content:space-between;align-items:center}.audit-modal h2{font:750 22px 'Manrope';margin:5px 0 18px}.audit-modal h3{font:700 13px 'Manrope'}.audit-modal dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.audit-modal dl div{background:#f7f9fa;border-radius:9px;padding:10px}.audit-modal dt{font-size:10px;color:#8292a2}.audit-modal dd{font-size:12px;margin:5px 0 0;overflow-wrap:anywhere}.audit-danger{color:#ad4740;border-color:#f0d5d2}
+@media(max-width:900px){.audit-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-page{padding:18px}.audit-review{align-items:flex-start;flex-wrap:wrap}.audit-review-actions{width:100%;justify-content:flex-end}}
+@media(max-width:560px){.audit-hero{padding:23px;align-items:flex-start;flex-direction:column}.audit-hero .audit-button{align-self:flex-start}.audit-metrics{gap:9px}.audit-metrics article{padding:13px}.audit-metrics strong{font-size:24px}.audit-panel{padding:16px}.audit-section-head{align-items:flex-start;flex-wrap:wrap}.audit-toolbar{flex-direction:column}.audit-toolbar select{height:40px}.audit-review-actions{justify-content:space-between}.audit-modal dl{grid-template-columns:1fr}}
+
+
+/* CLEAN WHITE GOVERNANCE HEADER */
+.audit-hero {
+  background: #fff !important;
+  color: #17283d !important;
+  border: 1px solid #e6edf3;
+  box-shadow: 0 10px 30px rgba(24,51,75,.06);
+}
+.audit-hero h1 { color: #17283d !important; }
+.audit-hero p { color: #738398 !important; }
+.audit-hero .audit-eyebrow { color: #087f83 !important; }
+.audit-button-light {
+  background: #fff !important;
+  color: #244057 !important;
+  border-color: #dce5ec !important;
+}
+.audit-button-light:hover {
+  background: #f7fafc !important;
+  color: #17283d !important;
+}
+
+/* READABLE RISK HISTORY */
+.audit-history-card {
+  background: #fff;
+  border: 1px solid #e6edf3;
+  border-radius: 15px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(24,51,75,.035);
+}
+.audit-history-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.audit-history-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #f1f5f8;
+  color: #526b80;
+}
+.audit-history-title { min-width: 0; flex: 1; }
+.audit-history-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.audit-history-title-line > b { color: #24394d; font-size: 13px; }
+.audit-history-title > small {
+  display: block;
+  margin-top: 5px;
+  color: #8795a3;
+  font-size: 10px;
+}
+.audit-history-card-head > time {
+  color: #8795a3;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.audit-history-event {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #f0f3f6;
+  color: #647789;
+  font-size: 9px;
+  font-weight: 800;
+}
+.audit-history-event.updated { background: #edf4f8; color: #42647d; }
+.audit-history-event.created { background: #eef6f0; color: #477456; }
+.audit-history-event.deleted { background: #f8f0ef; color: #98615b; }
+
+.audit-history-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 9px;
+  margin: 15px 0 12px;
+}
+.audit-history-summary-grid > div {
+  padding: 10px 11px;
+  border: 1px solid #edf1f4;
+  border-radius: 10px;
+  background: #fbfcfd;
+  min-width: 0;
+}
+.audit-history-summary-grid span {
+  display: block;
+  color: #8997a5;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+.audit-history-summary-grid strong {
+  display: block;
+  margin-top: 5px;
+  color: #344c60;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.audit-change-details {
+  border-top: 1px solid #edf1f4;
+  padding-top: 10px;
+}
+.audit-change-details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #536b7e;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  list-style: none;
+}
+.audit-change-details > summary::-webkit-details-marker { display: none; }
+.audit-change-details[open] > summary svg { transform: rotate(90deg); }
+.audit-before-after {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.audit-snapshot-side {
+  min-width: 0;
+  border: 1px solid #e8edf1;
+  border-radius: 11px;
+  padding: 12px;
+  background: #fbfcfd;
+}
+.audit-snapshot-side.after {
+  border-color: #dce9e2;
+  background: #fbfdfb;
+}
+.audit-snapshot-side h4 {
+  margin: 0 0 9px;
+  color: #40586c;
+  font: 700 11px 'DM Sans',sans-serif;
+}
+.audit-snapshot-side.after h4 { color: #477456; }
+.audit-snapshot-side dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin: 0;
+}
+.audit-snapshot-side dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #edf1f4;
+  padding-bottom: 6px;
+}
+.audit-snapshot-side dl > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.audit-snapshot-side dt { color: #8997a5; font-size: 10px; }
+.audit-snapshot-side dd {
+  margin: 0;
+  color: #344c60;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+@media(max-width:700px) {
+  .audit-history-card-head { align-items: flex-start; flex-wrap: wrap; }
+  .audit-history-card-head > time { width: 100%; padding-left: 50px; }
+  .audit-history-summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .audit-before-after { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   DT-UPI AUDIT & COMPLIANCE — GLOBAL THEME CONTRAST FIX
+   Light theme remains unchanged.
+   ========================================================= */
+
+/* FRAUD INVESTIGATION — DARK */
+html[data-theme="dark"] .audit-page {
+  --ink: #edf3fb;
+  --muted: #a1aec0;
+  --line: #344257;
+  color: #edf3fb !important;
+  background: transparent;
+}
+
+html[data-theme="dark"] .audit-hero {
+  background: linear-gradient(115deg,#182638,#203951 65%,#14545b) !important;
+  color: #f4f8ff !important;
+}
+
+html[data-theme="dark"] .audit-hero h1,
+html[data-theme="dark"] .audit-section-head h2,
+html[data-theme="dark"] .audit-history-title-line > b,
+html[data-theme="dark"] .audit-history-summary-grid strong,
+html[data-theme="dark"] .audit-snapshot-side dd,
+html[data-theme="dark"] .audit-modal h2,
+html[data-theme="dark"] .audit-modal h3 {
+  color: #edf3fb !important;
+}
+
+html[data-theme="dark"] .audit-hero p,
+html[data-theme="dark"] .audit-section-head p,
+html[data-theme="dark"] .audit-metrics small,
+html[data-theme="dark"] .audit-history-title > small,
+html[data-theme="dark"] .audit-history-card-head > time,
+html[data-theme="dark"] .audit-history-summary-grid span,
+html[data-theme="dark"] .audit-snapshot-side dt,
+html[data-theme="dark"] .audit-footnote {
+  color: #aab8ca !important;
+}
+
+html[data-theme="dark"] .audit-metrics article,
+html[data-theme="dark"] .audit-panel,
+html[data-theme="dark"] .audit-history-card,
+html[data-theme="dark"] .audit-review,
+html[data-theme="dark"] .audit-history,
+html[data-theme="dark"] .audit-hidden-row,
+html[data-theme="dark"] .audit-modal {
+  background: #1b293a !important;
+  border-color: #35465b !important;
+  color: #edf3fb !important;
+}
+
+html[data-theme="dark"] .audit-history-summary-grid > div,
+html[data-theme="dark"] .audit-snapshot-side,
+html[data-theme="dark"] .audit-snapshot-side.after,
+html[data-theme="dark"] .audit-modal dl div {
+  background: #223247 !important;
+  border-color: #3a4c63 !important;
+}
+
+html[data-theme="dark"] .audit-table th {
+  background: #25364a !important;
+  color: #b8c6d8 !important;
+}
+
+html[data-theme="dark"] .audit-table td {
+  color: #d5dfeb !important;
+  border-color: #35465b !important;
+}
+
+html[data-theme="dark"] .audit-table td b,
+html[data-theme="dark"] .audit-history summary b,
+html[data-theme="dark"] .audit-hidden-row b {
+  color: #edf3fb !important;
+}
+
+html[data-theme="dark"] .audit-table td small,
+html[data-theme="dark"] .audit-review-copy small,
+html[data-theme="dark"] .audit-hidden-row small,
+html[data-theme="dark"] .audit-history summary small,
+html[data-theme="dark"] .audit-history time {
+  color: #aab8ca !important;
+}
+
+html[data-theme="dark"] .audit-search,
+html[data-theme="dark"] .audit-toolbar select,
+html[data-theme="dark"] .audit-search input {
+  background: #223247 !important;
+  color: #edf3fb !important;
+  border-color: #40536b !important;
+}
+
+html[data-theme="dark"] .audit-search input::placeholder {
+  color: #9eacc0 !important;
+}
+
+html[data-theme="dark"] .audit-button:not(.audit-button-light),
+html[data-theme="dark"] .audit-icon-button {
+  background: #293c52 !important;
+  color: #e7f0fc !important;
+  border-color: #455a73 !important;
+}
+
+html[data-theme="dark"] .audit-button-light {
+  background: #293c52 !important;
+  color: #edf3fb !important;
+  border-color: #526780 !important;
+}
+
+html[data-theme="dark"] .audit-history pre,
+html[data-theme="dark"] .audit-modal pre {
+  background: #142131 !important;
+  color: #d5e2f1 !important;
+}
+
+html[data-theme="dark"] .audit-disclaimer {
+  background: #203b42 !important;
+  color: #c3e7df !important;
+}
+
+/* NEURAL ANALYTICS — PURPLE */
+html[data-project-theme="neural"] .audit-page {
+  --ink: #f2eaff;
+  --muted: #c0b2d5;
+  --line: #49395f;
+  color: #f2eaff !important;
+}
+
+html[data-project-theme="neural"] .audit-hero {
+  background: linear-gradient(115deg,#251b3b,#35234f 65%,#49306b) !important;
+  color: #f7f0ff !important;
+}
+
+html[data-project-theme="neural"] .audit-hero h1,
+html[data-project-theme="neural"] .audit-section-head h2,
+html[data-project-theme="neural"] .audit-history-title-line > b,
+html[data-project-theme="neural"] .audit-history-summary-grid strong,
+html[data-project-theme="neural"] .audit-snapshot-side dd,
+html[data-project-theme="neural"] .audit-modal h2,
+html[data-project-theme="neural"] .audit-modal h3 {
+  color: #f2eaff !important;
+}
+
+html[data-project-theme="neural"] .audit-hero p,
+html[data-project-theme="neural"] .audit-section-head p,
+html[data-project-theme="neural"] .audit-metrics small,
+html[data-project-theme="neural"] .audit-history-title > small,
+html[data-project-theme="neural"] .audit-history-card-head > time,
+html[data-project-theme="neural"] .audit-history-summary-grid span,
+html[data-project-theme="neural"] .audit-snapshot-side dt,
+html[data-project-theme="neural"] .audit-footnote {
+  color: #c0b2d5 !important;
+}
+
+html[data-project-theme="neural"] .audit-metrics article,
+html[data-project-theme="neural"] .audit-panel,
+html[data-project-theme="neural"] .audit-history-card,
+html[data-project-theme="neural"] .audit-review,
+html[data-project-theme="neural"] .audit-history,
+html[data-project-theme="neural"] .audit-hidden-row,
+html[data-project-theme="neural"] .audit-modal {
+  background: #211936 !important;
+  border-color: #49395f !important;
+  color: #f2eaff !important;
+}
+
+html[data-project-theme="neural"] .audit-history-summary-grid > div,
+html[data-project-theme="neural"] .audit-snapshot-side,
+html[data-project-theme="neural"] .audit-snapshot-side.after,
+html[data-project-theme="neural"] .audit-modal dl div {
+  background: #2b2043 !important;
+  border-color: #51416a !important;
+}
+
+html[data-project-theme="neural"] .audit-table th {
+  background: #302447 !important;
+  color: #cbbce0 !important;
+}
+
+html[data-project-theme="neural"] .audit-table td {
+  color: #e2d7f2 !important;
+  border-color: #49395f !important;
+}
+
+html[data-project-theme="neural"] .audit-table td b,
+html[data-project-theme="neural"] .audit-history summary b,
+html[data-project-theme="neural"] .audit-hidden-row b {
+  color: #f2eaff !important;
+}
+
+html[data-project-theme="neural"] .audit-table td small,
+html[data-project-theme="neural"] .audit-review-copy small,
+html[data-project-theme="neural"] .audit-hidden-row small,
+html[data-project-theme="neural"] .audit-history summary small,
+html[data-project-theme="neural"] .audit-history time {
+  color: #c0b2d5 !important;
+}
+
+html[data-project-theme="neural"] .audit-search,
+html[data-project-theme="neural"] .audit-toolbar select,
+html[data-project-theme="neural"] .audit-search input {
+  background: #2b2043 !important;
+  color: #f2eaff !important;
+  border-color: #51416a !important;
+}
+
+html[data-project-theme="neural"] .audit-search input::placeholder {
+  color: #b8a9ce !important;
+}
+
+html[data-project-theme="neural"] .audit-button:not(.audit-button-light),
+html[data-project-theme="neural"] .audit-icon-button {
+  background: #382a50 !important;
+  color: #f2eaff !important;
+  border-color: #5a4774 !important;
+}
+
+html[data-project-theme="neural"] .audit-button-light {
+  background: #382a50 !important;
+  color: #f2eaff !important;
+  border-color: #5a4774 !important;
+}
+
+html[data-project-theme="neural"] .audit-history pre,
+html[data-project-theme="neural"] .audit-modal pre {
+  background: #191229 !important;
+  color: #e2d7f2 !important;
+}
+
+html[data-project-theme="neural"] .audit-disclaimer {
+  background: #302447 !important;
+  color: #d8c9ed !important;
+}

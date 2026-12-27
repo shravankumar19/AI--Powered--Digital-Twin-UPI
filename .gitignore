@@ -1,0 +1,78 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Databases and database backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Backups and temporary files
+backups/
+*.backup
+*.backup-*
+*.bak
+*.tmp
+index.html.backup-*
+
+# Python environments and cache
+.venv/
+.venv*/
+venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node and build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Large dataset - licensing to be verified
+dataset/
+
+# Local credentials maintenance scripts
+/update_admin_credentials.py
+/update_fraud_analyst_credentials.py
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor and operating system files
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local generated artifacts
+coverage/
+
+# Historical backend backups - retained locally, not published
+/backend/main.before_research_v2.py
+/backend/main_randomforest_backup.py
+/backend/main_v1_backup.py
+/backend/database.before_research_v2.py
+
+# Historical frontend backups - retained locally, not published
+/src/pages/DigitalTwin_backup.jsx
+/src/pages/DigitalTwin_backup.css
+/src/pages/ResearchStudio.backup.jsx
+/src/pages/ResearchStudio.backup.css

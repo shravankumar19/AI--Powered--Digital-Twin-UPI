@@ -1,0 +1,584 @@
+
+/* DT-UPI Neural Analytics theme */
+html[data-project-theme="neural"] {
+  color-scheme: dark;
+  --dt-bg: #171126;
+  --dt-surface: #211936;
+  --dt-surface-2: #2b2043;
+  --dt-border: #403257;
+  --dt-text: #f2eaff;
+  --dt-muted: #b8a9ce;
+  --dt-accent: #b58aff;
+}
+
+html[data-project-theme="neural"] body,
+html[data-project-theme="neural"] #root {
+  background: var(--dt-bg) !important;
+  color: var(--dt-text) !important;
+}
+
+html[data-project-theme="neural"] :is(
+  aside, nav, header, main, section, article,
+  .sidebar, .topbar, .content, .main-content,
+  .page-content, .dashboard, .card, .panel,
+  .widget, .modal, .dropdown-menu, .account-settings-root
+) {
+  color: var(--dt-text);
+}
+
+html[data-project-theme="neural"] :is(
+  .sidebar, aside, .topbar, header, main,
+  .card, .panel, .widget, .modal,
+  .account-settings-root section
+) {
+  background-color: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-project-theme="neural"] :is(h1,h2,h3,h4,h5,p,label,span,small) {
+  color: var(--dt-text);
+}
+
+html[data-project-theme="neural"] :is(input,select,textarea) {
+  background: var(--dt-surface-2) !important;
+  color: var(--dt-text) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-project-theme="neural"] :is(button,.active,.selected) {
+  border-color: var(--dt-border);
+}
+
+html[data-project-theme="neural"] a {
+  color: var(--dt-accent);
+}
+
+/* =========================================================
+   DT-UPI WORKSPACE-WIDE NEURAL ANALYTICS THEME
+========================================================= */
+
+html[data-project-theme="neural"] {
+  color-scheme: dark;
+  --dt-work-bg: #171126;
+  --dt-work-surface: #211936;
+  --dt-work-raised: #2b2043;
+  --dt-work-border: #403257;
+  --dt-work-text: #f2eaff;
+  --dt-work-muted: #b8a9ce;
+}
+
+html[data-project-theme="neural"] body,
+html[data-project-theme="neural"] #root,
+html[data-project-theme="neural"] .app,
+html[data-project-theme="neural"] .main,
+html[data-project-theme="neural"] .main-content,
+html[data-project-theme="neural"] .content,
+html[data-project-theme="neural"] .page-content {
+  background: var(--dt-work-bg) !important;
+  color: var(--dt-work-text) !important;
+}
+
+html[data-project-theme="neural"] :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .page-content, .admin-dashboard, .twin-page,
+  .drift-page, .investigation-page, .registry-page,
+  .risk-page, .dt-twin-page, .profile-page,
+  .mytx-page, .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .resilience-workspace,
+  .reports-page, .user-page, .case-analytics-page,
+  .settings-page, .account-settings-root
+) {
+  background-color: var(--dt-work-bg) !important;
+  color: var(--dt-work-text) !important;
+}
+
+html[data-project-theme="neural"] :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .twin-page, .drift-page, .investigation-page,
+  .registry-page, .risk-page, .profile-page,
+  .mytx-page, .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .reports-page, .user-page,
+  .case-analytics-page, .settings-page
+) :is(
+  [class*="card"], [class*="panel"], [class*="metric"],
+  [class*="widget"], [class*="stat"], [class*="summary"],
+  [class*="table-wrap"], [class*="chart-container"]
+) {
+  background-color: var(--dt-work-surface) !important;
+  border-color: var(--dt-work-border) !important;
+  box-shadow: 0 5px 24px rgba(8,3,18,.24) !important;
+}
+
+html[data-project-theme="neural"] :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .twin-page, .drift-page, .investigation-page,
+  .registry-page, .risk-page, .profile-page,
+  .mytx-page, .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .reports-page, .user-page,
+  .case-analytics-page, .settings-page
+) :is(h1, h2, h3, h4, h5, p, label, small, th, td, li) {
+  color: var(--dt-work-text);
+}
+
+html[data-project-theme="neural"] :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .twin-page, .drift-page, .investigation-page,
+  .registry-page, .risk-page, .profile-page,
+  .mytx-page, .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .reports-page, .user-page,
+  .case-analytics-page, .settings-page
+) :is(small, time, th, [class*="subtitle"], [class*="description"], [class*="muted"]) {
+  color: var(--dt-work-muted);
+}
+
+html[data-project-theme="neural"] :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .twin-page, .drift-page, .investigation-page,
+  .registry-page, .risk-page, .profile-page,
+  .mytx-page, .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .reports-page, .user-page,
+  .case-analytics-page, .settings-page,
+  .account-settings-root
+) :is(input, select, textarea) {
+  background-color: var(--dt-work-raised) !important;
+  color: var(--dt-work-text) !important;
+  border-color: var(--dt-work-border) !important;
+}
+
+html[data-project-theme="neural"] :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .twin-page, .drift-page, .investigation-page,
+  .registry-page, .risk-page, .profile-page,
+  .mytx-page, .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .reports-page, .user-page,
+  .case-analytics-page, .settings-page
+) table :is(th, td) {
+  border-color: var(--dt-work-border) !important;
+}
+
+html[data-project-theme="neural"] :is(
+  .modal, [role="dialog"], [class*="modal"],
+  [class*="dropdown"], [class*="popover"]
+) {
+  background-color: var(--dt-work-surface) !important;
+  color: var(--dt-work-text) !important;
+  border-color: var(--dt-work-border) !important;
+}
+
+html[data-project-theme="neural"] input::placeholder,
+html[data-project-theme="neural"] textarea::placeholder {
+  color: #b8a9ce !important;
+}
+
+
+/* DT-UPI GLOBAL THEME BRIDGE — DEC 2026
+   Shared application surfaces and common page variables.
+   React components and page layouts remain unchanged.
+*/
+
+/* Fraud Investigation */
+html[data-theme="dark"] {
+  --text-primary: #edf3fb;
+  --text-secondary: #a1aec0;
+  --card-bg: #182332;
+  --input-bg: #202d3d;
+  --subtle-bg: #202d3d;
+  --border-color: #344459;
+  --accent-color: #78b5ff;
+}
+
+/* Neural Analytics */
+html[data-project-theme="neural"] {
+  --text-primary: #f2eaff;
+  --text-secondary: #b8a9ce;
+  --card-bg: #211936;
+  --input-bg: #2b2043;
+  --subtle-bg: #2b2043;
+  --border-color: #403257;
+  --accent-color: #b58aff;
+}
+
+/* Shared application shell */
+html[data-theme="dark"] .app,
+html[data-project-theme="neural"] .app {
+  background: var(--dt-work-bg) !important;
+  color: var(--dt-work-text) !important;
+}
+
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .topbar,
+html[data-project-theme="neural"] .sidebar,
+html[data-project-theme="neural"] .topbar {
+  background: var(--dt-work-surface) !important;
+  color: var(--dt-work-text) !important;
+  border-color: var(--dt-work-border) !important;
+}
+
+/* Sidebar navigation */
+html[data-theme="dark"] .sidebar *,
+html[data-project-theme="neural"] .sidebar * {
+  color: var(--dt-work-text);
+}
+
+html[data-theme="dark"] .sidebar .nav-label,
+html[data-theme="dark"] .sidebar .sidebar-bottom span,
+html[data-project-theme="neural"] .sidebar .nav-label,
+html[data-project-theme="neural"] .sidebar .sidebar-bottom span {
+  color: var(--dt-work-muted) !important;
+}
+
+html[data-theme="dark"] .sidebar .nav-item,
+html[data-project-theme="neural"] .sidebar .nav-item {
+  color: var(--dt-work-muted) !important;
+  background: transparent;
+}
+
+html[data-theme="dark"] .sidebar .nav-item:hover,
+html[data-theme="dark"] .sidebar .nav-item.active {
+  background: #263b55 !important;
+  color: #91c5ff !important;
+}
+
+html[data-project-theme="neural"] .sidebar .nav-item:hover,
+html[data-project-theme="neural"] .sidebar .nav-item.active {
+  background: #38294f !important;
+  color: #d0b5ff !important;
+}
+
+/* Topbar identity and controls */
+html[data-theme="dark"] .topbar :is(
+  .topbar-brand-text strong, .topbar-project h2,
+  .topbar-profile-details strong, .topbar-icon-button
+),
+html[data-project-theme="neural"] .topbar :is(
+  .topbar-brand-text strong, .topbar-project h2,
+  .topbar-profile-details strong, .topbar-icon-button
+) {
+  color: var(--dt-work-text) !important;
+}
+
+html[data-theme="dark"] .topbar :is(
+  .topbar-brand-text span, .topbar-project p,
+  .topbar-profile-details small
+),
+html[data-project-theme="neural"] .topbar :is(
+  .topbar-brand-text span, .topbar-project p,
+  .topbar-profile-details small
+) {
+  color: var(--dt-work-muted) !important;
+}
+
+/* Notification and profile dropdowns */
+html[data-theme="dark"] .topbar :is(
+  .topbar-notification-popup, .topbar-profile-menu
+),
+html[data-project-theme="neural"] .topbar :is(
+  .topbar-notification-popup, .topbar-profile-menu
+) {
+  background: var(--dt-work-surface) !important;
+  color: var(--dt-work-text) !important;
+  border-color: var(--dt-work-border) !important;
+}
+
+html[data-theme="dark"] .topbar :is(
+  .popup-header, .profile-menu-info
+),
+html[data-project-theme="neural"] .topbar :is(
+  .popup-header, .profile-menu-info
+) {
+  border-color: var(--dt-work-border) !important;
+}
+
+html[data-theme="dark"] .topbar :is(
+  .popup-header h3, .popup-empty strong,
+  .popup-notification-text strong, .profile-menu-info strong
+),
+html[data-project-theme="neural"] .topbar :is(
+  .popup-header h3, .popup-empty strong,
+  .popup-notification-text strong, .profile-menu-info strong
+) {
+  color: var(--dt-work-text) !important;
+}
+
+html[data-theme="dark"] .topbar :is(
+  .popup-header p, .popup-notification-text > span,
+  .popup-notification-text small, .profile-menu-info span
+),
+html[data-project-theme="neural"] .topbar :is(
+  .popup-header p, .popup-notification-text > span,
+  .popup-notification-text small, .profile-menu-info span
+) {
+  color: var(--dt-work-muted) !important;
+}
+
+html[data-theme="dark"] .topbar .popup-notification,
+html[data-theme="dark"] .topbar .popup-mark-read,
+html[data-theme="dark"] .topbar .profile-logout-button,
+html[data-project-theme="neural"] .topbar .popup-notification,
+html[data-project-theme="neural"] .topbar .popup-mark-read,
+html[data-project-theme="neural"] .topbar .profile-logout-button {
+  background: var(--dt-work-surface) !important;
+  color: var(--dt-work-text) !important;
+  border-color: var(--dt-work-border) !important;
+}
+
+html[data-theme="dark"] .topbar .popup-notification:hover,
+html[data-theme="dark"] .topbar .popup-mark-read:hover {
+  background: #263548 !important;
+}
+
+html[data-project-theme="neural"] .topbar .popup-notification:hover,
+html[data-project-theme="neural"] .topbar .popup-mark-read:hover {
+  background: #38294f !important;
+}
+
+html[data-theme="dark"] .topbar .popup-close,
+html[data-project-theme="neural"] .topbar .popup-close {
+  background: var(--dt-work-raised) !important;
+  color: var(--dt-work-text) !important;
+}
+
+html[data-theme="dark"] .topbar .topbar-profile-button:hover {
+  background: #263548 !important;
+}
+
+html[data-project-theme="neural"] .topbar .topbar-profile-button:hover {
+  background: #38294f !important;
+}
+
+
+/* =========================================================
+   DT-UPI GLOBAL SURFACE COVERAGE — DEC 2026
+   Central theme tokens and workspace surface coverage.
+   Preserve semantic status colours and primary action buttons.
+========================================================= */
+
+/* Fraud Investigation — shared design tokens */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111b29;
+  --app-bg: #111b29;
+  --surface: #182536;
+  --surface-solid: #182536;
+  --surface-soft: #202f42;
+  --text: #edf3fb;
+  --text-primary: #edf3fb;
+  --muted: #a1aec0;
+  --text-secondary: #a1aec0;
+  --border: #344459;
+  --border-color: #344459;
+  --blue: #78b5ff;
+  --blue-soft: #263b55;
+  --accent: #78b5ff;
+  --accent-soft: #263b55;
+  --card-bg: #182536;
+  --input-bg: #202f42;
+  --subtle-bg: #202f42;
+  --accent-color: #78b5ff;
+  --shadow: 0 5px 24px rgba(0,0,0,.22);
+  --glass-shadow: 0 5px 24px rgba(0,0,0,.22);
+}
+
+/* Neural Analytics — shared design tokens */
+html[data-project-theme="neural"] {
+  color-scheme: dark;
+  --bg: #171126;
+  --app-bg: #171126;
+  --surface: #211936;
+  --surface-solid: #211936;
+  --surface-soft: #2b2043;
+  --text: #f2eaff;
+  --text-primary: #f2eaff;
+  --muted: #b8a9ce;
+  --text-secondary: #b8a9ce;
+  --border: #403257;
+  --border-color: #403257;
+  --blue: #b58aff;
+  --blue-soft: #38294f;
+  --accent: #b58aff;
+  --accent-soft: #38294f;
+  --card-bg: #211936;
+  --input-bg: #2b2043;
+  --subtle-bg: #2b2043;
+  --accent-color: #b58aff;
+  --shadow: 0 5px 24px rgba(8,3,18,.28);
+  --glass-shadow: 0 5px 24px rgba(8,3,18,.28);
+}
+
+/* Shared application background */
+html:is([data-theme="dark"], [data-project-theme="neural"]),
+html:is([data-theme="dark"], [data-project-theme="neural"]) body,
+html:is([data-theme="dark"], [data-project-theme="neural"]) #root,
+html:is([data-theme="dark"], [data-project-theme="neural"]) .app,
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main,
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main-content,
+html:is([data-theme="dark"], [data-project-theme="neural"]) .content,
+html:is([data-theme="dark"], [data-project-theme="neural"]) .page-content {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* All known workspace page roots */
+html:is([data-theme="dark"], [data-project-theme="neural"]) :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .admin-dashboard, .twin-page, .drift-page,
+  .investigation-page, .registry-page, .risk-page,
+  .dt-twin-page, .profile-page, .mytx-page,
+  .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .resilience-workspace,
+  .resilience-history-full-page,
+  .reports-page, .user-page, .case-analytics-page,
+  .settings-page, .account-settings-root,
+  .fc-page, .fnx-page, .triage-page,
+  .dt-dashboard, .mp-page
+) {
+  background-color: var(--bg) !important;
+  color: var(--text);
+}
+
+/* Common cards, panels, metrics, tables and chart surfaces */
+html:is([data-theme="dark"], [data-project-theme="neural"]) :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .admin-dashboard, .twin-page, .drift-page,
+  .investigation-page, .registry-page, .risk-page,
+  .dt-twin-page, .profile-page, .mytx-page,
+  .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .resilience-workspace,
+  .resilience-history-full-page,
+  .reports-page, .user-page, .case-analytics-page,
+  .settings-page, .account-settings-root,
+  .fc-page, .fnx-page, .triage-page,
+  .dt-dashboard, .mp-page
+) :is(
+  article,
+  [class*="card"],
+  [class*="panel"],
+  [class*="metric"],
+  [class*="widget"],
+  [class*="stat"],
+  [class*="summary"],
+  [class*="table-wrap"],
+  [class*="chart-container"],
+  [class*="preview"],
+  [class*="detail"]
+) {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow);
+}
+
+/* Explicit white surfaces used by several page-specific stylesheets */
+html:is([data-theme="dark"], [data-project-theme="neural"]) :is(
+  .reports-page .reports-search,
+  .reports-page .reports-preview,
+  .reports-page .reports-summary article,
+  .reports-page .reports-panel,
+  .fnx-page .fnx-risk-strip,
+  .fnx-page .fnx-graph-panel,
+  .fnx-page .fnx-graph-wrap,
+  .fnx-page .fnx-detail,
+  .fnx-page .fnx-detail-summary,
+  .fnx-page .fnx-mini-row,
+  .fnx-page .fnx-case-row,
+  .case-analytics-page .ca-metric,
+  .case-analytics-page .ca-panel,
+  .case-analytics-page .ca-refresh,
+  .fc-page .fc-card,
+  .fc-page .fc-panel,
+  .triage-page .triage-card,
+  .triage-page .triage-panel,
+  .drift-page .drift-card,
+  .drift-page .drift-panel,
+  .drift-page .drift-window,
+  .drift-page .drift-history-row
+) {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* Headings and normal page text */
+html:is([data-theme="dark"], [data-project-theme="neural"]) :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .admin-dashboard, .twin-page, .drift-page,
+  .investigation-page, .registry-page, .risk-page,
+  .dt-twin-page, .profile-page, .mytx-page,
+  .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .resilience-workspace,
+  .resilience-history-full-page,
+  .reports-page, .user-page, .case-analytics-page,
+  .settings-page, .account-settings-root,
+  .fc-page, .fnx-page, .triage-page,
+  .dt-dashboard, .mp-page
+) :is(h1, h2, h3, h4, h5, p, label, th, td) {
+  color: var(--text);
+}
+
+/* Secondary text */
+html:is([data-theme="dark"], [data-project-theme="neural"]) :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .admin-dashboard, .twin-page, .drift-page,
+  .investigation-page, .registry-page, .risk-page,
+  .dt-twin-page, .profile-page, .mytx-page,
+  .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .resilience-workspace,
+  .resilience-history-full-page,
+  .reports-page, .user-page, .case-analytics-page,
+  .settings-page, .account-settings-root,
+  .fc-page, .fnx-page, .triage-page,
+  .dt-dashboard, .mp-page
+) :is(small, time, [class*="subtitle"], [class*="description"], [class*="muted"]) {
+  color: var(--text-secondary);
+}
+
+/* Inputs and table separators */
+html:is([data-theme="dark"], [data-project-theme="neural"]) :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .admin-dashboard, .twin-page, .drift-page,
+  .investigation-page, .registry-page, .risk-page,
+  .dt-twin-page, .profile-page, .mytx-page,
+  .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .resilience-workspace,
+  .reports-page, .user-page, .case-analytics-page,
+  .settings-page, .account-settings-root,
+  .fc-page, .fnx-page, .triage-page,
+  .dt-dashboard, .mp-page
+) :is(input, select, textarea) {
+  background-color: var(--input-bg) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) :is(
+  .ai-page, .adv-page, .hs-page, .audit-page,
+  .admin-dashboard, .twin-page, .drift-page,
+  .investigation-page, .registry-page, .risk-page,
+  .dt-twin-page, .profile-page, .mytx-page,
+  .notification-page, .observability-page,
+  .sim-page, .simdash, .tx-page, .research-page,
+  .resilience-page, .resilience-workspace,
+  .reports-page, .user-page, .case-analytics-page,
+  .settings-page, .account-settings-root,
+  .fc-page, .fnx-page, .triage-page,
+  .dt-dashboard, .mp-page
+) table :is(th, td) {
+  border-color: var(--border) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) input::placeholder,
+html:is([data-theme="dark"], [data-project-theme="neural"]) textarea::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+/* Keep semantic alerts, decisions, badges and primary action buttons
+   under their existing page-specific colour rules. */

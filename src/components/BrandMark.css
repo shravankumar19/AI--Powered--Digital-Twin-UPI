@@ -1,0 +1,33 @@
+.dt-brand-mark {
+  width: var(--brand-size, 48px);
+  height: var(--brand-size, 48px);
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 7px 12px rgba(36,112,225,.20));
+  animation: dtBrandFloat 4s ease-in-out infinite;
+}
+.dt-brand-mark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dt-brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(50,139,255,.24);
+  border-radius: 24px;
+  animation: dtBrandPulse 3s ease-out infinite;
+  pointer-events: none;
+}
+.brand-signal { animation: dtSignal 2s ease-in-out infinite; transform-origin: 47px 17px; }
+.brand-card-outline { animation: dtCardGlow 3s ease-in-out infinite; }
+@keyframes dtBrandFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes dtBrandPulse { 0% { transform: scale(.92); opacity: .75; } 100% { transform: scale(1.18); opacity: 0; } }
+@keyframes dtSignal { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.72); } }
+@keyframes dtCardGlow { 0%,100% { opacity: 1; } 50% { opacity: .72; } }
+@media (prefers-reduced-motion: reduce) {
+  .dt-brand-mark, .dt-brand-mark::after, .brand-signal, .brand-card-outline { animation: none !important; }
+}

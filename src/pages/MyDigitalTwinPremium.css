@@ -1,0 +1,537 @@
+/* DT-UPI — COMPACT WHITE PERSONAL INTELLIGENCE CONSOLE */
+
+.dt-twin-page,
+html[data-theme="dark"] .dt-twin-page,
+html[data-project-theme="neural"] .dt-twin-page {
+  --twin-ink: #202b40;
+  --twin-muted: #718096;
+  --twin-line: #e7ebf2;
+  width: 100%;
+  max-width: 1600px !important;
+  margin: 0 auto !important;
+  padding: 20px clamp(16px, 2.2vw, 30px) 28px !important;
+  color: #202b40 !important;
+  background: #f7f8fc !important;
+  box-sizing: border-box;
+}
+
+/* Compact white page header */
+.dt-twin-page > div:first-child {
+  min-height: 0 !important;
+  align-items: center !important;
+  padding: 5px 2px 17px !important;
+  margin: 0 0 13px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e8ecf3 !important;
+  border-radius: 0 !important;
+  color: #202b40 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+.dt-twin-page > div:first-child::before {
+  display: none !important;
+}
+
+.dt-twin-page > div:first-child h1 {
+  margin: 0 0 4px !important;
+  color: #1d293d !important;
+  font-size: clamp(25px, 2.5vw, 32px) !important;
+  font-weight: 780 !important;
+  letter-spacing: -1.1px !important;
+}
+
+.dt-twin-page > div:first-child p {
+  margin: 0 !important;
+  color: #778398 !important;
+  font-size: 13px !important;
+}
+
+.dt-twin-page > div:first-child > div:first-child > div {
+  margin-bottom: 7px !important;
+  color: #6480d8 !important;
+  font-size: 10px !important;
+  letter-spacing: 1.4px !important;
+}
+
+.dt-twin-page > div:first-child button {
+  padding: 9px 13px !important;
+  border: 1px solid #dfe6f5 !important;
+  border-radius: 10px !important;
+  color: #526fbd !important;
+  background: #f4f6fd !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Four compact overview metrics */
+.dt-twin-page .twin-metrics-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 0 12px !important;
+}
+
+.dt-twin-page .twin-metrics-grid > div {
+  min-width: 0;
+  min-height: 0 !important;
+  padding: 15px 16px !important;
+  border: 1px solid #e7ebf2 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 9px rgba(28, 43, 70, .035) !important;
+  transition: border-color .18s ease, transform .18s ease;
+}
+
+.dt-twin-page .twin-metrics-grid > div::before {
+  display: none !important;
+}
+
+.dt-twin-page .twin-metrics-grid > div:hover {
+  transform: translateY(-2px);
+  border-color: #d3dcf1 !important;
+  box-shadow: 0 5px 14px rgba(28, 43, 70, .06) !important;
+}
+
+.dt-twin-page .twin-metrics-grid > div > div:first-child {
+  width: 34px !important;
+  height: 34px !important;
+  margin-bottom: 10px !important;
+  border-radius: 10px !important;
+}
+
+.dt-twin-page .twin-metrics-grid > div > div:first-child svg {
+  width: 17px;
+  height: 17px;
+}
+
+.dt-twin-page .twin-metrics-grid > div p {
+  margin-bottom: 5px !important;
+  color: #78849a !important;
+  font-size: 11px !important;
+}
+
+.dt-twin-page .twin-metrics-grid > div h2 {
+  color: #202b40 !important;
+  font-size: clamp(19px, 1.7vw, 24px) !important;
+  font-weight: 760 !important;
+  letter-spacing: -.7px !important;
+  overflow-wrap: anywhere;
+}
+
+.dt-twin-page .twin-metrics-grid > div p:last-child {
+  margin-top: 5px !important;
+  font-size: 10px !important;
+}
+
+/* Compact two-column content layout */
+.dt-twin-page .twin-section-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: start !important;
+}
+
+.dt-twin-page .twin-section-grid > section {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 17px !important;
+  border: 1px solid #e7ebf2 !important;
+  border-radius: 14px !important;
+  color: #28354a !important;
+  background: #fff !important;
+  box-shadow: 0 2px 9px rgba(28, 43, 70, .035) !important;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.dt-twin-page .twin-section-grid > section:hover {
+  border-color: #d9e1f1 !important;
+  box-shadow: 0 5px 15px rgba(28, 43, 70, .055) !important;
+}
+
+/* Section headings */
+.dt-twin-page .twin-section-grid > section > div:first-child {
+  gap: 10px !important;
+  margin-bottom: 13px !important;
+}
+
+.dt-twin-page .twin-section-grid > section > div:first-child > div:first-child {
+  flex: 0 0 34px;
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid #e8edfa !important;
+  border-radius: 10px !important;
+  color: #607bd0 !important;
+  background: #f2f5ff !important;
+}
+
+.dt-twin-page .twin-section-grid > section > div:first-child > div:first-child svg {
+  width: 17px;
+  height: 17px;
+}
+
+.dt-twin-page .twin-section-grid > section h3 {
+  color: #202d43 !important;
+  font-size: 15px !important;
+  font-weight: 740 !important;
+}
+
+.dt-twin-page .twin-section-grid > section p {
+  color: #78849a !important;
+  line-height: 1.5;
+}
+
+.dt-twin-page .twin-section-grid > section strong {
+  color: #29374d !important;
+}
+
+/* Personal Behavioural Intelligence — white feature panel */
+.dt-twin-page .twin-section-grid > section:first-child {
+  grid-column: 1 / -1;
+  color: #28354a !important;
+  border: 1px solid #e2e8f2 !important;
+  background: #fff !important;
+  box-shadow: 0 3px 13px rgba(28, 43, 70, .045) !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child h3 {
+  color: #202d43 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:first-child > div:first-child {
+  color: #617bd0 !important;
+  background: #f0f4ff !important;
+  border: 1px solid #e6ebfb !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child p {
+  color: #78849a !important;
+}
+
+/* Behaviour score, risk and history — three intact equal cards */
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100%;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) > div {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  min-width: 0;
+  min-height: 132px !important;
+  box-sizing: border-box !important;
+  padding: 17px !important;
+  border: 1px solid #e7ebf2 !important;
+  border-radius: 13px !important;
+  background: #f9faff !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) > div:first-child > div[style*="font-size"] {
+  color: #263650 !important;
+  font-size: 31px !important;
+  font-weight: 790 !important;
+  letter-spacing: -.8px;
+  line-height: 1.2 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) > div > p {
+  margin: 0 0 7px !important;
+  color: #78849a !important;
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) > div > p:last-child {
+  margin-top: 7px !important;
+  margin-bottom: 0 !important;
+  font-size: 10px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) > div:first-child > div[style*="height: 9px"] {
+  width: 100%;
+  height: 7px !important;
+  flex: 0 0 7px;
+  margin-top: 13px !important;
+  background: #e7ebf2 !important;
+  border-radius: 20px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) > div:first-child > div[style*="height: 9px"] > div {
+  height: 100% !important;
+  border-radius: inherit !important;
+}
+
+/* Personal baseline — compact four-column panel */
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(3) {
+  margin-top: 11px !important;
+  padding: 13px 15px !important;
+  border: 1px solid #e7ebf2 !important;
+  border-radius: 12px !important;
+  background: #fafbfe !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(3) > strong {
+  color: #43516a !important;
+  font-size: 11px !important;
+  letter-spacing: .4px;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(3) > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 10px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(3) > div > div {
+  min-width: 0;
+  padding: 0 9px 0 0 !important;
+  border-right: 1px solid #e8ecf3;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(3) > div > div:last-child {
+  border-right: 0;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(3) p {
+  margin: 0 0 4px !important;
+  font-size: 10px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(3) strong {
+  color: #263650 !important;
+  font-size: 13px !important;
+  overflow-wrap: anywhere;
+}
+
+/* Behavioural factors */
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(4) {
+  margin-top: 12px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(4) > strong {
+  color: #43516a !important;
+  font-size: 12px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(4) > div {
+  gap: 9px !important;
+  padding: 10px 0 !important;
+  border-color: #edf0f5 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(4) strong {
+  color: #33415a !important;
+  font-size: 12px;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > div:nth-child(4) p {
+  margin-top: 3px !important;
+  font-size: 11px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:first-child > p:last-child {
+  margin-top: 10px !important;
+  padding: 10px 12px !important;
+  border: 1px solid #e8edf5 !important;
+  border-radius: 9px !important;
+  color: #718096 !important;
+  background: #f7f9fd !important;
+  font-size: 10px !important;
+}
+
+/* Behaviour changes: compact metric cards */
+.dt-twin-page .twin-section-grid > section:nth-child(2) > div:nth-child(2) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 0 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(2) > div:nth-child(2) > div {
+  min-width: 0;
+  padding: 12px !important;
+  border: 1px solid #e8edf4 !important;
+  border-radius: 11px !important;
+  background: #fafbfe !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(2) > div:nth-child(2) > div > div:first-child {
+  width: 30px !important;
+  height: 30px !important;
+  margin-bottom: 8px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(2) > div:nth-child(2) h2 {
+  font-size: 19px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(2) > p {
+  margin-top: 10px !important;
+  font-size: 11px !important;
+}
+
+/* Merchant, activity and insight rows */
+.dt-twin-page .twin-section-grid > section:nth-child(3) > div:not(:first-child),
+.dt-twin-page .twin-section-grid > section:nth-child(4) > div:not(:first-child),
+.dt-twin-page .twin-section-grid > section:nth-child(5) > div:not(:first-child) {
+  border-color: #edf0f5 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(3) > div:not(:first-child) {
+  padding: 10px 0 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(4) > div:not(:first-child),
+.dt-twin-page .twin-section-grid > section:nth-child(5) > div:not(:first-child) {
+  padding: 10px 0 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(3) strong,
+.dt-twin-page .twin-section-grid > section:nth-child(4) strong,
+.dt-twin-page .twin-section-grid > section:nth-child(5) strong {
+  font-size: 12px;
+}
+
+/* Recorded risk profile */
+.dt-twin-page .twin-section-grid > section:nth-child(6) {
+  grid-column: 1 / -1;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(6) > div:nth-child(2) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 0 !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(6) > div:nth-child(2) > div {
+  min-width: 0;
+  padding: 12px !important;
+  border: 1px solid #e8edf4 !important;
+  border-radius: 11px !important;
+  background: #fafbfe !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(6) > div:nth-child(2) > div > div:first-child {
+  width: 31px !important;
+  height: 31px !important;
+  margin-bottom: 8px !important;
+}
+
+.dt-twin-page .twin-section-grid > section:nth-child(6) > div:nth-child(2) h2 {
+  color: #263650 !important;
+  font-size: 22px !important;
+}
+
+/* Footer */
+.dt-twin-page > p:last-child {
+  margin-top: 15px !important;
+  color: #9aa4b4 !important;
+  font-size: 10px !important;
+}
+
+/* Keep white surfaces even in application theme modes */
+html[data-theme="dark"] .dt-twin-page,
+html[data-project-theme="neural"] .dt-twin-page,
+html[data-theme="dark"] .dt-twin-page .twin-section-grid > section,
+html[data-project-theme="neural"] .dt-twin-page .twin-section-grid > section,
+html[data-theme="dark"] .dt-twin-page .twin-metrics-grid > div,
+html[data-project-theme="neural"] .dt-twin-page .twin-metrics-grid > div {
+  color: #28354a !important;
+  background: #fff !important;
+  border-color: #e7ebf2 !important;
+}
+
+html[data-theme="dark"] .dt-twin-page h1,
+html[data-theme="dark"] .dt-twin-page h2,
+html[data-theme="dark"] .dt-twin-page h3,
+html[data-theme="dark"] .dt-twin-page strong,
+html[data-project-theme="neural"] .dt-twin-page h1,
+html[data-project-theme="neural"] .dt-twin-page h2,
+html[data-project-theme="neural"] .dt-twin-page h3,
+html[data-project-theme="neural"] .dt-twin-page strong {
+  color: #263650 !important;
+}
+
+/* Responsive layouts */
+@media (max-width: 1050px) {
+  .dt-twin-page .twin-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .dt-twin-page {
+    padding: 14px 12px 24px !important;
+  }
+
+  .dt-twin-page .twin-section-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .dt-twin-page .twin-section-grid > section:first-child,
+  .dt-twin-page .twin-section-grid > section:nth-child(n) {
+    grid-column: 1 !important;
+  }
+
+  .dt-twin-page .twin-section-grid > section {
+    padding: 14px !important;
+  }
+
+  .dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) > div {
+    min-height: 120px !important;
+    padding: 12px !important;
+  }
+
+  .dt-twin-page .twin-section-grid > section:first-child > div:nth-child(3) > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .dt-twin-page .twin-section-grid > section:nth-child(6) > div:nth-child(2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .dt-twin-page .twin-metrics-grid {
+    gap: 8px !important;
+  }
+
+  .dt-twin-page .twin-metrics-grid > div {
+    padding: 12px !important;
+  }
+
+  .dt-twin-page .twin-metrics-grid > div h2 {
+    font-size: 18px !important;
+  }
+
+  .dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .dt-twin-page .twin-section-grid > section:first-child > div:nth-child(2) > div {
+    min-height: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-twin-page *,
+  .dt-twin-page *::before,
+  .dt-twin-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,27 @@
+ .case-analytics-page { padding: 28px; color: var(--text, #202433); }
+.ca-header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:26px; }
+.ca-eyebrow { font-size:10px; font-weight:750; letter-spacing:1.4px; color:#758096; }
+.ca-header h1 { margin:7px 0; font-size:27px; }
+.ca-header p,.ca-panel>p { color:#858b9a; font-size:13px; margin:0; }
+.ca-refresh { display:flex; align-items:center; gap:8px; border:1px solid #e1e5ed; background:#fff; border-radius:9px; padding:10px 14px; cursor:pointer; color:#34415a; }
+.ca-refresh:disabled { opacity:.6; cursor:wait; }
+.ca-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin-bottom:16px; }
+.ca-metric { display:flex; align-items:center; gap:13px; min-width:0; background:#fff; border:1px solid #e9edf3; border-radius:13px; padding:18px; box-shadow:0 3px 12px #17243a08; }
+.ca-metric-icon { width:42px; height:42px; flex-shrink:0; display:grid; place-items:center; border-radius:11px; }
+.ca-metric-icon.blue {background:#eaf1ff;color:#3472df}.ca-metric-icon.orange{background:#fff3df;color:#d58a1d}.ca-metric-icon.purple{background:#f1edff;color:#8062d7}.ca-metric-icon.green{background:#e7f8ef;color:#19985b}.ca-metric-icon.red{background:#ffeded;color:#d64c4c}
+.ca-metric p { margin:0 0 5px; color:#81899a; font-size:12px; }
+.ca-metric strong { display:block; font-size:25px; line-height:1.2; }
+.ca-metric span { display:block; color:#9aa1ae; font-size:10px; margin-top:4px; }
+.ca-chart-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:20px; }
+.ca-panel { background:#fff; border:1px solid #e9edf3; border-radius:14px; padding:20px; min-width:0; }
+.ca-panel h2 { font-size:15px; margin:0 0 6px; }
+.ca-chart { height:250px; margin-top:15px; }
+.ca-decision-panel { grid-column:1/-1; }
+.ca-decision-panel .ca-chart { max-width:520px; }
+.ca-error { display:flex; align-items:center; gap:10px; background:#fff0f0; color:#b83232; border:1px solid #ffd5d5; border-radius:10px; padding:14px; }
+.ca-loading,.ca-empty { padding:45px 15px; text-align:center; color:#858b9a; }
+.ca-footnote { color:#8b92a0; font-size:11px; margin-top:18px; }
+.ca-spin { animation:ca-spin 1s linear infinite; }
+@keyframes ca-spin {to{transform:rotate(360deg)}}
+@media(max-width:1050px){.ca-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.case-analytics-page{padding:18px}.ca-header{align-items:flex-start;flex-direction:column}.ca-metrics,.ca-chart-grid{grid-template-columns:1fr}.ca-decision-panel{grid-column:auto}}

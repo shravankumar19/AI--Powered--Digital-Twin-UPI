@@ -1,0 +1,1133 @@
+/* =====================================================
+   DT-UPI — PREMIUM SYSTEM OBSERVABILITY
+   Scoped exclusively to the Observability page
+===================================================== */
+
+.observability-page {
+  --obs-ink: #172b4d;
+  --obs-muted: #7889a2;
+  --obs-line: #e8eef7;
+  --obs-blue: #3978e8;
+  --obs-green: #15966b;
+  --obs-orange: #c47b20;
+  --obs-red: #d34f5c;
+  color: var(--obs-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0 30px;
+  font-family: inherit;
+}
+
+.observability-page *,
+.observability-page *::before,
+.observability-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.observability-page .observability-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.observability-page .observability-tag,
+.observability-page .observe-section-tag {
+  color: #6584b2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.observability-page .observability-header h1 {
+  margin: 9px 0 6px;
+  color: #172b4d;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 850;
+  letter-spacing: -1.1px;
+}
+
+.observability-page .observability-header p,
+.observability-page .observe-panel-heading p {
+  margin: 0;
+  color: var(--obs-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.observability-page .observe-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #3978e8, #285fc8);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 5px 14px #3978e82a;
+  transition: .2s ease;
+}
+
+.observability-page .observe-refresh:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #3978e83b;
+}
+
+.observability-page .observe-refresh:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.observability-page .observe-spin {
+  animation: obs-spin 1s linear infinite;
+}
+
+@keyframes obs-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Live status banner */
+.observability-page .observe-notice {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 20px;
+  border: 1px solid #dce9fb;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #f0f6ff, #fbfdff);
+}
+
+.observability-page .observe-notice.notice-error {
+  border-color: #f2d6d9;
+  background: #fff7f7;
+}
+
+.observability-page .observe-notice-icon {
+  display: grid;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border-radius: 13px;
+  background: #e2edff;
+  color: #3978e8;
+}
+
+.observability-page .notice-error .observe-notice-icon {
+  background: #fde8e9;
+  color: var(--obs-red);
+}
+
+.observability-page .observe-notice strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.observability-page .observe-notice p {
+  margin: 0;
+  color: var(--obs-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.observability-page .observe-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 7px 11px;
+  border-radius: 30px;
+  background: #eaf2ff;
+  color: #3973c7;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .7px;
+  white-space: nowrap;
+}
+
+.observability-page .observe-live-pill > span,
+.observability-page .service-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.observability-page .observe-live-pill.healthy {
+  color: #16845f;
+  background: #e8f7f0;
+}
+
+.observability-page .observe-live-pill.degraded {
+  color: #ae721e;
+  background: #fff4df;
+}
+
+.observability-page .observe-live-pill.unavailable,
+.observability-page .observe-live-pill.offline {
+  color: #c44955;
+  background: #ffedef;
+}
+
+/* Summary cards */
+.observability-page .observe-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.observability-page .observe-card,
+.observability-page .observe-panel {
+  min-width: 0;
+  border: 1px solid var(--obs-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(35, 61, 91, .045);
+}
+
+.observability-page .observe-card {
+  position: relative;
+  overflow: hidden;
+  padding: 19px;
+  transition: .2s ease;
+}
+
+.observability-page .observe-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(35, 61, 91, .08);
+}
+
+.observability-page .observe-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--obs-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.observability-page .observe-card-top svg {
+  color: #648bc7;
+}
+
+.observability-page .observe-card h2 {
+  margin: 19px 0 5px;
+  font-size: 24px;
+  font-weight: 850;
+  letter-spacing: -.7px;
+  overflow-wrap: anywhere;
+}
+
+.observability-page .observe-card small {
+  color: var(--obs-muted);
+  font-size: 10px;
+}
+
+.observability-page .healthy { color: var(--obs-green) !important; }
+.observability-page .degraded { color: var(--obs-orange) !important; }
+.observability-page .unavailable { color: var(--obs-red) !important; }
+
+/* Panels */
+.observability-page .observe-panel {
+  padding: 22px;
+}
+
+.observability-page .observe-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.observability-page .observe-panel-heading h2 {
+  margin: 6px 0 5px;
+  color: #1b3152;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+
+.observability-page .observe-panel-heading > svg {
+  color: #648bc7;
+}
+
+/* Service health */
+.observability-page .service-table {
+  width: 100%;
+  min-width: 0;
+}
+
+.observability-page .service-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.4fr) minmax(120px, .65fr) minmax(130px, 1fr);
+  align-items: center;
+  gap: 15px;
+  min-height: 69px;
+  padding: 12px 10px;
+  border-top: 1px solid #eef2f8;
+}
+
+.observability-page .service-heading {
+  min-height: 38px;
+  border-top: 0;
+  color: #8795aa;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.observability-page .service-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.observability-page .service-icon {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: #eff5ff;
+  color: #4779c0;
+}
+
+.observability-page .service-name strong,
+.observability-page .service-name small {
+  display: block;
+}
+
+.observability-page .service-name strong {
+  font-size: 12px;
+}
+
+.observability-page .service-name small {
+  margin-top: 4px;
+  color: var(--obs-muted);
+  font-size: 10px;
+}
+
+.observability-page .service-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.observability-page .service-healthy {
+  color: #16845f;
+  background: #eaf7f1;
+}
+
+.observability-page .service-degraded {
+  color: #ae721e;
+  background: #fff4e2;
+}
+
+.observability-page .service-unavailable {
+  color: #c44955;
+  background: #fff0f1;
+}
+
+.observability-page .service-latency {
+  color: #64738a;
+  font-size: 11px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* Audit severity summary */
+.observability-page .observe-log-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.observability-page .log-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 18px;
+  border: 1px solid #e6f1eb;
+  border-radius: 14px;
+  background: #f6fbf8;
+  color: #19845f;
+}
+
+.observability-page .log-summary-card strong,
+.observability-page .log-summary-card span {
+  display: block;
+}
+
+.observability-page .log-summary-card strong {
+  font-size: 21px;
+  font-weight: 850;
+}
+
+.observability-page .log-summary-card span {
+  margin-top: 2px;
+  color: #718b80;
+  font-size: 10px;
+}
+
+.observability-page .warning-summary {
+  border-color: #f4ead8;
+  background: #fffbf3;
+  color: #bd812b;
+}
+
+.observability-page .warning-summary span { color: #9c896c; }
+
+.observability-page .error-summary {
+  border-color: #f4e1e3;
+  background: #fff8f8;
+  color: #c74e5a;
+}
+
+.observability-page .error-summary span { color: #9b7b7e; }
+
+/* Audit toolbar */
+.observability-page .observe-log-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.observability-page .observe-search,
+.observability-page .observe-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e4eaf2;
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: #8190a4;
+}
+
+.observability-page .observe-search {
+  flex: 1 1 220px;
+  min-width: 120px;
+}
+
+.observability-page .observe-search input,
+.observability-page .observe-filter select {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #33435a;
+  font: inherit;
+  font-size: 11px;
+}
+
+.observability-page .observe-search input { width: 100%; }
+.observability-page .observe-filter select { cursor: pointer; }
+
+.observability-page .observe-date-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 9px;
+  border: 1px solid #e4eaf2;
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: #718096;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.observability-page .observe-date-filter input {
+  width: 116px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #33435a;
+  font: inherit;
+  font-size: 10px;
+}
+
+.observability-page .observe-export,
+.observability-page .observe-clear {
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid #e3e9f2;
+  border-radius: 10px;
+  background: #fff;
+  color: #526176;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.observability-page .observe-export {
+  border-color: transparent;
+  background: #2468d8;
+  color: white;
+}
+
+.observability-page .observe-export:hover { background: #1857bd; }
+.observability-page .observe-export:disabled { opacity: .45; cursor: not-allowed; }
+
+.observability-page .observe-clear:hover {
+  border-color: #cbd6e5;
+  background: #f5f8fc;
+}
+
+/* Audit event table */
+.observability-page .observe-log-list {
+  width: 100%;
+  min-width: 0;
+}
+
+.observability-page .observe-log-heading,
+.observability-page .observe-log-row {
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) 90px minmax(170px, 1.4fr) minmax(110px, .8fr);
+  align-items: center;
+  gap: 13px;
+  padding: 12px 10px;
+}
+
+.observability-page .observe-log-heading {
+  border-radius: 9px;
+  background: #f3f6fb;
+  color: #8793a5;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+.observability-page .observe-audit-item {
+  overflow: hidden;
+  margin: 9px 0;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(25, 45, 75, .035);
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+.observability-page .observe-audit-item:has(.observe-audit-details) {
+  border-color: #d7e4f6;
+  box-shadow: 0 5px 18px rgba(40, 85, 145, .08);
+}
+
+.observability-page .observe-log-row {
+  min-height: 65px;
+  border: 0;
+  border-bottom: 1px solid #eef1f6;
+}
+
+.observability-page .observe-log-expand {
+  display: grid;
+  width: 100%;
+  border: 0 !important;
+  border-radius: 0;
+  outline: none;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.observability-page .observe-log-expand:hover {
+  background: #f8faff;
+}
+
+.observability-page .observe-log-expand:focus-visible {
+  outline: 2px solid #3978e8 !important;
+  outline-offset: -2px;
+}
+
+.observability-page .log-time {
+  color: #8290a3;
+  font-size: 10px;
+}
+
+.observability-page .log-level {
+  width: fit-content;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 850;
+}
+
+.observability-page .log-info {
+  color: #3975c5;
+  background: #edf4ff;
+}
+
+.observability-page .log-warning {
+  color: #aa751e;
+  background: #fff5e2;
+}
+
+.observability-page .log-error {
+  color: #c34b57;
+  background: #fff0f1;
+}
+
+.observability-page .log-message strong,
+.observability-page .log-message small {
+  display: block;
+}
+
+.observability-page .log-message strong {
+  color: #35445a;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.observability-page .log-message small {
+  margin-top: 4px;
+  color: #8a96a7;
+  font-size: 10px;
+}
+
+.observability-page .log-source {
+  color: #718096;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+/* Expanded event details */
+.observability-page .observe-audit-details {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 17px;
+  border-top: 1px solid #edf2f9;
+  background: #f8faff;
+}
+
+.observability-page .observe-audit-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #eaf0f8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.observability-page .observe-audit-details > div > span {
+  color: #8793a5;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .65px;
+  text-transform: uppercase;
+}
+
+.observability-page .observe-audit-details > div > strong {
+  color: #34445b;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.observability-page .observe-audit-details > .observe-detail-wide {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 15px;
+  border: 1px solid #dfe9f6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.observability-page .observe-detail-wide > span {
+  color: #3d5f91 !important;
+  font-size: 10px !important;
+  letter-spacing: .8px !important;
+}
+
+.observability-page .observe-detail-wide pre {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 280px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 16px;
+  border: 1px solid #e4ebf5;
+  border-radius: 9px;
+  background: #f5f8fd;
+  color: #354966;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Admin event actions */
+.observability-page .observe-audit-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 0 0;
+}
+
+.observability-page .observe-hide-event,
+.observability-page .observe-restore-event {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 15px;
+  border: 1px solid #f0dadd;
+  border-radius: 9px;
+  background: #fff7f7;
+  color: #bf4c59;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.observability-page .observe-hide-event:hover {
+  background: #ffebed;
+}
+
+.observability-page .observe-restore-event {
+  border-color: #d5ebdf;
+  background: #f0faf4;
+  color: #16845f;
+}
+
+.observability-page .observe-restore-event:hover {
+  background: #e1f5e9;
+}
+
+.observability-page .observe-hide-event:disabled,
+.observability-page .observe-restore-event:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Empty state, footer and errors */
+.observability-page .observe-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 15px;
+  color: #8795a8;
+  text-align: center;
+}
+
+.observability-page .observe-empty strong {
+  margin-top: 10px;
+  color: #43536a;
+  font-size: 13px;
+}
+
+.observability-page .observe-empty p {
+  margin: 6px 0 0;
+  font-size: 11px;
+}
+
+.observability-page .observe-log-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  color: #8a96a7;
+  font-size: 10px;
+}
+
+.observability-page .observe-inline-error {
+  margin: 10px 0;
+  padding: 11px 14px;
+  border: 1px solid #f1d5d9;
+  border-radius: 10px;
+  background: #fff8f8;
+  color: #a33b3b;
+  font-size: 11px;
+}
+
+/* Bottom runtime panels */
+.observability-page .observe-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.observability-page .observe-mini-panel {
+  padding: 20px;
+}
+
+.observability-page .observe-mini-panel .observe-panel-heading {
+  margin-bottom: 12px;
+}
+
+.observability-page .observe-runtime-row,
+.observability-page .observe-capability {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 43px;
+  border-top: 1px solid #eef1f6;
+  font-size: 11px;
+}
+
+.observability-page .observe-runtime-row > span,
+.observability-page .observe-capability > span {
+  color: #718096;
+}
+
+.observability-page .observe-runtime-row strong,
+.observability-page .observe-capability strong {
+  font-size: 10px;
+}
+
+.observability-page .observe-capability {
+  justify-content: flex-start;
+}
+
+.observability-page .observe-capability svg {
+  flex: 0 0 auto;
+  color: #17936a;
+}
+
+.observability-page .observe-capability strong {
+  margin-left: auto;
+  color: #16845f;
+}
+
+.observability-page .observe-capability.pending svg,
+.observability-page .observe-capability.pending strong {
+  color: #bd812b;
+}
+
+.observability-page .observe-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #8793a5;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.observability-page .observe-note svg {
+  flex: 0 0 auto;
+  color: #7390b5;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+  .observability-page .observe-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .observability-page .observability-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .observability-page .observe-refresh {
+    width: 100%;
+  }
+
+  .observability-page .observe-notice {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .observability-page .observe-live-pill {
+    margin-left: 56px;
+  }
+
+  .observability-page .observe-panel {
+    padding: 15px;
+  }
+
+  .observability-page .service-table,
+  .observability-page .observe-log-list {
+    overflow-x: auto;
+  }
+
+  .observability-page .service-row {
+    min-width: 540px;
+  }
+
+  .observability-page .observe-log-heading,
+  .observability-page .observe-log-row {
+    min-width: 650px;
+  }
+
+  .observability-page .observe-log-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .observability-page .observe-search {
+    flex-basis: 100%;
+  }
+
+  .observability-page .observe-filter {
+    flex: 1;
+  }
+
+  .observability-page .observe-clear {
+    min-height: 41px;
+  }
+
+  .observability-page .observe-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .observability-page .observe-audit-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .observability-page .observe-audit-details > .observe-detail-wide,
+  .observability-page .observe-audit-actions {
+    grid-column: 1 / -1;
+  }
+
+  .observability-page .observe-detail-wide pre {
+    font-size: 10px;
+    padding: 11px;
+  }
+
+  .observability-page .observe-date-filter {
+    flex: 1 1 calc(50% - 6px);
+  }
+
+  .observability-page .observe-date-filter input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .observability-page .observe-export,
+  .observability-page .observe-clear {
+    flex: 1;
+  }
+}
+
+@media (max-width: 430px) {
+  .observability-page .observe-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .observability-page .observe-card {
+    padding: 13px;
+  }
+
+  .observability-page .observe-card h2 {
+    font-size: 19px;
+  }
+
+  .observability-page .observe-card-top {
+    font-size: 10px;
+  }
+
+  .observability-page .observe-log-summary {
+    gap: 8px;
+  }
+
+  .observability-page .log-summary-card {
+    gap: 7px;
+    padding: 11px 9px;
+  }
+
+  .observability-page .log-summary-card strong {
+    font-size: 17px;
+  }
+
+  .observability-page .log-summary-card span {
+    font-size: 9px;
+  }
+
+  .observability-page .observe-log-footer {
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   AUDIT DETAILS — REFERENCE DESIGN
+========================================= */
+
+.observability-page .observe-audit-details {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.observability-page .observe-audit-details > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-wrap: anywhere !important;
+}
+
+.observability-page .observe-audit-details > .observe-detail-wide {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 16px !important;
+  border: 2px solid #9333ea !important;
+  border-radius: 17px !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+}
+
+.observability-page .observe-detail-wide > span {
+  display: block !important;
+  margin-bottom: 10px !important;
+  color: #263247 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+.observability-page .observe-detail-wide pre {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 17px !important;
+  border: 1px solid #e1e8f2 !important;
+  border-radius: 12px !important;
+  background: #f1f5fb !important;
+  color: #27364d !important;
+  font-family: "SFMono-Regular", Consolas, monospace !important;
+  font-size: 12px !important;
+  line-height: 1.85 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  overflow-x: hidden !important;
+}
+
+.observability-page .observe-audit-actions {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.observability-page .observe-hide-event,
+.observability-page .observe-restore-event {
+  min-height: 46px !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 600px) {
+  .observability-page .observe-audit-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .observability-page .observe-detail-wide pre {
+    font-size: 10px !important;
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .observability-page .observe-audit-details {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+
+/* Syntax colours for audit JSON */
+.observability-page .observe-json-viewer .json-key {
+  color: #263b63 !important;
+  font-weight: 700 !important;
+}
+.observability-page .observe-json-viewer .json-string {
+  color: #b42332 !important;
+  font-weight: 600 !important;
+}
+.observability-page .observe-json-viewer .json-number {
+  color: #245bd6 !important;
+  font-weight: 700 !important;
+}
+.observability-page .observe-json-viewer .json-boolean {
+  color: #7c3aed !important;
+  font-weight: 700 !important;
+}
+
+/* FINAL FIX: wrap long JSON values and fingerprints */
+.observability-page .observe-json-viewer {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-all !important;
+  overflow-x: hidden !important;
+}
+
+.observability-page .observe-json-viewer span {
+  max-width: 100% !important;
+  white-space: inherit !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-all !important;
+}
+
+.observability-page .observe-detail-wide {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}

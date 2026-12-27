@@ -1,0 +1,378 @@
+
+.model-intelligence {
+  margin: 24px 0;
+  padding: 24px;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.model-intelligence-heading,
+.model-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.model-eyebrow {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.model-intelligence-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0;
+  font-size: 21px;
+}
+
+.model-intelligence-heading p,
+.model-section-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.model-live-label,
+.model-evaluation-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: 20px;
+  background: #ecfdf5;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.model-version-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.model-version-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.model-version-card span,
+.model-performance-title span {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.model-version-card h3 {
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.model-version-card strong {
+  font-size: 28px;
+  color: #3157bd;
+}
+
+.model-version-card small {
+  color: #64748b;
+}
+
+/* Performance evaluation */
+
+.model-performance-section {
+  margin-top: 25px;
+}
+
+.model-section-heading {
+  margin-bottom: 16px;
+}
+
+.model-section-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 7px 0;
+  font-size: 17px;
+}
+
+.model-performance-card {
+  padding: 20px;
+  border: 1px solid #e5eaf2;
+  border-radius: 15px;
+  background: #f8fafc;
+}
+
+.model-performance-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  color: #3157bd;
+}
+
+.model-performance-title h4 {
+  margin: 6px 0 0;
+  color: #172033;
+  font-size: 18px;
+}
+
+.model-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.model-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.model-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.model-metric-card > strong {
+  color: #3157bd;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.model-metric-card small {
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.model-evaluation-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 17px;
+  padding: 16px;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.model-evaluation-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.model-evaluation-details span {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.model-evaluation-details strong {
+  color: #172033;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.model-interpretation {
+  margin-top: 16px;
+  padding: 15px;
+  border-left: 3px solid #3157bd;
+  border-radius: 8px;
+  background: #eff6ff;
+}
+
+.model-interpretation strong {
+  font-size: 13px;
+  color: #1e40af;
+}
+
+.model-interpretation p {
+  margin: 7px 0 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.model-pending-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 17px;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.model-pending-card h4 {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+.model-pending-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.model-pending-badge {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Risk distribution */
+
+.model-risk-section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+}
+
+.model-risk-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 22px;
+  font-size: 16px;
+}
+
+.model-risk-row {
+  margin-bottom: 18px;
+}
+
+.model-risk-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.model-risk-label span {
+  color: #475569;
+}
+
+.model-risk-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e9eef5;
+}
+
+.model-risk-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.5s ease;
+}
+
+.model-disclaimer {
+  display: block;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Decision cards */
+
+.model-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.model-decision-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 17px;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.model-decision-grid span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.model-decision-grid strong {
+  font-size: 24px;
+}
+
+@media (max-width: 850px) {
+  .model-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .model-evaluation-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .model-intelligence {
+    padding: 17px;
+  }
+
+  .model-intelligence-heading,
+  .model-section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .model-decision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .model-pending-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .model-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .model-risk-fill {
+    transition: none;
+  }
+}

@@ -1,0 +1,560 @@
+.sim-page {
+  min-height: 100%;
+  padding: 28px;
+  background: #f5f7fb;
+  color: #17243b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  animation: sim-enter .55s ease both;
+}
+@keyframes sim-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sim-heading { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:23px; }
+.sim-eyebrow { display:flex; align-items:center; gap:9px; color:#6479cb; font-size:10px; font-weight:800; letter-spacing:1.7px; margin-bottom:10px; }
+.sim-live-dot,.sim-status span { width:8px; height:8px; border-radius:50%; background:#19a66a; box-shadow:0 0 0 4px #19a66a18; }
+.sim-heading h1 { margin:0 0 7px; font-size:clamp(24px,2.4vw,31px); letter-spacing:-1px; font-weight:760; }
+.sim-heading p { margin:0; color:#8590a3; font-size:13px; line-height:1.6; }
+.sim-status { display:flex; align-items:center; gap:9px; padding:11px 15px; border-radius:30px; background:#edf0f5; color:#67748a; font-size:11px; font-weight:750; white-space:nowrap; }
+.sim-status.is-running { background:#e6f8ee; color:#138653; }
+.sim-status.is-running span { animation:sim-blink 1.2s infinite; }
+@keyframes sim-blink { 50% { opacity:.35; transform:scale(.75); } }
+
+.sim-hero { position:relative; overflow:hidden; display:flex; justify-content:space-between; align-items:center; min-height:230px; padding:30px 40px; margin-bottom:20px; border-radius:22px; color:white; background:linear-gradient(112deg,#142d57 0%,#2452a1 58%,#4779dc 100%); box-shadow:0 12px 30px #234b9120; }
+.sim-hero:before,.sim-hero:after { content:""; position:absolute; border:1px solid #ffffff13; border-radius:50%; pointer-events:none; }
+.sim-hero:before { width:340px; height:340px; right:100px; top:-220px; }
+.sim-hero:after { width:430px; height:430px; right:50px; top:-265px; }
+.sim-hero-copy { position:relative; z-index:2; max-width:650px; }
+.sim-hero-label { display:flex; align-items:center; gap:8px; color:#b8d0ff; font-size:10px; font-weight:800; letter-spacing:1.5px; margin-bottom:15px; }
+.sim-hero h2 { font-size:clamp(23px,2.8vw,34px); line-height:1.16; letter-spacing:-1.1px; margin:0 0 12px; }
+.sim-hero h2 span { color:#a9c9ff; }
+.sim-hero-copy>p { max-width:570px; color:#d0ddf3; font-size:12px; line-height:1.7; margin:0; }
+.sim-hero-meta { display:flex; flex-wrap:wrap; gap:18px; margin-top:20px; }
+.sim-hero-meta span { display:flex; align-items:center; gap:7px; color:#e0eaff; font-size:10px; font-weight:600; }
+.sim-hero-meta svg { color:#9fc2ff; }
+.sim-orbit { position:relative; z-index:2; flex:0 0 180px; height:180px; margin:0 45px 0 25px; display:grid; place-items:center; }
+.sim-orbit-ring { position:absolute; border:1px solid #ffffff35; border-radius:50%; }
+.ring-one { width:150px; height:150px; border-style:dashed; animation:sim-spin 22s linear infinite; }
+.ring-two { width:112px; height:112px; border-color:#a9c9ff65; animation:sim-spin 15s linear infinite reverse; }
+@keyframes sim-spin { to { transform:rotate(360deg); } }
+.sim-orbit-core { width:78px; height:78px; display:grid; place-items:center; border-radius:25px; background:linear-gradient(145deg,#ffffff30,#ffffff12); border:1px solid #ffffff50; color:#fff; box-shadow:0 0 35px #9dc4ff55; }
+.orbit-active .sim-orbit-core { animation:sim-core-pulse 1.7s infinite; }
+@keyframes sim-core-pulse { 50% { box-shadow:0 0 45px #a4c8ffb0; transform:scale(1.06); } }
+.sim-orbit-node { position:absolute; width:29px; height:29px; display:grid; place-items:center; border-radius:10px; color:#fff; background:#4c78c7; border:1px solid #ffffff70; }
+.node-one { top:12px; right:36px; }
+.node-two { bottom:22px; left:10px; }
+.node-three { bottom:15px; right:20px; }
+.sim-orbit-caption { position:absolute; bottom:-2px; display:flex; flex-direction:column; align-items:center; gap:3px; }
+.sim-orbit-caption strong { font-size:9px; letter-spacing:1.3px; }
+.sim-orbit-caption small { color:#bcd0f1; font-size:8px; letter-spacing:1.5px; }
+
+.sim-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin-bottom:20px; }
+.sim-metric-card,.sim-panel { background:#fff; border:1px solid #e7ebf2; border-radius:17px; box-shadow:0 4px 16px #1b315009; }
+.sim-metric-card { position:relative; overflow:hidden; padding:19px 20px 17px; transition:transform .22s,box-shadow .22s; }
+.sim-metric-card:hover { transform:translateY(-3px); box-shadow:0 10px 24px #1b315012; }
+.sim-metric-top { display:flex; justify-content:space-between; align-items:center; gap:8px; color:#7d899c; font-size:11px; font-weight:650; }
+.sim-metric-top svg { width:32px; height:32px; padding:8px; border-radius:10px; color:#5475d7; background:#eef2ff; }
+.sim-metric-card>strong { display:block; margin:12px 0 6px; color:#17243b; font-size:29px; letter-spacing:-.8px; font-variant-numeric:tabular-nums; }
+.sim-metric-card>small { color:#929cad; font-size:10px; }
+.sim-metric-line { position:absolute; bottom:0; left:0; width:100%; height:3px; opacity:.75; }
+.blue-line { background:#6488ed; }.green-line { background:#35b47c; }.red-line { background:#ed7777; }.amber-line { background:#e8ae4e; }
+
+.sim-main-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start; }
+.sim-panel { padding:22px; min-width:0; }
+.sim-panel-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:23px; }
+.sim-section-tag { color:#6680d7; font-size:9px; font-weight:850; letter-spacing:1.5px; }
+.sim-panel-heading h2 { margin:7px 0 6px; color:#1d2a40; font-size:18px; letter-spacing:-.35px; }
+.sim-panel-heading p { margin:0; color:#929cad; font-size:11px; line-height:1.5; }
+.sim-heading-icon { width:39px; height:39px; flex-shrink:0; display:grid; place-items:center; border-radius:12px; color:#5577dc; background:#edf1ff; }
+.sim-field { margin-bottom:22px; }
+.sim-field>label,.sim-field-title label { display:flex; align-items:center; gap:8px; color:#46556d; font-size:12px; font-weight:700; }
+.sim-field label svg { color:#6582d8; }
+.sim-field-title { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:13px; }
+.sim-field-value { padding:5px 9px; border-radius:7px; background:#eef3ff; color:#4268ce; font-size:11px; font-weight:750; }
+.sim-field input[type=range] { display:block; width:100%; accent-color:#5578df; cursor:pointer; }
+.sim-field input:disabled { opacity:.55; cursor:not-allowed; }
+.sim-range-labels { display:flex; justify-content:space-between; color:#a0a9b8; font-size:9px; margin-top:5px; }
+.sim-field>small { display:block; margin-top:8px; color:#9aa4b3; font-size:10px; line-height:1.5; }
+.sim-scenario-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:12px; }
+.sim-scenario-option { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:9px; min-width:0; padding:13px 10px; border:1px solid #e5e9f0; border-radius:12px; background:#fbfcfe; text-align:left; cursor:pointer; transition:.2s ease; }
+.sim-scenario-option:hover:not(:disabled) { border-color:#aebff0; transform:translateY(-2px); }
+.sim-scenario-option.selected { border-color:#6686e7; background:#f1f5ff; box-shadow:0 0 0 2px #6686e71a; }
+.sim-scenario-option:disabled { cursor:not-allowed; opacity:.72; }
+.sim-scenario-check { color:#9ca7b8; }
+.sim-scenario-option.selected .sim-scenario-check { color:#5074dc; }
+.sim-scenario-option strong { color:#344258; font-size:10px; }
+.sim-scenario-option small { color:#929cad; font-size:9px; line-height:1.4; }
+.sim-scenario-description { display:flex; align-items:flex-start; gap:8px; margin-top:11px; padding:10px 11px; border-radius:9px; background:#f5f7fc; color:#718099; font-size:10px; line-height:1.5; }
+.sim-scenario-description svg { flex-shrink:0; color:#6884d8; }
+.sim-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:23px; }
+.sim-actions button { display:flex; justify-content:center; align-items:center; gap:8px; min-height:43px; padding:0 17px; border-radius:10px; font-size:11px; font-weight:750; cursor:pointer; transition:transform .2s,box-shadow .2s,background .2s; }
+.sim-actions button:hover { transform:translateY(-2px); }
+.sim-start-btn { color:white; border:1px solid #5578df; background:linear-gradient(110deg,#5578df,#4164cb); box-shadow:0 5px 13px #5578df30; }
+.sim-start-btn:hover { box-shadow:0 8px 18px #5578df45; }
+.sim-stop-btn { color:#d44d4d; border:1px solid #f4d1d1; background:#fff1f0; }
+.sim-reset-btn { color:#657187; border:1px solid #e0e5ed; background:white; }
+.sim-note { display:flex; align-items:flex-start; gap:9px; margin-top:18px; padding:11px 12px; border-radius:9px; background:#fff8e9; color:#987a39; font-size:10px; line-height:1.55; }
+.sim-note svg { flex-shrink:0; }
+.sim-error { display:flex; align-items:center; gap:9px; margin-top:13px; padding:12px; border-radius:9px; background:#fff0ef; color:#c43f39; font-size:11px; }
+
+.sim-right-column { display:flex; flex-direction:column; gap:18px; min-width:0; }
+.sim-prediction { display:flex; align-items:center; gap:18px; padding:17px; border:1px solid #edf0f5; border-radius:14px; background:#f8faff; }
+.sim-risk-ring { width:98px; height:98px; flex-shrink:0; display:grid; place-items:center; border-radius:50%; background:#e8edfa; }
+.sim-risk-inner { width:80px; height:80px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; border-radius:50%; background:white; color:#7890d5; }
+.sim-risk-inner strong { color:#233b70; font-size:20px; letter-spacing:-.5px; }
+.sim-risk-inner small { color:#96a1b2; font-size:8px; font-weight:800; letter-spacing:.8px; }
+.sim-risk-ring.has-result { background:conic-gradient(#e06b6b var(--risk-angle),#dfe7f6 var(--risk-angle)); }
+.sim-prediction.approve .sim-risk-ring { background:conic-gradient(#35b47c var(--risk-angle),#dfeee5 var(--risk-angle)); }
+.sim-prediction.block .sim-risk-ring { background:conic-gradient(#e45f65 var(--risk-angle),#f6e3e3 var(--risk-angle)); }
+.sim-prediction.review .sim-risk-ring { background:conic-gradient(#e6a841 var(--risk-angle),#f5ecd9 var(--risk-angle)); }
+.sim-prediction-copy { min-width:0; }
+.sim-result-label { color:#8d9bb1; font-size:9px; font-weight:800; letter-spacing:1.2px; }
+.sim-prediction-copy h3 { margin:6px 0; color:#283a58; font-size:19px; }
+.sim-prediction-copy p { margin:0; color:#8491a5; font-size:10px; line-height:1.6; }
+.sim-result-details { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; margin-top:14px; }
+.sim-result-details>div { display:flex; flex-direction:column; gap:5px; padding:12px 0; border-bottom:1px solid #edf0f5; min-width:0; }
+.sim-result-details span { color:#929cad; font-size:10px; }
+.sim-result-details strong { overflow:hidden; text-overflow:ellipsis; color:#35445b; font-size:11px; }
+.sim-result-details .sim-id { font-size:9px; }
+.sim-engine-status { display:flex; align-items:center; gap:9px; padding-top:14px; margin-top:10px; border-top:1px solid #edf0f5; color:#8793a6; font-size:10px; }
+.sim-engine-status strong { margin-left:auto; color:#4a5a72; }
+.engine-dot { width:7px; height:7px; border-radius:50%; background:#a8b1bf; }
+.engine-dot.active { background:#23ae72; box-shadow:0 0 0 4px #23ae7218; animation:sim-blink 1.3s infinite; }
+
+.sim-feed-heading { margin-bottom:12px; }
+.sim-feed-count { padding:5px 9px; border-radius:20px; background:#eff3ff; color:#5978d0; font-size:9px; font-weight:800; }
+.sim-feed-item { display:flex; align-items:center; gap:11px; padding:11px 0; border-bottom:1px solid #eff1f5; animation:sim-feed-in .3s ease both; }
+@keyframes sim-feed-in { from { opacity:0; transform:translateX(8px); } to { opacity:1; transform:translateX(0); } }
+.sim-feed-item:last-child { border-bottom:0; }
+.sim-feed-icon { width:33px; height:33px; flex-shrink:0; display:grid; place-items:center; border-radius:10px; }
+.sim-feed-icon.approve { color:#239663; background:#e9f8ef; }
+.sim-feed-icon.block { color:#d64d51; background:#fff0ef; }
+.sim-feed-icon.review { color:#bc8529; background:#fff6e5; }
+.sim-feed-info { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.sim-feed-info strong { color:#35445a; font-size:10px; }
+.sim-feed-info small { color:#a0a9b7; font-size:9px; }
+.sim-feed-result { display:flex; flex-direction:column; align-items:flex-end; gap:4px; margin-left:auto; }
+.sim-feed-result strong { color:#35445a; font-size:10px; }
+.sim-feed-result span { font-size:9px; font-weight:800; }
+.sim-feed-result .approve { color:#279665; }.sim-feed-result .block { color:#d64d51; }.sim-feed-result .review { color:#b78026; }
+.sim-feed-empty { display:flex; flex-direction:column; align-items:center; text-align:center; padding:22px 15px 12px; }
+.sim-feed-empty>div { width:49px; height:49px; display:grid; place-items:center; margin-bottom:11px; border-radius:16px; background:#eff3ff; color:#6582d9; }
+.sim-feed-empty strong { color:#40506a; font-size:11px; }
+.sim-feed-empty p { max-width:270px; color:#99a3b2; font-size:10px; line-height:1.6; }
+.sim-summary-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; padding:17px 20px; border:1px solid #e7ebf2; border-radius:15px; background:#fff; }
+.sim-summary-strip>div { display:grid; grid-template-columns:22px 1fr; gap:4px 8px; align-items:center; min-width:0; }
+.sim-summary-strip svg { grid-row:span 2; color:#6682d8; }
+.sim-summary-strip span { color:#929cad; font-size:9px; }
+.sim-summary-strip strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#3b4a61; font-size:11px; }
+
+@media(max-width:1100px) {
+  .sim-main-grid { grid-template-columns:1fr; }
+  .sim-right-column { display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+}
+@media(max-width:760px) {
+  .sim-page { padding:17px; }
+  .sim-hero { padding:25px; }
+  .sim-orbit { transform:scale(.78); margin:0 -10px 0 0; flex-basis:135px; }
+  .sim-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sim-right-column { display:flex; }
+  .sim-summary-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:520px) {
+  .sim-heading { align-items:flex-start; flex-direction:column; }
+  .sim-hero { padding:22px; }
+  .sim-orbit { display:none; }
+  .sim-metric-card { padding:15px; }
+  .sim-metric-card>strong { font-size:24px; }
+  .sim-panel { padding:17px; }
+  .sim-scenario-options { grid-template-columns:1fr; }
+  .sim-scenario-option { display:grid; grid-template-columns:22px 1fr; gap:4px 8px; }
+  .sim-scenario-check { grid-row:span 2; }
+  .sim-scenario-option small { grid-column:2; }
+  .sim-result-details { grid-template-columns:1fr; }
+  .sim-summary-strip { padding:14px; }
+}
+
+/* ===== DT-UPI PREMIUM WHITE SIMULATOR ===== */
+
+.sim-page {
+  background: #ffffff;
+  color: #17243b;
+}
+
+.sim-heading p,
+.sim-panel-heading p {
+  color: #64748b;
+}
+
+.sim-hero {
+  background: linear-gradient(120deg, #ffffff 0%, #f5f8ff 65%, #edf4ff 100%);
+  color: #17243b;
+  border: 1px solid #e1e9f5;
+  box-shadow: 0 10px 30px rgba(30, 60, 100, .07);
+}
+
+.sim-hero:before,
+.sim-hero:after {
+  border-color: #dce7f7;
+}
+
+.sim-hero-label {
+  color: #4775bd;
+}
+
+.sim-hero h2 {
+  color: #17243b;
+}
+
+.sim-hero h2 span {
+  color: #3975ce;
+}
+
+.sim-hero-copy>p {
+  color: #64748b;
+}
+
+.sim-hero-meta span {
+  color: #526783;
+}
+
+.sim-hero-meta svg {
+  color: #3975ce;
+}
+
+.sim-orbit-ring {
+  border-color: #b9cce8;
+}
+
+.ring-two {
+  border-color: #8eaddb;
+}
+
+.sim-orbit-core {
+  background: linear-gradient(145deg, #ffffff, #e8f1ff);
+  border: 1px solid #d3e2f6;
+  color: #3475cf;
+  box-shadow: 0 8px 25px rgba(45, 100, 180, .12);
+}
+
+.sim-orbit-node {
+  background: #ffffff;
+  color: #3475cf;
+  border: 1px solid #d7e3f3;
+  box-shadow: 0 3px 10px rgba(30, 60, 100, .08);
+}
+
+.sim-orbit-caption strong {
+  color: #315b91;
+}
+
+.sim-orbit-caption small {
+  color: #8192aa;
+}
+
+.sim-metric-card,
+.sim-panel {
+  background: #ffffff;
+  border-color: #e5eaf2;
+  box-shadow: 0 5px 20px rgba(25, 45, 75, .045);
+}
+
+.sim-metric-top {
+  color: #53647d;
+}
+
+.sim-metric-card>small {
+  color: #718096;
+}
+
+.sim-panel-heading h2 {
+  color: #17243b;
+}
+
+.sim-section-tag {
+  color: #3975ce;
+}
+
+.sim-field>label,
+.sim-field-title label {
+  color: #34445d;
+}
+
+.sim-scenario-option {
+  background: #ffffff;
+}
+
+.sim-scenario-option strong {
+  color: #253750;
+}
+
+.sim-scenario-option small {
+  color: #64748b;
+}
+
+.sim-scenario-description {
+  background: #f5f8fd;
+  color: #526783;
+}
+
+.sim-prediction {
+  background: #f7f9fd;
+  border-color: #e5eaf2;
+}
+
+.sim-prediction-copy h3 {
+  color: #17243b;
+}
+
+.sim-prediction-copy p {
+  color: #64748b;
+}
+
+.sim-result-details span,
+.sim-engine-status {
+  color: #64748b;
+}
+
+.sim-result-details strong {
+  color: #263b57;
+}
+
+.sim-feed-info strong,
+.sim-feed-result strong {
+  color: #263b57;
+}
+
+.sim-feed-info small {
+  color: #718096;
+}
+
+.sim-summary-strip {
+  background: #ffffff;
+  border-color: #e5eaf2;
+}
+
+.sim-summary-strip span {
+  color: #64748b;
+}
+
+.sim-summary-strip strong {
+  color: #263b57;
+}
+
+@media(max-width:760px) {
+  .sim-hero {
+    background: linear-gradient(120deg, #ffffff, #f0f5ff);
+  }
+}
+
+/* =========================================================
+   DT-UPI GLOBAL THEME SUPPORT — SIMULATOR
+   Light remains the existing default.
+========================================================= */
+
+html[data-theme="dark"] .sim-page,
+html[data-project-theme="neural"] .sim-page {
+  background: var(--dt-page-bg, #101722);
+  color: var(--dt-page-text, #edf3fb);
+}
+
+html[data-theme="dark"] .sim-page {
+  --dt-page-bg: #101722;
+  --dt-page-text: #edf3fb;
+  --dt-card: #182332;
+  --dt-card-soft: #202d3d;
+  --dt-line: #2b394b;
+  --dt-muted: #a1aec0;
+  --dt-accent: #78b5ff;
+}
+
+html[data-project-theme="neural"] .sim-page {
+  --dt-page-bg: #171126;
+  --dt-page-text: #f2eaff;
+  --dt-card: #211936;
+  --dt-card-soft: #2b2043;
+  --dt-line: #403257;
+  --dt-muted: #b8a9ce;
+  --dt-accent: #b58aff;
+}
+
+html[data-theme="dark"] .sim-page .sim-heading h1,
+html[data-project-theme="neural"] .sim-page .sim-heading h1,
+html[data-theme="dark"] .sim-page .sim-panel-heading h2,
+html[data-project-theme="neural"] .sim-page .sim-panel-heading h2,
+html[data-theme="dark"] .sim-page .sim-metric-card > strong,
+html[data-project-theme="neural"] .sim-page .sim-metric-card > strong,
+html[data-theme="dark"] .sim-page .sim-prediction-copy h3,
+html[data-project-theme="neural"] .sim-page .sim-prediction-copy h3,
+html[data-theme="dark"] .sim-page .sim-result-details strong,
+html[data-project-theme="neural"] .sim-page .sim-result-details strong,
+html[data-theme="dark"] .sim-page .sim-summary-strip strong,
+html[data-project-theme="neural"] .sim-page .sim-summary-strip strong,
+html[data-theme="dark"] .sim-page .sim-feed-info strong,
+html[data-project-theme="neural"] .sim-page .sim-feed-info strong,
+html[data-theme="dark"] .sim-page .sim-feed-result strong,
+html[data-project-theme="neural"] .sim-page .sim-feed-result strong {
+  color: var(--dt-page-text) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-heading p,
+html[data-project-theme="neural"] .sim-page .sim-heading p,
+html[data-theme="dark"] .sim-page .sim-panel-heading p,
+html[data-project-theme="neural"] .sim-page .sim-panel-heading p,
+html[data-theme="dark"] .sim-page .sim-metric-top,
+html[data-project-theme="neural"] .sim-page .sim-metric-top,
+html[data-theme="dark"] .sim-page .sim-metric-card > small,
+html[data-project-theme="neural"] .sim-page .sim-metric-card > small,
+html[data-theme="dark"] .sim-page .sim-result-details span,
+html[data-project-theme="neural"] .sim-page .sim-result-details span,
+html[data-theme="dark"] .sim-page .sim-engine-status,
+html[data-project-theme="neural"] .sim-page .sim-engine-status,
+html[data-theme="dark"] .sim-page .sim-feed-info small,
+html[data-project-theme="neural"] .sim-page .sim-feed-info small,
+html[data-theme="dark"] .sim-page .sim-summary-strip span,
+html[data-project-theme="neural"] .sim-page .sim-summary-strip span {
+  color: var(--dt-muted) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-metric-card,
+html[data-project-theme="neural"] .sim-page .sim-metric-card,
+html[data-theme="dark"] .sim-page .sim-panel,
+html[data-project-theme="neural"] .sim-page .sim-panel,
+html[data-theme="dark"] .sim-page .sim-summary-strip,
+html[data-project-theme="neural"] .sim-page .sim-summary-strip {
+  background: var(--dt-card) !important;
+  border-color: var(--dt-line) !important;
+  color: var(--dt-page-text);
+  box-shadow: 0 5px 20px rgba(0,0,0,.16);
+}
+
+html[data-theme="dark"] .sim-page .sim-hero,
+html[data-project-theme="neural"] .sim-page .sim-hero {
+  background: linear-gradient(120deg, var(--dt-card), var(--dt-card-soft)) !important;
+  color: var(--dt-page-text) !important;
+  border: 1px solid var(--dt-line) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-hero h2,
+html[data-project-theme="neural"] .sim-page .sim-hero h2 {
+  color: var(--dt-page-text) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-hero-copy > p,
+html[data-project-theme="neural"] .sim-page .sim-hero-copy > p,
+html[data-theme="dark"] .sim-page .sim-hero-meta span,
+html[data-project-theme="neural"] .sim-page .sim-hero-meta span,
+html[data-theme="dark"] .sim-page .sim-orbit-caption strong,
+html[data-project-theme="neural"] .sim-page .sim-orbit-caption strong {
+  color: var(--dt-muted) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-hero-label,
+html[data-project-theme="neural"] .sim-page .sim-hero-label,
+html[data-theme="dark"] .sim-page .sim-section-tag,
+html[data-project-theme="neural"] .sim-page .sim-section-tag {
+  color: var(--dt-accent) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-hero:before,
+html[data-theme="dark"] .sim-page .sim-hero:after,
+html[data-project-theme="neural"] .sim-page .sim-hero:before,
+html[data-project-theme="neural"] .sim-page .sim-hero:after,
+html[data-theme="dark"] .sim-page .sim-orbit-ring,
+html[data-project-theme="neural"] .sim-page .sim-orbit-ring {
+  border-color: var(--dt-line) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-orbit-core,
+html[data-project-theme="neural"] .sim-page .sim-orbit-core,
+html[data-theme="dark"] .sim-page .sim-orbit-node,
+html[data-project-theme="neural"] .sim-page .sim-orbit-node {
+  background: var(--dt-card-soft) !important;
+  color: var(--dt-accent) !important;
+  border-color: var(--dt-line) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-scenario-option,
+html[data-project-theme="neural"] .sim-page .sim-scenario-option,
+html[data-theme="dark"] .sim-page .sim-prediction,
+html[data-project-theme="neural"] .sim-page .sim-prediction,
+html[data-theme="dark"] .sim-page .sim-risk-inner,
+html[data-project-theme="neural"] .sim-page .sim-risk-inner {
+  background: var(--dt-card-soft) !important;
+  border-color: var(--dt-line) !important;
+  color: var(--dt-page-text);
+}
+
+html[data-theme="dark"] .sim-page .sim-scenario-option strong,
+html[data-project-theme="neural"] .sim-page .sim-scenario-option strong,
+html[data-theme="dark"] .sim-page .sim-risk-inner strong,
+html[data-project-theme="neural"] .sim-page .sim-risk-inner strong {
+  color: var(--dt-page-text) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-scenario-option small,
+html[data-project-theme="neural"] .sim-page .sim-scenario-option small,
+html[data-theme="dark"] .sim-page .sim-prediction-copy p,
+html[data-project-theme="neural"] .sim-page .sim-prediction-copy p {
+  color: var(--dt-muted) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-scenario-option.selected,
+html[data-project-theme="neural"] .sim-page .sim-scenario-option.selected {
+  border-color: var(--dt-accent) !important;
+  background: var(--dt-card-soft) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-scenario-description,
+html[data-project-theme="neural"] .sim-page .sim-scenario-description,
+html[data-theme="dark"] .sim-page .sim-feed-empty > div,
+html[data-project-theme="neural"] .sim-page .sim-feed-empty > div {
+  background: var(--dt-card-soft) !important;
+  color: var(--dt-muted) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-result-details > div,
+html[data-project-theme="neural"] .sim-page .sim-result-details > div,
+html[data-theme="dark"] .sim-page .sim-engine-status,
+html[data-project-theme="neural"] .sim-page .sim-engine-status,
+html[data-theme="dark"] .sim-page .sim-feed-item,
+html[data-project-theme="neural"] .sim-page .sim-feed-item {
+  border-color: var(--dt-line) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-field > label,
+html[data-project-theme="neural"] .sim-page .sim-field > label,
+html[data-theme="dark"] .sim-page .sim-field-title label,
+html[data-project-theme="neural"] .sim-page .sim-field-title label {
+  color: var(--dt-page-text) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-field-value,
+html[data-project-theme="neural"] .sim-page .sim-field-value {
+  background: var(--dt-card-soft) !important;
+  color: var(--dt-accent) !important;
+}
+
+html[data-theme="dark"] .sim-page .sim-status,
+html[data-project-theme="neural"] .sim-page .sim-status {
+  background: var(--dt-card-soft);
+  color: var(--dt-muted);
+}
+
+html[data-theme="dark"] .sim-page .sim-reset-btn,
+html[data-project-theme="neural"] .sim-page .sim-reset-btn {
+  background: var(--dt-card-soft);
+  border-color: var(--dt-line);
+  color: var(--dt-page-text);
+}
+
+html[data-theme="dark"] .sim-page .sim-note,
+html[data-project-theme="neural"] .sim-page .sim-note {
+  background: var(--dt-card-soft);
+  color: var(--dt-muted);
+}
+
+html[data-theme="dark"] .sim-page .sim-feed-empty strong,
+html[data-project-theme="neural"] .sim-page .sim-feed-empty strong {
+  color: var(--dt-page-text);
+}

@@ -1,0 +1,48 @@
+.reports-page{padding:28px;color:var(--text,#202433)}
+.reports-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.reports-eyebrow{font-size:10px;font-weight:750;letter-spacing:1.4px;color:#758096}
+.reports-header h1{font-size:27px;margin:7px 0}
+.reports-header p,.reports-panel-heading p{color:#858b9a;font-size:13px;margin:0}
+.reports-refresh,.reports-export{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e1e5ed;background:#fff;border-radius:9px;padding:10px 14px;cursor:pointer;color:#34415a}
+.reports-refresh:disabled,.reports-export:disabled{opacity:.55;cursor:not-allowed}
+.reports-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:18px}
+.reports-summary article{display:grid;grid-template-columns:36px 1fr;align-items:center;column-gap:12px;background:#fff;border:1px solid #e9edf3;border-radius:13px;padding:17px}
+.reports-summary svg{grid-row:span 2;color:#3978e8;width:23px;height:23px}
+.reports-summary span{font-size:12px;color:#858b9a}
+.reports-summary strong{font-size:24px}
+.reports-panel,.reports-preview{background:#fff;border:1px solid #e9edf3;border-radius:14px;padding:21px;margin-bottom:18px}
+.reports-panel-heading h2,.reports-preview h2{font-size:16px;margin:0 0 6px}
+.reports-type-switch{display:flex;gap:9px;margin:20px 0;flex-wrap:wrap}
+.reports-type-switch button{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #e2e6ed;background:#fff;color:#626d80;border-radius:9px;cursor:pointer}
+.reports-type-switch button.selected{background:#edf3ff;border-color:#cbdcff;color:#2864cb;font-weight:650}
+.reports-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:13px}
+.reports-filters label{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#687386;font-weight:600;min-width:0}
+.reports-filters label>span{display:flex;align-items:center;gap:5px}
+.reports-filters input,.reports-filters select{box-sizing:border-box;width:100%;min-width:0;border:1px solid #e1e5ed;border-radius:8px;padding:11px;background:#fff;color:#30394a;font:inherit}
+.reports-search{display:flex;align-items:center;gap:8px;border:1px solid #e1e5ed;border-radius:8px;padding:0 10px}
+.reports-search svg{color:#929aaa;flex-shrink:0}
+.reports-search input{border:0;outline:0;padding-left:0}
+.reports-export-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #edf0f4;margin-top:20px;padding-top:17px}
+.reports-export-row>div span{color:#858b9a;font-size:12px}
+.reports-export{background:#2869d7;color:#fff;border-color:#2869d7;font-weight:650}
+.reports-export:hover{background:#1e58bd}
+.reports-message{font-size:12px;color:#168454;margin:12px 0 0}
+.reports-validation,.reports-error{font-size:13px;color:#b83232;background:#fff0f0;padding:11px;border-radius:8px}
+.reports-error{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.reports-loading,.reports-empty{padding:25px;text-align:center;color:#858b9a;font-size:13px}
+.reports-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.reports-preview-heading span{font-size:11px;color:#929aaa}
+.reports-table-wrap{overflow-x:auto}
+.reports-table-wrap table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
+.reports-table-wrap th{background:#f7f8fb;color:#778195;font-weight:650;white-space:nowrap}
+.reports-table-wrap th,.reports-table-wrap td{padding:12px 10px;border-bottom:1px solid #edf0f4}
+.reports-table-wrap td{color:#465064;white-space:nowrap}
+.reports-status{display:inline-block;border-radius:20px;padding:4px 8px;background:#f0f2f6;color:#596579;font-size:10px;font-weight:700}
+.reports-status.approve{background:#e8f7ef;color:#168454}
+.reports-status.review{background:#fff4df;color:#b77917}
+.reports-status.block{background:#ffeded;color:#c43f3f}
+.reports-footnote{font-size:11px;color:#929aaa;margin-top:14px}
+.reports-spin{animation:reports-spin 1s linear infinite}
+@keyframes reports-spin{to{transform:rotate(360deg)}}
+@media(max-width:950px){.reports-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.reports-page{padding:17px}.reports-header{align-items:flex-start;flex-direction:column}.reports-summary{grid-template-columns:1fr}.reports-filters{grid-template-columns:1fr}.reports-export-row{align-items:flex-start;flex-direction:column}}

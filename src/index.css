@@ -1,0 +1,39 @@
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #202536;
+  background: #f5f6fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --app-bg: #f5f6fa;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --surface-soft: #f8f9fc;
+  --text-primary: #202536;
+  --text-secondary: #778197;
+  --border-color: rgba(40, 50, 75, 0.09);
+  --accent: #647eea;
+  --accent-soft: #edf0ff;
+  --glass-shadow: 0 8px 30px rgba(35, 45, 75, 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
