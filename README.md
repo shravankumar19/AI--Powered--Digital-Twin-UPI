@@ -28,69 +28,69 @@ DT-UPI aims to provide an integrated environment for understanding transaction b
 
 ### Landing Page
 
-![DT-UPI landing page](docs/images/01-introduction.png)
+[![DT-UPI landing page](docs/images/01-introduction.png)](docs/images/01-introduction.png)
 
 ### Login
 
-![Login screen](docs/images/11-login-screen.png)
+[![Login screen](docs/images/11-login-screen.png)](docs/images/11-login-screen.png)
 
 ### 👤 Simulation User Workspace
 
 **Dashboard overview**
 
-![User dashboard](docs/images/02-user-dashboard.png)
+[![User dashboard](docs/images/02-user-dashboard.png)](docs/images/02-user-dashboard.png)
 
 **UPI transaction simulator**
 
-![UPI transaction simulator](docs/images/03-transaction-simulator.png)
+[![UPI transaction simulator](docs/images/03-transaction-simulator.png)](docs/images/03-transaction-simulator.png)
 
 **Simulator workspace**
 
-![Simulator workspace](docs/images/12-simulator-workspace.png)
+[![Simulator workspace](docs/images/12-simulator-workspace.png)](docs/images/12-simulator-workspace.png)
 
 **Simulation user dashboard**
 
-![Simulation user dashboard](docs/images/13-user-simulation-dashboard.png)
+[![Simulation user dashboard](docs/images/13-user-simulation-dashboard.png)](docs/images/13-user-simulation-dashboard.png)
 
 **My AI risk insights**
 
-![AI risk insights](docs/images/04-ai-risk-insights.png)
+[![AI risk insights](docs/images/04-ai-risk-insights.png)](docs/images/04-ai-risk-insights.png)
 
 **My digital twin**
 
-![My digital twin](docs/images/05-my-digital-twin.png)
+[![My digital twin](docs/images/05-my-digital-twin.png)](docs/images/05-my-digital-twin.png)
 
 **Notification centre**
 
-![Notification centre](docs/images/06-notification-centre.png)
+[![Notification centre](docs/images/06-notification-centre.png)](docs/images/06-notification-centre.png)
 
 ### 🕵️ Fraud Analyst Workspace
 
 **Fraud intelligence dashboard**
 
-![Fraud analyst dashboard](docs/images/14-fraud-analyst-dashboard.png)
+[![Fraud analyst dashboard](docs/images/14-fraud-analyst-dashboard.png)](docs/images/14-fraud-analyst-dashboard.png)
 
 **Alert triage centre**
 
-![Alert triage centre](docs/images/08-alert-triage-centre.png)
+[![Alert triage centre](docs/images/08-alert-triage-centre.png)](docs/images/08-alert-triage-centre.png)
 
 ### 🛡️ Admin Workspace
 
 **Admin command centre**
 
-![Admin command centre](docs/images/15-admin-command-centre.png)
+[![Admin command centre](docs/images/15-admin-command-centre.png)](docs/images/15-admin-command-centre.png)
 
 **Transactions explorer**
 
-![Transactions explorer](docs/images/07-transactions-explorer.png)
+[![Transactions explorer](docs/images/07-transactions-explorer.png)](docs/images/07-transactions-explorer.png)
 
 **AI intelligence centre**
 
-![AI intelligence centre](docs/images/10-ai-intelligence-centre.png)
+[![AI intelligence centre](docs/images/10-ai-intelligence-centre.png)](docs/images/10-ai-intelligence-centre.png)
 
 **User & access management**
 
-![User access management](docs/images/09-user-access-management.png)
+[![User access management](docs/images/09-user-access-management.png)](docs/images/09-user-access-management.png)
 
 ## 🧭 Pages to Visit
 
