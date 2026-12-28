@@ -24,6 +24,133 @@ It provides three dedicated workspaces:
 
 DT-UPI aims to provide an integrated environment for understanding transaction behaviour and supporting intelligent financial fraud analysis.
 
+## 📸 Screenshots
+
+### Landing Page
+
+![DT-UPI landing page](docs/images/01-introduction.png)
+
+### Login
+
+![Login screen](docs/images/11-login-screen.png)
+
+### 👤 Simulation User Workspace
+
+**Dashboard overview**
+
+![User dashboard](docs/images/02-user-dashboard.png)
+
+**UPI transaction simulator**
+
+![UPI transaction simulator](docs/images/03-transaction-simulator.png)
+
+**Simulator workspace**
+
+![Simulator workspace](docs/images/12-simulator-workspace.png)
+
+**Simulation user dashboard**
+
+![Simulation user dashboard](docs/images/13-user-simulation-dashboard.png)
+
+**My AI risk insights**
+
+![AI risk insights](docs/images/04-ai-risk-insights.png)
+
+**My digital twin**
+
+![My digital twin](docs/images/05-my-digital-twin.png)
+
+**Notification centre**
+
+![Notification centre](docs/images/06-notification-centre.png)
+
+### 🕵️ Fraud Analyst Workspace
+
+**Fraud intelligence dashboard**
+
+![Fraud analyst dashboard](docs/images/14-fraud-analyst-dashboard.png)
+
+**Alert triage centre**
+
+![Alert triage centre](docs/images/08-alert-triage-centre.png)
+
+### 🛡️ Admin Workspace
+
+**Admin command centre**
+
+![Admin command centre](docs/images/15-admin-command-centre.png)
+
+**Transactions explorer**
+
+![Transactions explorer](docs/images/07-transactions-explorer.png)
+
+**AI intelligence centre**
+
+![AI intelligence centre](docs/images/10-ai-intelligence-centre.png)
+
+**User & access management**
+
+![User access management](docs/images/09-user-access-management.png)
+
+## 🧭 Pages to Visit
+
+Every page a visitor should check, grouped by workspace. Pages with a screenshot in the gallery above are marked 📸.
+
+**Public**
+
+| Page | Purpose | Screenshot |
+|---|---|---|
+| Landing page | Introduction to DT-UPI | 📸 |
+| Login | Sign in to a workspace | 📸 |
+
+**👤 Simulation User Workspace**
+
+| Page | Purpose | Screenshot |
+|---|---|---|
+| Overview | Personal activity summary | 📸 |
+| UPI Transaction Simulator | Run simulated payments | 📸 |
+| My Transactions | Personal transaction history | |
+| My AI Risk Insights | Explanations of risk scores | 📸 |
+| Transaction Analytics | Activity charts | |
+| My Digital Twin | Personal behaviour profile | 📸 |
+| Notification Centre | Alerts and notifications | 📸 |
+| My Profile | Profile details | |
+| Security & Privacy | Account security settings | |
+| Help & Support | Support information | |
+
+**🕵️ Fraud Analyst Workspace**
+
+| Page | Purpose | Screenshot |
+|---|---|---|
+| Overview | Fraud intelligence dashboard | 📸 |
+| Alert Triage Centre | Prioritised fraud alerts | 📸 |
+| Case Analytics | Case volume and status | |
+| Fraud Network Explorer | Interactive network graph | |
+| UPI Fraud Campaign Intelligence | Coordinated campaign patterns | |
+| Investigations | Case review and evidence | |
+
+**🛡️ Admin Workspace**
+
+| Page | Purpose | Screenshot |
+|---|---|---|
+| Overview | Platform command centre | 📸 |
+| Digital Twin | Digital twin monitoring | |
+| Transactions | Transactions explorer | 📸 |
+| Simulator | Simulation controls | |
+| AI Intelligence | Model health and detection pipeline | 📸 |
+| Adversarial Testing | Adversarial model testing | |
+| Research Studio | Research experiments | |
+| Drift Monitor | Model and data drift | |
+| Resilience Lab | System resilience experiments | |
+| System Observability | System health | |
+| Model Registry | ML model management | |
+| Risk Rules | Thresholds and policies | |
+| Audit & Compliance | Audit records | |
+| Notification Centre | Administrative notifications | |
+| User Management | Accounts, roles and status | 📸 |
+| Settings & Configuration | Platform configuration | |
+| Investigations | Fraud investigation management | |
+
 ## ✨ Core Capabilities
 
 - 💳 UPI transaction simulation and risk assessment.
@@ -345,10 +472,6 @@ When the backend is running, open: http://localhost:8000/docs
 The repository includes the XGBoost V1 model artifact at `ml/upi_xgboost_v1.pkl`.
 
 The backend must be able to access this compatible artifact at its configured model path. Follow the backend requirements and configuration before running the complete application.
-
-## 📸 Project Screenshots
-
-Screenshots of the DT-UPI landing page, dashboards, simulation tools, fraud intelligence interfaces, and administrative workspace are available in `docs/images/`.
 
 ## 🔬 Research & Future Development
 
