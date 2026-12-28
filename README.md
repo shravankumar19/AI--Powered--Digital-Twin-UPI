@@ -1,267 +1,176 @@
-# 🚀 AI-Powered Digital Twin for UPI Transaction Intelligence and Fraud Detection
+# AI-Powered Digital Twin for UPI Transaction Intelligence and Fraud Detection.
 
 <p align="center">
 
-**DT-UPI — Digital Twin for UPI**
+DT-UPI | Digital Twin for UPI
 
-An intelligent platform for transaction simulation, AI-powered fraud detection, explainable risk analysis, and financial intelligence.
+Simulate. Analyze. Explain. Investigate.
+
+An intelligent full-stack platform for UPI transaction simulation, AI-powered fraud detection, explainable risk analysis, and financial transaction intelligence.
 
 </p>
 
 ---
 
-## 🌐 Project Overview
+## 1. Project Overview
 
-DT-UPI is a full-stack AI-powered digital twin platform designed to simulate UPI transactions, analyze financial transaction behaviour, identify suspicious activities, and provide explainable AI-driven risk insights.
+DT-UPI is a full-stack AI-powered digital twin platform designed to simulate UPI transactions, analyze transaction behaviour, identify suspicious financial activities, and provide explainable AI-driven risk insights.
 
-The platform integrates a modern React frontend, a Python FastAPI backend, machine learning-based fraud detection, transaction intelligence, and interactive digital twin visualizations.
+The platform integrates a modern React frontend, Python FastAPI backend, SQLite database, machine learning models, and interactive transaction intelligence tools.
 
-It provides three dedicated workspaces:
+It provides three dedicated role-based workspaces:
 
-- 🛡️ **Admin Workspace** — Platform administration, monitoring, configuration, and system intelligence.
-- 🕵️ **Fraud Analyst Workspace** — Fraud detection, alert triage, network analysis, and investigation management.
-- 👤 **Simulation User Workspace** — UPI transaction simulation, personal analytics, and digital twin insights.
+* 🛡️ Admin Workspace — Centralized platform administration, system monitoring, AI intelligence, and configuration.
+* 🕵️ Fraud Analyst Workspace — Fraud alert analysis, investigation management, network exploration, and campaign intelligence.
+* 👤 Simulation User Workspace — UPI transaction simulation, personal analytics, and digital twin insights.
 
-DT-UPI aims to provide an integrated environment for understanding transaction behaviour and supporting intelligent financial fraud analysis.
+## 2. Core Capabilities
 
-## 📸 Screenshots
+* 💳 UPI transaction simulation and risk assessment.
+* 🤖 Machine learning-based fraud detection using XGBoost.
+* 🔍 Explainable AI using SHAP.
+* 🧠 Digital twin and transaction behaviour analysis.
+* 🕸️ Interactive fraud network visualization.
+* 🚨 Fraud alerts and notification management.
+* 🕵️ Investigation and case management.
+* 📊 Transaction analytics and reporting.
+* ⚙️ Configurable risk policies and thresholds.
+* 🧪 Adversarial testing and research experimentation.
+* 📈 Model registry and drift monitoring.
+* 🔐 Authentication and role-based access control.
 
-### Landing Page
+## 3. Technology Stack
 
-[![DT-UPI landing page](docs/images/01-introduction.png)](docs/images/01-introduction.png)
+🖥️ Frontend Technologies
 
-### Login
+Technology	Purpose
+React 19	Component-based user interface
+Vite	Frontend development and build tool
+JavaScript	Application logic
+CSS	Styling and responsive layouts
+Lucide React	Icon library
+Framer Motion	UI animations
+Recharts	Data visualization
+React Router DOM	Frontend routing
 
-[![Login screen](docs/images/11-login-screen.png)](docs/images/11-login-screen.png)
+⚙️ Backend Technologies
 
-### 👤 Simulation User Workspace
+Technology	Purpose
+Python	Backend programming
+FastAPI	REST API framework
+Uvicorn	ASGI application server
+SQLite	Database
+Pydantic	Data validation
+Password hashing	Secure password storage
 
-**Dashboard overview**
+🧠 AI & Machine Learning Technologies
 
-[![User dashboard](docs/images/02-user-dashboard.png)](docs/images/02-user-dashboard.png)
+Technology	Purpose
+XGBoost	Fraud classification
+Scikit-learn	Machine learning utilities
+SHAP	Model explainability
+Pandas	Data processing
+NumPy	Numerical computation
+Joblib	Model serialization
 
-**UPI transaction simulator**
+## 4. System Architecture
 
-[![UPI transaction simulator](docs/images/03-transaction-simulator.png)](docs/images/03-transaction-simulator.png)
+DT-UPI follows a modular full-stack architecture connecting the frontend, backend APIs, database, and AI/ML components.
 
-**Simulator workspace**
-
-[![Simulator workspace](docs/images/12-simulator-workspace.png)](docs/images/12-simulator-workspace.png)
-
-**Simulation user dashboard**
-
-[![Simulation user dashboard](docs/images/13-user-simulation-dashboard.png)](docs/images/13-user-simulation-dashboard.png)
-
-**My AI risk insights**
-
-[![AI risk insights](docs/images/04-ai-risk-insights.png)](docs/images/04-ai-risk-insights.png)
-
-**My digital twin**
-
-[![My digital twin](docs/images/05-my-digital-twin.png)](docs/images/05-my-digital-twin.png)
-
-**Notification centre**
-
-[![Notification centre](docs/images/06-notification-centre.png)](docs/images/06-notification-centre.png)
-
-### 🕵️ Fraud Analyst Workspace
-
-**Fraud intelligence dashboard**
-
-[![Fraud analyst dashboard](docs/images/14-fraud-analyst-dashboard.png)](docs/images/14-fraud-analyst-dashboard.png)
-
-**Alert triage centre**
-
-[![Alert triage centre](docs/images/08-alert-triage-centre.png)](docs/images/08-alert-triage-centre.png)
-
-### 🛡️ Admin Workspace
-
-**Admin command centre**
-
-[![Admin command centre](docs/images/15-admin-command-centre.png)](docs/images/15-admin-command-centre.png)
-
-**Transactions explorer**
-
-[![Transactions explorer](docs/images/07-transactions-explorer.png)](docs/images/07-transactions-explorer.png)
-
-**AI intelligence centre**
-
-[![AI intelligence centre](docs/images/10-ai-intelligence-centre.png)](docs/images/10-ai-intelligence-centre.png)
-
-**User & access management**
-
-[![User access management](docs/images/09-user-access-management.png)](docs/images/09-user-access-management.png)
-
-## 🧭 Pages to Visit
-
-Every page a visitor should check, grouped by workspace. Pages with a screenshot in the gallery above are marked 📸.
-
-**Public**
-
-| Page | Purpose | Screenshot |
-|---|---|---|
-| Landing page | Introduction to DT-UPI | 📸 |
-| Login | Sign in to a workspace | 📸 |
-
-**👤 Simulation User Workspace**
-
-| Page | Purpose | Screenshot |
-|---|---|---|
-| Overview | Personal activity summary | 📸 |
-| UPI Transaction Simulator | Run simulated payments | 📸 |
-| My Transactions | Personal transaction history | |
-| My AI Risk Insights | Explanations of risk scores | 📸 |
-| Transaction Analytics | Activity charts | |
-| My Digital Twin | Personal behaviour profile | 📸 |
-| Notification Centre | Alerts and notifications | 📸 |
-| My Profile | Profile details | |
-| Security & Privacy | Account security settings | |
-| Help & Support | Support information | |
-
-**🕵️ Fraud Analyst Workspace**
-
-| Page | Purpose | Screenshot |
-|---|---|---|
-| Overview | Fraud intelligence dashboard | 📸 |
-| Alert Triage Centre | Prioritised fraud alerts | 📸 |
-| Case Analytics | Case volume and status | |
-| Fraud Network Explorer | Interactive network graph | |
-| UPI Fraud Campaign Intelligence | Coordinated campaign patterns | |
-| Investigations | Case review and evidence | |
-
-**🛡️ Admin Workspace**
-
-| Page | Purpose | Screenshot |
-|---|---|---|
-| Overview | Platform command centre | 📸 |
-| Digital Twin | Digital twin monitoring | |
-| Transactions | Transactions explorer | 📸 |
-| Simulator | Simulation controls | |
-| AI Intelligence | Model health and detection pipeline | 📸 |
-| Adversarial Testing | Adversarial model testing | |
-| Research Studio | Research experiments | |
-| Drift Monitor | Model and data drift | |
-| Resilience Lab | System resilience experiments | |
-| System Observability | System health | |
-| Model Registry | ML model management | |
-| Risk Rules | Thresholds and policies | |
-| Audit & Compliance | Audit records | |
-| Notification Centre | Administrative notifications | |
-| User Management | Accounts, roles and status | 📸 |
-| Settings & Configuration | Platform configuration | |
-| Investigations | Fraud investigation management | |
-
-## ✨ Core Capabilities
-
-- 💳 UPI transaction simulation and risk assessment.
-- 🤖 AI-powered fraud detection using XGBoost.
-- 🔍 Explainable AI using SHAP.
-- 🧠 Digital twin and transaction behaviour analysis.
-- 🕸️ Interactive fraud network visualization.
-- 🚨 Real-time-style risk alerts and notification management.
-- 🕵️ Fraud investigation and case management.
-- 📊 Transaction analytics and reporting.
-- ⚙️ Risk policy and threshold management.
-- 🧪 Adversarial testing and research experimentation.
-- 📈 Model registry and drift monitoring.
-- 🔐 Authentication and role-based access control.
-
-## 🏗️ System Architecture
-
-DT-UPI follows a modular full-stack architecture connecting the frontend, backend APIs, database, and machine learning components.
-
-```text
-                 DT-UPI PLATFORM
-                        │
-          ┌─────────────┴─────────────┐
-          │                           │
-     FRONTEND                    BACKEND
-   React 19 + Vite              Python + FastAPI
-          │                           │
-          │                      REST APIs
-          │                           │
-          │             ┌─────────────┴────────────┐
-          │             │                          │
-          │         SQLite Database          AI / ML Engine
-          │             │                          │
-          │        Transactions               XGBoost V1
-          │        Users                      SHAP
-          │        Notifications              Scikit-learn
-          │        Investigations             Model Evaluation
-          │             │                          │
-          └─────────────┴──────────────────────────┘
-                        │
-               THREE WORKSPACES
-                        │
-          ┌─────────────┼─────────────┐
-          │             │             │
-        ADMIN       FRAUD ANALYST   SIMULATION USER
+```mermaid
+flowchart TB
+    A["🚀 DT-UPI Platform"]
+    A --> F["🖥️ Frontend"]
+    A --> B["⚙️ Backend"]
+    F --> F1["React 19 + Vite"]
+    F1 --> F2["Components and Pages"]
+    F2 --> F3["Admin Workspace"]
+    F2 --> F4["Fraud Analyst Workspace"]
+    F2 --> F5["Simulation User Workspace"]
+    B --> B1["Python + FastAPI"]
+    B1 --> B2["REST APIs"]
+    B2 --> DB[("SQLite Database")]
+    B2 --> ML["🧠 AI / ML Engine"]
+    ML --> M1["XGBoost V1"]
+    ML --> M2["SHAP Explainability"]
+    ML --> M3["Scikit-learn"]
+    ML --> M4["Model Evaluation"]
+    DB --> D1["Transactions and Users"]
+    DB --> D2["Notifications"]
+    DB --> D3["Investigations"]
+    DB --> D4["Risk Rules and Audit Records"]
 ```
 
-## 🖥️ Frontend Technologies
+🔄 Application Workflow
 
-| Technology | Purpose |
-|---|---|
-| React 19 | Component-based user interface |
-| Vite | Frontend development and build tool |
-| JavaScript | Frontend application logic |
-| CSS | Styling and responsive layouts |
-| Lucide React | Icons |
-| Framer Motion | UI animations and transitions |
-| Recharts | Charts and data visualization |
-| React Router DOM | Application routing |
+1. Users interact with the React frontend.
+2. Frontend services communicate with FastAPI endpoints.
+3. Backend validates requests and processes transaction data.
+4. The AI engine evaluates transaction risk.
+5. SHAP supports the explanation of model predictions.
+6. SQLite stores application records.
+7. Results are presented through dashboards, alerts, and analytics.
 
-### 🎨 Frontend Features
+## 5. Admin Workspace
 
-- Responsive dashboards and workspaces.
-- Interactive charts and analytics.
-- Animated user interface elements.
-- Transaction simulation interface.
-- Fraud network visualization.
-- Role-based navigation.
-- Notification and alert interfaces.
-- User profile and security interfaces.
+A centralized administrative environment for platform management, operational monitoring, AI intelligence, and system configuration.
 
-## ⚙️ Backend Technologies
+No.	Module	Functionality
+01	📊 Overview	Platform-wide operational dashboard
+02	🧠 Digital Twin	Digital twin monitoring and visualization
+03	💳 Transactions	Transaction monitoring and management
+04	🧪 Simulator	Transaction simulation controls
+05	🤖 AI Intelligence	AI risk and fraud intelligence
+06	🛡️ Adversarial Testing	Adversarial model testing
+07	🔬 Research Studio	Research experiments and analysis
+08	📈 Drift Monitor	Model and data drift monitoring
+09	🔄 Resilience Lab	System resilience experiments
+10	🖥️ System Observability	System health and operational monitoring
+11	📦 Model Registry	Machine learning model management
+12	⚖️ Risk Rules	Risk policies and threshold configuration
+13	📋 Audit & Compliance	Audit records and compliance monitoring
+14	🔔 Notification Centre	Administrative notifications
+15	👥 User Management	User accounts, roles, and status management
+16	⚙️ Settings & Configuration	Platform configuration
+17	🕵️ Investigations	Fraud investigation management
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend application logic |
-| FastAPI | REST API framework |
-| SQLite | Relational database |
-| Uvicorn | ASGI application server |
-| Pydantic | Data validation |
-| Pandas | Data processing |
-| NumPy | Numerical operations |
-| Joblib | Model serialization and loading |
+## 6. Fraud Analyst Workspace
 
-### 🔧 Backend Capabilities
+A dedicated fraud intelligence environment designed to help analysts examine suspicious transaction patterns, prioritize alerts, investigate cases, and explore financial networks.
 
-- 🔐 User registration, login, and authentication.
-- 👥 Role-based access control.
-- 💳 Transaction creation and retrieval.
-- 🤖 AI-based transaction risk prediction.
-- 🚨 Notification creation and management.
-- 🕵️ Investigation and case management.
-- ⚖️ Risk rule and threshold management.
-- 📊 Analytics and reporting APIs.
-- 🧪 Research and model monitoring support.
-- 🔒 Password hashing and security controls.
+🔎 Fraud Analyst Tools
 
-## 🧠 AI & Machine Learning
+Tool	Functionality
+🚨 Alert Triage Centre	Review and prioritize fraud alerts with navigation to linked investigation cases.
+📊 Case Analytics	Analyze case volume, severity, status, and transaction statistics.
+🕸️ Fraud Network Explorer	Explore relationships between banks, accounts, merchants, and transactions through an interactive network graph.
+🕵️ Investigations	Review investigation cases, evidence, and case status.
+🎯 UPI Fraud Campaign Intelligence	Analyze potential coordinated fraud campaigns and suspicious transaction patterns.
+📂 Case Evidence Review	Examine transaction and evidence details associated with investigation cases.
+📈 Fraud Intelligence	Access relevant fraud intelligence and analytical insights.
+📩 Analyst Help & Support	Access analyst support information and assistance.
 
-The current fraud detection pipeline uses an XGBoost V1 classification model.
+## 7. Simulation User Workspace
 
-**Machine Learning Technologies**
+A personal financial simulation environment that allows users to simulate UPI transactions, explore transaction history, and understand AI-generated risk insights.
 
-- XGBoost — Fraud classification.
-- Scikit-learn — Data preprocessing and model utilities.
-- SHAP — Model explainability.
-- Pandas — Dataset processing.
-- NumPy — Numerical computation.
-- Joblib — Model artifact serialization.
+No.	Module	Functionality
+01	📊 My Dashboard	Personal financial activity overview
+02	💳 UPI Transaction Simulator	Simulate UPI transactions
+03	📜 My Transactions	View personal transaction history
+04	🤖 My AI Risk Insights	Understand AI-generated transaction risk
+05	📈 Transaction Analytics	Visualize personal transaction activity
+06	🧠 My Digital Twin	Explore personal transaction behaviour
+07	🔔 Notification Centre	View transaction alerts and notifications
+08	👤 My Profile	Manage profile information
+09	🔐 Security & Privacy	Review account security and privacy settings
+10	🆘 Help & Support	Access support information
 
-### 📊 Model Features
+## 8. AI Fraud Detection
+
+The current backend is configured to use an XGBoost V1 classification model for transaction risk evaluation.
+
+📊 Model Input Features
 
 The model uses the following transaction features:
 
@@ -271,83 +180,42 @@ The model uses the following transaction features:
 4. Destination account balance.
 5. Transaction type.
 
-Supported transaction types: `CASH_IN` · `CASH_OUT` · `DEBIT` · `PAYMENT` · `TRANSFER`
+💳 Supported Transaction Types
 
-### 🔍 Explainable AI
+CASH_IN · CASH_OUT · DEBIT · PAYMENT · TRANSFER
 
-SHAP TreeExplainer is used to help explain model predictions by identifying the contribution of individual transaction features.
+🔍 Explainable AI
 
-### 🚦 Risk Classification
+SHAP TreeExplainer supports model explainability by identifying the contribution of individual transaction features to model predictions.
 
-The backend evaluates model predictions against configurable risk rules and thresholds to support risk decisions such as:
+🚦 Risk Decisions
 
-- 🟢 Normal
-- 🟡 Review
-- 🔴 Block
+Backend risk rules and thresholds support transaction decisions such as:
 
-The decision thresholds are managed through the backend risk-rule configuration.
+* 🟢 Normal
+* 🟡 Review
+* 🔴 Block
 
-## 🛡️ Platform Workspaces
+The configured risk thresholds are managed through backend risk rules.
 
-### 1. 🛡️ Admin Workspace
+## 9. Security & Authentication
 
-A centralized administrative environment for platform monitoring, configuration, AI intelligence, and operational management.
+DT-UPI incorporates security-oriented application features:
 
-| No. | Module | Purpose |
-|---|---|---|
-| 01 | Overview | Platform-wide operational dashboard |
-| 02 | Digital Twin | Digital twin monitoring and visualization |
-| 03 | Transactions | Transaction monitoring and management |
-| 04 | Simulator | Transaction simulation controls |
-| 05 | AI Intelligence | AI risk and fraud intelligence |
-| 06 | Adversarial Testing | Adversarial model testing |
-| 07 | Research Studio | Research experiments and analysis |
-| 08 | Drift Monitor | Model and data drift monitoring |
-| 09 | Resilience Lab | System resilience experiments |
-| 10 | System Observability | System health and operational monitoring |
-| 11 | Model Registry | ML model management |
-| 12 | Risk Rules | Risk policies and threshold configuration |
-| 13 | Audit & Compliance | Audit records and compliance monitoring |
-| 14 | Notification Centre | Administrative notifications |
-| 15 | User Management | User accounts, roles, and status management |
-| 16 | Settings & Configuration | Platform configuration |
-| 17 | Investigations | Fraud investigation management |
+* 🔑 User registration and login.
+* 🔐 Password hashing.
+* 👥 Role-based access control.
+* 🛡️ Protected administrative operations.
+* 📩 Email-based OTP workflows where configured.
+* ✅ Frontend and backend input validation.
+* 🔒 Session-based authentication.
+* 📋 Audit and notification management.
 
-### 2. 🕵️ Fraud Analyst Workspace
+Production deployment requires appropriate secret management, HTTPS, secure cookie configuration, and production-ready infrastructure.
 
-A dedicated fraud intelligence environment designed to help analysts detect suspicious transaction patterns, review alerts, investigate cases, and understand fraud networks.
+## 10. Project Structure
 
-**🔎 Fraud Analyst Tools**
-
-| Tool | Description |
-|---|---|
-| 🚨 Alert Triage Centre | Review and prioritize fraud alerts with direct navigation to linked investigation cases. |
-| 📊 Case Analytics | Analyze investigation volume, case status, severity, and transaction statistics. |
-| 🕸️ Fraud Network Explorer | Explore relationships between banks, accounts, merchants, and transactions through an interactive network graph. |
-| 🕵️ Investigation Workflows | Examine cases, review evidence, and manage investigation status. |
-| 🎯 UPI Fraud Campaign Intelligence | Analyze potential coordinated fraud campaigns and suspicious transaction patterns. |
-| 📂 Case Evidence Review | Inspect transaction and evidence details associated with investigation cases. |
-
-### 3. 👤 Simulation User Workspace
-
-A personal financial simulation environment that allows users to perform UPI simulations and understand their transaction risk.
-
-| No. | Module | Purpose |
-|---|---|---|
-| 01 | My Dashboard | Personal financial activity overview |
-| 02 | UPI Transaction Simulator | Simulate UPI transactions |
-| 03 | My Transactions | View personal transaction history |
-| 04 | My AI Risk Insights | Understand AI-generated transaction risk |
-| 05 | Transaction Analytics | Visualize personal transaction activity |
-| 06 | My Digital Twin | Explore personal transaction behaviour |
-| 07 | Notification Centre | View transaction alerts and notifications |
-| 08 | My Profile | Manage profile information |
-| 09 | Security & Privacy | Review account security and privacy settings |
-| 10 | Help & Support | Access support information |
-
-## 🗂️ Project Structure
-
-The repository is organized into frontend, backend, machine learning, documentation, and configuration components.
+The following tree represents the actual repository organization at a high level. Workspace modules are grouped by function for documentation; they are not separate physical directories inside src/pages/.
 
 ```text
 AI--Powered--Digital-Twin-UPI/
@@ -358,69 +226,108 @@ AI--Powered--Digital-Twin-UPI/
 │   ├── behaviour.py
 │   ├── investigation.py
 │   ├── research_engine.py
-│   ├── 📁 ml/
-│   ├── 📁 routes/
-│   ├── 📁 services/
-│   ├── 📁 schemas/
-│   └── requirements.txt
+│   │
+│   └── 📁 knowledge_base/
+│       ├── __init__.py
+│       ├── assistant_engine.py
+│       ├── build_knowledge.py
+│       └── knowledge.json
 │
 ├── 📁 src/
-│   ├── 📁 assets/
-│   ├── 📁 components/
-│   ├── 📁 pages/
-│   ├── 📁 layouts/
-│   ├── 📁 context/
-│   ├── 📁 services/
-│   ├── 📁 hooks/
 │   ├── App.jsx
-│   └── main.jsx
-│
-├── 📁 public/
+│   ├── App.css
+│   ├── Auth.jsx
+│   ├── Auth.css
+│   ├── main.jsx
+│   ├── NotificationContext.jsx
+│   ├── index.css
+│   ├── dark-theme.css
+│   ├── transactionsimulator.js
+│   │
+│   ├── 📁 assets/
+│   │   ├── hero.png
+│   │   ├── react.svg
+│   │   └── vite.svg
+│   │
+│   ├── 📁 components/
+│   │   ├── BrandMark.jsx
+│   │   ├── BrandMark.css
+│   │   ├── Sidebar.jsx
+│   │   ├── Topbar.jsx
+│   │   └── Topbar.css
+│   │
+│   ├── 📁 pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── SimulationDashboard.jsx
+│   │   ├── Simulator.jsx
+│   │   ├── Transactions.jsx
+│   │   ├── MyTransactions.jsx
+│   │   ├── AIIntelligence.jsx
+│   │   ├── MyAIRiskInsights.jsx
+│   │   ├── DigitalTwin.jsx
+│   │   ├── MyDigitalTwinPremium.css
+│   │   ├── AdversarialTesting.jsx
+│   │   ├── ResearchStudio.jsx
+│   │   ├── DriftMonitor.jsx
+│   │   ├── ResilienceLab.jsx
+│   │   ├── Observability.jsx
+│   │   ├── ModelRegistry.jsx
+│   │   ├── RiskRules.jsx
+│   │   ├── AuditCompliance.jsx
+│   │   ├── AuditLog.jsx
+│   │   ├── NotificationCentre.jsx
+│   │   ├── UserManagement.jsx
+│   │   ├── SettingsPage.jsx
+│   │   ├── Investigations.jsx
+│   │   ├── AlertTriageCentre.jsx
+│   │   ├── CaseAnalytics.jsx
+│   │   ├── FraudNetworkExplorer.jsx
+│   │   ├── UPIFraudCampaignIntelligence.jsx
+│   │   ├── AnalystHelpSupport.jsx
+│   │   ├── PersonalWorkspacePages.jsx
+│   │   ├── MyProfile.jsx
+│   │   ├── SecurityCentre.css
+│   │   ├── HelpSupport.jsx
+│   │   └── Other supporting page components and styles
+│   │
+│   └── 📁 services/
+│       └── aiService.js
 │
 ├── 📁 ml/
 │   ├── upi_xgboost_v1.pkl
-│   ├── experiment_5_xgboost.py
+│   ├── train_model.py
 │   ├── train_model_v2.py
-│   └── research and evaluation scripts
+│   ├── experiment_5_xgboost.py
+│   ├── experiment_11_shap_xgboost.py
+│   ├── experiment_7_drift.py
+│   ├── compare_models_v2.py
+│   ├── evaluate_model_v2.py
+│   └── Other training, evaluation, and research scripts
 │
-├── 📁 docs/
-│   ├── 📁 images/
-│   ├── project-overview.md
-│   ├── system-architecture.md
-│   ├── database-design.md
-│   └── research-roadmap.md
+├── 📁 public/
+│   ├── favicon.svg
+│   └── icons.svg
 │
-├── 📄 .env.example
-├── 📄 .gitignore
+├── 📄 requirements.txt
 ├── 📄 package.json
 ├── 📄 package-lock.json
+├── 📄 vite.config.js
+├── 📄 index.html
+├── 📄 .env.example
+├── 📄 .gitignore
 ├── 📄 LICENSE
 └── 📄 README.md
 ```
 
-> **Note:** This is a high-level architectural representation. Directory names should be checked against the current repository before treating every illustrative folder as an existing path.
+Repository organization note: Backup files, local databases, environment folders, private configuration files, and development-only datasets are intentionally excluded from this public project overview.
 
-## 🔐 Security & Authentication
-
-The platform includes security-oriented application features:
-
-- User authentication and session management.
-- Password hashing.
-- Role-based workspace access.
-- Input validation.
-- Protected administrative operations.
-- Restricted public role assignment.
-- Notification and audit management.
-
-**Security note:** Production deployment requires properly configured secrets, HTTPS, secure cookie settings, and a production-ready database and infrastructure configuration.
-
-## 🚀 Getting Started
+## 11. Getting Started
 
 ### Prerequisites
 
-- Node.js and npm.
-- Python 3.12 or a compatible Python environment.
-- Git.
+- Git
+- Node.js and npm (the frontend dependencies and scripts are declared in `package.json`)
+- Python 3.12 recommended
 
 ### 1. Clone the Repository
 
@@ -429,86 +336,176 @@ git clone https://github.com/shravankumar19/AI--Powered--Digital-Twin-UPI.git
 cd AI--Powered--Digital-Twin-UPI
 ```
 
+Run the remaining commands from the repository root.
+
 ### 2. Install Frontend Dependencies
+
+The repository contains `package-lock.json`, so a clean, lockfile-based install is:
 
 ```bash
 npm ci
 ```
 
-### 3. Configure the Backend Environment
+Available frontend scripts from `package.json`:
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint |
+
+### 3. Set Up the Backend Python Environment
+
+Create and activate a virtual environment with Python 3.12.
+
+macOS/Linux:
 
 ```bash
-python3 -m venv backend/venv
-source backend/venv/bin/activate
-pip install -r backend/requirements.txt
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Configure environment variables using `.env.example`. Keep actual secrets in your local `.env` file and never commit them.
+Windows (PowerShell):
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The backend dependencies are installed from the repository's [`requirements.txt`](requirements.txt).
+
+Create a local environment file from `.env.example` when local configuration is needed, and keep environment-specific secrets only in your local `.env`. Do not publish `.env` or include its values in documentation.
 
 ### 4. Start the Backend
 
-From the repository root:
+With the virtual environment activated and dependencies installed, run the FastAPI application from `backend/main.py`:
 
 ```bash
-uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+The API entry point is `backend.main:app`.
 
 ### 5. Start the Frontend
 
-Open another terminal:
+In a second terminal at the repository root:
 
 ```bash
 npm run dev
 ```
 
-The Vite development server will display the local frontend URL in the terminal.
+### 6. Access the Application
 
-### 6. Access the Backend API Documentation
+- Frontend development URL: the URL printed by Vite (normally `http://localhost:5173`)
+- Backend API documentation: `http://localhost:8000/docs`
 
-When the backend is running, open: http://localhost:8000/docs
+### Machine Learning Model Requirement
 
-## 🤖 Machine Learning Model
+The repository includes the XGBoost V1 model artifact:
 
-The repository includes the XGBoost V1 model artifact at `ml/upi_xgboost_v1.pkl`.
+ml/upi_xgboost_v1.pkl
 
-The backend must be able to access this compatible artifact at its configured model path. Follow the backend requirements and configuration before running the complete application.
+The backend must be able to access the compatible model at its configured model path. Install the required Python dependencies before starting the complete application.
 
-## 🔬 Research & Future Development
+## 12. Project Screenshots
 
-Potential research and development directions include:
-
-- Advanced transaction behaviour modelling.
-- Graph-based fraud detection.
-- Coordinated fraud campaign analysis.
-- Model robustness and adversarial evaluation.
-- Data and concept drift analysis.
-- Digital twin-based transaction simulation.
-- Improved explainability and risk intelligence.
-
-## 👨‍💻 Project Information
-
-| Field | Details |
-|---|---|
-| Project Name | DT-UPI |
-| Project Type | Full-Stack AI & Machine Learning Platform |
-| Domain | FinTech, UPI, Fraud Detection |
-| Frontend | React 19 + Vite |
-| Backend | Python + FastAPI |
-| Database | SQLite |
-| AI Model | XGBoost V1 |
-| Explainability | SHAP |
-| Architecture | Modular Full-Stack Application |
-
-## 📜 License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+### 🌐 Project Introduction
+![DT-UPI Introduction](docs/images/01-introduction.png)
 
 ---
 
+### 👤 Simulation User Workspace
+
+#### User Dashboard
+![User Dashboard](docs/images/02-user-dashboard.png)
+
+#### UPI Transaction Simulator
+![UPI Transaction Simulator](docs/images/03-transaction-simulator.png)
+
+#### AI Risk Insights
+![AI Risk Insights](docs/images/04-ai-risk-insights.png)
+
+#### My Digital Twin
+![My Digital Twin](docs/images/05-my-digital-twin.png)
+
+#### Notification Centre
+![Notification Centre](docs/images/06-notification-centre.png)
+
+---
+
+### 🕵️ Fraud Intelligence and Analyst Tools
+
+#### Transactions Explorer
+![Transactions Explorer](docs/images/07-transactions-explorer.png)
+
+#### Alert Triage Centre
+![Alert Triage Centre](docs/images/08-alert-triage-centre.png)
+
+#### User and Access Management
+![User and Access Management](docs/images/09-user-access-management.png)
+
+#### AI Intelligence Centre
+![AI Intelligence Centre](docs/images/10-ai-intelligence-centre.png)
+
+#### Login Screen
+![DT-UPI Login](docs/images/11-login-screen.png)
+
+---
+
+### 🛡️ Administration and Simulation
+
+#### Simulator Workspace
+![Simulator Workspace](docs/images/12-simulator-workspace.png)
+
+#### User Simulation Dashboard
+![User Simulation Dashboard](docs/images/13-user-simulation-dashboard.png)
+
+#### Fraud Analyst Dashboard
+![Fraud Analyst Dashboard](docs/images/14-fraud-analyst-dashboard.png)
+
+#### Admin Command Centre
+![Admin Command Centre](docs/images/15-admin-command-centre.png)
+
+## 13. Research & Future Development
+
+Potential research and development directions include:
+
+* Advanced transaction behaviour modelling.
+* Graph-based fraud detection.
+* Coordinated fraud campaign analysis.
+* Model robustness and adversarial evaluation.
+* Data and concept drift analysis.
+* Digital twin-based transaction simulation.
+* Improved explainability and risk intelligence.
+
+## 14. Project Information
+
+Attribute	Details
+Project Name	DT-UPI
+Project Type	Full-Stack AI & Machine Learning Platform
+Domain	FinTech, UPI, Fraud Detection
+Frontend	React 19 + Vite
+Backend	Python + FastAPI
+Database	SQLite
+AI Model	XGBoost V1
+Explainability	SHAP
+Architecture	Modular Full-Stack Application
+
+## 15. License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
+
+⸻
+
 <p align="center">
 
-🚀 **DT-UPI — Turning Transaction Intelligence into Actionable Financial Insights.**
+🚀 DT-UPI — Turning Transaction Intelligence into Actionable Financial Insights.
 
-*Simulate. Analyze. Explain. Investigate.*
+Simulate. Analyze. Explain. Investigate.
 
 </p>
