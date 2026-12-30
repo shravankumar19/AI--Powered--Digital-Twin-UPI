@@ -14,6 +14,7 @@ import sqlite3
 import random
 import uuid
 import time
+from decimal import Decimal
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
@@ -39,8 +40,13 @@ from backend.database import (
     mark_all_notifications_read,
     mark_notification_read,
     save_transaction,
+    get_user_demo_account,
+    create_user_demo_account,
+    update_user_demo_account,
     get_all_transactions,
     get_user_transactions,
+    apply_wallet_operation,
+    get_wallet_ledger,
     get_network_data,
     get_network_summary,
     get_user_network_data,
@@ -96,6 +102,15 @@ from backend.research_engine import (
 )
 
 from backend.behaviour import analyze_user_transaction
+
+from backend.personal_transfers import (
+    TransferError,
+    init_personal_transfer_tables,
+    get_transfer_accounts,
+    create_personal_transfer,
+    get_personal_transfer_history,
+)
+
 
 from backend.investigation import (
     create_investigation_case,
@@ -202,6 +217,7 @@ if model.n_features_in_ != len(FEATURE_NAMES):
     )
 
 init_db()
+init_personal_transfer_tables()
 
 RISK_RULES = get_risk_rules()
 REVIEW_THRESHOLD = RISK_RULES["review_threshold"]
@@ -209,6 +225,32 @@ BLOCK_THRESHOLD = RISK_RULES["block_threshold"]
 
 
 # REQUEST MODELS
+
+class DemoAccountCreateRequest(BaseModel):
+    bank_id: Literal["BANK-001", "BANK-002", "BANK-003"]
+
+
+class DemoAccountUpdateRequest(BaseModel):
+    bank_id: Literal["BANK-001", "BANK-002", "BANK-003"]
+    upi_id: str = Field(min_length=5, max_length=80)
+
+
+class WalletOperationRequest(BaseModel):
+    operation: Literal["ADD_FUNDS", "WITHDRAW", "ADJUSTMENT"]
+    amount: Decimal = Field(gt=0, le=10000000, max_digits=12, decimal_places=2)
+    reason: str = Field(min_length=1, max_length=200)
+
+
+class PersonalTransferRequest(BaseModel):
+    recipient_upi_id: str = Field(min_length=5, max_length=80)
+    amount: Decimal = Field(
+        gt=0,
+        le=10000000,
+        max_digits=12,
+        decimal_places=2,
+    )
+    idempotency_key: str = Field(min_length=12, max_length=100)
+
 
 class Transaction(BaseModel):
     amount: float = Field(gt=0)
@@ -336,6 +378,20 @@ class NotificationCreateRequest(BaseModel):
 
 class SupportAssistantRequest(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
+
+
+class SupportContactRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+    email: str = Field(min_length=5, max_length=254)
+    topic: Literal[
+        "Account and login",
+        "UPI transactions",
+        "Security and privacy",
+        "AI risk decisions",
+        "Digital Twin",
+        "Other",
+    ]
+    message: str = Field(min_length=10, max_length=3000)
 
 
 class ModelRegistryCreateRequest(BaseModel):
@@ -636,6 +692,80 @@ def require_roles(*allowed_roles):
         return current_user
 
     return role_checker
+
+
+# SIMULATION USER CONTACT SUPPORT
+@app.post("/support/contact")
+def submit_support_contact(
+    data: SupportContactRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    name = data.name.strip()
+    email = data.email.strip().lower()
+    message_text = data.message.strip()
+
+    if len(name) < 2:
+        raise HTTPException(status_code=400, detail="Please enter your name.")
+
+    if not validate_email(email):
+        raise HTTPException(status_code=400, detail="Enter a valid email address.")
+
+    if len(message_text) < 10:
+        raise HTTPException(status_code=400, detail="Please write at least 10 characters.")
+
+    host = os.getenv("BREVO_SMTP_HOST")
+    port = int(os.getenv("BREVO_SMTP_PORT", "587"))
+    username = os.getenv("BREVO_SMTP_LOGIN")
+    smtp_key = os.getenv("BREVO_SMTP_KEY")
+    sender = os.getenv("BREVO_SENDER_EMAIL")
+
+    if not all((host, username, smtp_key, sender)):
+        raise HTTPException(
+            status_code=503,
+            detail="Support email service is not configured. Please email dtupi.support@gmail.com directly.",
+        )
+
+    email_message = EmailMessage()
+    email_message["Subject"] = f"DT-UPI Support: {data.topic}"
+    email_message["From"] = sender
+    email_message["To"] = "dtupi.support@gmail.com"
+    email_message["Reply-To"] = email
+    email_message.set_content(
+        f"""DT-UPI Support Request
+
+Name: {name}
+Reply email: {email}
+Topic: {data.topic}
+
+Account name: {current_user.get("full_name", "Not available")}
+Account role: {current_user.get("role", "Not available")}
+Account ID: {current_user.get("id", "Not available")}
+
+Message:
+{message_text}
+
+This message was submitted through the authenticated DT-UPI Simulation User Help & Support page.
+"""
+    )
+
+    try:
+        context = ssl.create_default_context(cafile=certifi.where())
+        with smtplib.SMTP(host, port, timeout=20) as smtp:
+            smtp.ehlo()
+            smtp.starttls(context=context)
+            smtp.ehlo()
+            smtp.login(username, smtp_key)
+            smtp.send_message(email_message)
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Unable to send your support message right now. Please try again or email dtupi.support@gmail.com directly.",
+        )
+
+    return {
+        "status": "success",
+        "message": "Your support message was sent successfully.",
+    }
 
 
 # LIGHTWEIGHT DT-UPI SUPPORT ASSISTANT
@@ -2260,6 +2390,241 @@ def simulate_transaction(
     return result
 
 
+@app.post("/my/transfers")
+def create_my_personal_transfer(
+    data: PersonalTransferRequest,
+    current_user: dict = Depends(require_roles("simulation_user")),
+):
+    recipient_upi_id = data.recipient_upi_id.strip().lower()
+
+    if not re.fullmatch(
+        r"[a-z0-9._-]{2,50}@[a-z0-9.-]{2,30}",
+        recipient_upi_id,
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Enter a valid DT-UPI demo UPI ID.",
+        )
+
+    amount_paise = int(
+        (data.amount * Decimal("100")).quantize(Decimal("1"))
+    )
+
+    try:
+        accounts = get_transfer_accounts(
+            current_user["id"],
+            recipient_upi_id,
+        )
+
+        # The model uses the existing synthetic step range (400–499).
+        # This deterministic hourly bucket is a model input, not a
+        # representation of an actual UPI network step.
+        model_step = 400 + datetime.now(timezone.utc).hour
+
+        prediction = predict_transaction(
+            amount=float(data.amount),
+            merchant=(
+                f"DT-UPI Transfer to "
+                f"{accounts['recipient']['full_name']}"
+            )[:100],
+            transaction_type="TRANSFER",
+            step=model_step,
+            oldbalance_org=accounts["sender_balance_paise"] / 100,
+            oldbalance_dest=accounts["recipient_balance_paise"] / 100,
+        )
+
+        # This is a personal demo-wallet transfer, not a research simulation.
+        prediction["simulation"] = False
+
+        result = create_personal_transfer(
+            sender_user_id=current_user["id"],
+            recipient_upi_id=recipient_upi_id,
+            amount_paise=amount_paise,
+            idempotency_key=data.idempotency_key,
+            prediction=prediction,
+            expected_sender_balance_paise=accounts["sender_balance_paise"],
+            expected_recipient_balance_paise=accounts["recipient_balance_paise"],
+        )
+
+    except TransferError as error:
+        message = str(error)
+        status_code = 409 if "changed during processing" in message.lower() else 400
+        raise HTTPException(status_code=status_code, detail=message)
+    except sqlite3.IntegrityError:
+        raise HTTPException(
+            status_code=409,
+            detail="Transfer could not be recorded because of a data conflict.",
+        )
+
+    transfer = result["transfer"]
+
+    # Only create notifications for a newly recorded transfer.
+    # Personal transfer IDs are not transactions-table IDs, so the
+    # notifications.transaction_id foreign-key field must remain NULL.
+    if not result["duplicate"]:
+        status = transfer["status"]
+        title_by_status = {
+            "COMPLETED": "DT-UPI Transfer Completed",
+            "PENDING_REVIEW": "DT-UPI Transfer Requires Review",
+            "REJECTED": "DT-UPI Transfer Blocked",
+            "FAILED": "DT-UPI Transfer Failed",
+        }
+        title = title_by_status.get(status, "DT-UPI Transfer Update")
+        amount_text = f"₹{amount_paise / 100:,.2f}"
+        transfer_message = (
+            f"Transfer {transfer['transfer_id']} for {amount_text} "
+            f"to/from {accounts['recipient']['full_name']} "
+            f"has status {status}. AI decision: {transfer['decision']}."
+        )
+
+        notification_targets = {current_user["id"]}
+        if status == "COMPLETED":
+            notification_targets.add(accounts["recipient"]["user_id"])
+
+        for target_user_id in notification_targets:
+            try:
+                create_notification(
+                    user_id=target_user_id,
+                    title=title,
+                    message=transfer_message,
+                    category="Personal Transfer",
+                    transaction_id=None,
+                )
+            except sqlite3.Error:
+                # Settlement is already committed. A notification failure
+                # must not cause the client to retry a completed transfer.
+                pass
+
+    updated_accounts = get_transfer_accounts(
+        current_user["id"],
+        recipient_upi_id,
+    )
+
+    return {
+        "status": "success",
+        "duplicate": result["duplicate"],
+        "transfer": transfer,
+        "sender_balance": updated_accounts["sender_balance_paise"] / 100,
+        "recipient": {
+            "full_name": accounts["recipient"]["full_name"],
+            "upi_id": accounts["recipient"]["upi_id"],
+        },
+    }
+
+
+@app.get("/my/transfers")
+def my_personal_transfer_history(
+    current_user: dict = Depends(require_roles("simulation_user")),
+):
+    transfers = get_personal_transfer_history(
+        current_user["id"],
+        limit=500,
+    )
+    return {
+        "status": "success",
+        "total_count": len(transfers),
+        "transfers": transfers,
+    }
+
+
+@app.get("/my/demo-account")
+def my_demo_account(
+    current_user: dict = Depends(require_roles("simulation_user")),
+):
+    account = get_user_demo_account(current_user["id"])
+
+    return {
+        "status": "success",
+        "account": account,
+    }
+
+
+@app.post("/my/demo-account")
+def create_my_demo_account(
+    data: DemoAccountCreateRequest,
+    current_user: dict = Depends(require_roles("simulation_user")),
+):
+    try:
+        account = create_user_demo_account(
+            current_user["id"],
+            data.bank_id,
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+    return {
+        "status": "success",
+        "message": "Your DT-UPI demo account is ready.",
+        "account": account,
+    }
+
+
+@app.put("/my/demo-account")
+def update_my_demo_account(
+    data: DemoAccountUpdateRequest,
+    current_user: dict = Depends(require_roles("simulation_user")),
+):
+    upi_id = data.upi_id.strip().lower()
+
+    if not re.fullmatch(r"[a-z0-9._-]{2,50}@[a-z0-9.-]{2,30}", upi_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Enter a valid demo UPI ID, for example shravan@dtupi.",
+        )
+
+    try:
+        account = update_user_demo_account(
+            current_user["id"],
+            data.bank_id,
+            upi_id,
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+    except sqlite3.IntegrityError:
+        raise HTTPException(status_code=409, detail="This demo UPI ID is already in use.")
+
+    return {
+        "status": "success",
+        "message": "Demo account updated successfully.",
+        "account": account,
+    }
+
+
+@app.post("/my/wallet/operations")
+def my_wallet_operation(
+    data: WalletOperationRequest,
+    current_user: dict = Depends(require_roles("simulation_user")),
+):
+    try:
+        result = apply_wallet_operation(
+            current_user["id"],
+            data.operation,
+            data.amount,
+            data.reason,
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+    return {
+        "status": "success",
+        "message": "Demo wallet updated successfully.",
+        "balance": result["balance"],
+        "entry": result["entry"],
+    }
+
+
+@app.get("/my/wallet/ledger")
+def my_wallet_ledger(
+    current_user: dict = Depends(require_roles("simulation_user")),
+):
+    entries = get_wallet_ledger(current_user["id"])
+    return {
+        "status": "success",
+        "total_count": len(entries),
+        "entries": entries,
+    }
+
+
 @app.get("/my/transactions")
 def my_transaction_history(
     current_user: dict = Depends(
@@ -2694,6 +3059,42 @@ def my_security_activity(
         "data_scope": "signed_in_user_security_events",
     }
 
+
+
+
+@app.get("/my/security-config")
+def my_security_config(
+    current_user: dict = Depends(require_roles("simulation_user")),
+):
+    model_ready = (
+        model is not None
+        and callable(getattr(model, "predict", None))
+    )
+    shap_ready = (
+        explainer is not None
+        and callable(getattr(explainer, "shap_values", None))
+    )
+
+    return {
+        "status": "success",
+        "session": {
+            "idle_timeout_seconds": SESSION_IDLE_TIMEOUT,
+            "absolute_timeout_seconds": SESSION_ABSOLUTE_TIMEOUT,
+        },
+        "model": {
+            "name": MODEL_NAME,
+            "loaded": model_ready,
+        },
+        "explainability": {
+            "name": "SHAP TreeExplainer",
+            "loaded": shap_ready,
+        },
+        "risk_thresholds": {
+            "review": REVIEW_THRESHOLD,
+            "block": BLOCK_THRESHOLD,
+        },
+        "data_scope": "authenticated_user_personal_workspace",
+    }
 
 @app.get("/audit-logs")
 def audit_log_history(

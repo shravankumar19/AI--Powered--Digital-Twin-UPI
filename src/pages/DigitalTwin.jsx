@@ -114,12 +114,13 @@ export default function DigitalTwin({ currentUser }) {
   );
 
   const graph = useMemo(() => {
-    const centers = [17, 50, 83];
+    // Three balanced bank columns with wider account spacing.
+    const centers = [16, 50, 84];
 
     const bankNodes = banks.map((bank, index) => ({
       ...bank,
       x: centers[index % centers.length],
-      y: 10
+      y: 9
     }));
 
     const accountGroups = new Map();
@@ -143,8 +144,8 @@ export default function DigitalTwin({ currentUser }) {
 
       return {
         ...account,
-        x: centers[bankIndex] + (localIndex % 2 === 0 ? -5 : 5),
-        y: 27 + Math.floor(localIndex / 2) * 12
+        x: centers[bankIndex] + (localIndex % 2 === 0 ? -7.5 : 7.5),
+        y: 28 + Math.floor(localIndex / 2) * 12.5
       };
     });
 
@@ -153,7 +154,7 @@ export default function DigitalTwin({ currentUser }) {
       x: merchants.length === 1
         ? 50
         : 9 + index * (82 / (merchants.length - 1)),
-      y: 86
+      y: 92
     }));
 
     return { bankNodes, accountNodes, merchantNodes };

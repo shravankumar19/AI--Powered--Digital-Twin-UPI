@@ -131,27 +131,25 @@ def analyze_user_transaction(
     scores.append(type_score)
 
     proposed_time = _parse_timestamp(timestamp) or datetime.now(timezone.utc)
-    historical_hours = [
-        item["timestamp"].hour
-        for item in records
-        if item["timestamp"] is not None
-    ]
+    ist_timezone = timezone(timedelta(hours=5, minutes=30))
+
+    proposed_time_ist = proposed_time.astimezone(ist_timezone)
     historical_hours_ist = [
-        item["timestamp"].astimezone(timezone(timedelta(hours=5, minutes=30))).hour
+        item["timestamp"].astimezone(ist_timezone).hour
         for item in records
         if item["timestamp"] is not None
     ]
 
     hour_score = 0
-    if historical_hours:
-        hour_counts = Counter(historical_hours)
-        if proposed_time.hour not in hour_counts:
+    if historical_hours_ist:
+        hour_counts = Counter(historical_hours_ist)
+        if proposed_time_ist.hour not in hour_counts:
             hour_score = 15
             reasons.append({
                 "factor": "Unusual transaction time",
                 "details": (
                     f"You have no recorded transactions in the "
-                    f"{proposed_time.hour:02d}:00 hour."
+                    f"{proposed_time_ist.hour:02d}:00 IST hour."
                 ),
                 "score": hour_score,
             })

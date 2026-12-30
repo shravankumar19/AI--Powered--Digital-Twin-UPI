@@ -52,6 +52,7 @@ const adminAnalystMenu = [
 
 const simulationUserMenu = [
   { name: "Overview", icon: LayoutDashboard },
+  { name: "My Account", icon: Wallet },
   { name: "UPI Transaction Simulator", icon: Send },
   { name: "My Transactions", icon: ReceiptText },
   { name: "My AI Risk Insights", icon: BrainCircuit },

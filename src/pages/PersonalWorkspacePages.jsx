@@ -16,12 +16,15 @@ const API = "http://localhost:8000";
 
 export default function PersonalWorkspacePages({ page }) {
   const [transactions, setTransactions] = useState([]);
+  const [personalTransfers, setPersonalTransfers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [twin, setTwin] = useState(null);
   const [twinError, setTwinError] = useState("");
   const [securityDetail, setSecurityDetail] = useState(null);
   const [securityUser, setSecurityUser] = useState(null);
+  const [securityConfig, setSecurityConfig] = useState(null);
+  const [securityActivityError, setSecurityActivityError] = useState("");
   const [securityActivities, setSecurityActivities] = useState([]);
   const [securityError, setSecurityError] = useState("");
   const [securityReload, setSecurityReload] = useState(0);
@@ -54,6 +57,20 @@ export default function PersonalWorkspacePages({ page }) {
 
       const data = await response.json();
       setTransactions(Array.isArray(data.transactions) ? data.transactions : []);
+      try {
+        const transferResponse = await fetch(`${API}/my/transfers`, {
+          credentials: "include",
+          headers: { Accept: "application/json" }
+        });
+        if (!transferResponse.ok) {
+          throw new Error("Could not load personal transfer activity.");
+        }
+        const transferData = await transferResponse.json();
+        setPersonalTransfers(Array.isArray(transferData.transfers) ? transferData.transfers : []);
+      } catch (transferError) {
+        setPersonalTransfers([]);
+        console.error("Personal transfer analytics:", transferError);
+      }
 
       try {
         const twinResponse = await fetch(`${API}/my/digital-twin`, {
@@ -90,61 +107,92 @@ export default function PersonalWorkspacePages({ page }) {
 
     const loadSecurityData = async () => {
       setSecurityError("");
+      setSecurityActivityError("");
       setSecurityRefreshing(true);
 
-      try {
-        const [userResponse, activityResponse] = await Promise.all([
-          fetch(`${API}/auth/me`, {
-            credentials: "include",
-            headers: { Accept: "application/json" }
-          }),
-          fetch(`${API}/my/security-activity?limit=50`, {
-            credentials: "include",
-            headers: { Accept: "application/json" }
-          })
-        ]);
+      const requests = await Promise.allSettled([
+        fetch(`${API}/auth/me`, {
+          credentials: "include",
+          headers: { Accept: "application/json" }
+        }),
+        fetch(`${API}/my/security-activity?limit=50`, {
+          credentials: "include",
+          headers: { Accept: "application/json" }
+        }),
+        fetch(`${API}/my/security-config`, {
+          credentials: "include",
+          headers: { Accept: "application/json" }
+        })
+      ]);
 
-        if (!userResponse.ok) {
+      if (!active) return;
+
+      const errors = [];
+
+      // Account identity.
+      try {
+        if (requests[0].status !== "fulfilled" || !requests[0].value.ok) {
+          const status = requests[0].status === "fulfilled"
+            ? requests[0].value.status : 0;
           throw new Error(
-            userResponse.status === 401 || userResponse.status === 403
+            status === 401 || status === 403
               ? "Your session is unavailable. Please sign in again."
               : "Unable to load your account information."
           );
         }
+        setSecurityUser(await requests[0].value.json());
+      } catch (error) {
+        errors.push(error.message || "Account information unavailable.");
+      }
 
-        if (!activityResponse.ok) {
+      // Personal security activity.
+      try {
+        if (requests[1].status !== "fulfilled" || !requests[1].value.ok) {
+          const status = requests[1].status === "fulfilled"
+            ? requests[1].value.status : 0;
           throw new Error(
-            activityResponse.status === 401 || activityResponse.status === 403
+            status === 401 || status === 403
               ? "Your security activity requires an active session."
               : "Unable to load your security activity."
           );
         }
-
-        const [userData, activityData] = await Promise.all([
-          userResponse.json(),
-          activityResponse.json()
-        ]);
-
-        if (!active) return;
-
-        setSecurityUser(userData);
+        const activityData = await requests[1].value.json();
         setSecurityActivities(
           Array.isArray(activityData.activities) ? activityData.activities : []
         );
-        setSecurityPreferences(() => {
-          try {
-            return JSON.parse(localStorage.getItem("dtupi-account-settings") || "{}");
-          } catch {
-            return {};
-          }
-        });
-      } catch (securityFetchError) {
-        if (!active) return;
-        setSecurityError(
-          securityFetchError.message || "Security information is unavailable."
+        setSecurityActivityError("");
+      } catch (error) {
+        setSecurityActivityError(
+          error.message || "Security activity unavailable."
         );
-      } finally {
-        if (active) setSecurityRefreshing(false);
+      }
+
+      // Backend session, model, SHAP and threshold configuration.
+      try {
+        if (requests[2].status !== "fulfilled" || !requests[2].value.ok) {
+          throw new Error("Backend security configuration is unavailable.");
+        }
+        const configData = await requests[2].value.json();
+        if (configData.status !== "success") {
+          throw new Error("Backend returned an invalid security configuration.");
+        }
+        setSecurityConfig(configData);
+      } catch (error) {
+        setSecurityConfig(null);
+        errors.push(error.message || "Security configuration unavailable.");
+      }
+
+      try {
+        setSecurityPreferences(
+          JSON.parse(localStorage.getItem("dtupi-account-settings") || "{}")
+        );
+      } catch {
+        setSecurityPreferences({});
+      }
+
+      if (active) {
+        setSecurityError(errors.join(" "));
+        setSecurityRefreshing(false);
       }
     };
 
@@ -381,6 +429,16 @@ export default function PersonalWorkspacePages({ page }) {
           }) + " IST";
     };
 
+    const formatDuration = seconds => {
+      if (!Number.isFinite(Number(seconds)) || Number(seconds) <= 0) {
+        return "Unavailable";
+      }
+      const value = Number(seconds);
+      if (value % 3600 === 0) return `${value / 3600} hours`;
+      if (value % 60 === 0) return `${value / 60} minutes`;
+      return `${value} seconds`;
+    };
+
     const preferenceRows = [
       ["Personal analytics", "analyticsConsent", "Controls the local preference for displaying personal transaction insights."],
       ["Mask transaction amounts", "maskAmounts", "Controls the local display preference where supported."],
@@ -465,7 +523,7 @@ export default function PersonalWorkspacePages({ page }) {
           <article className="security-metric">
             <span className="security-metric-icon"><BrainCircuit size={20} /></span>
             <span className="security-metric-label">AI model</span>
-            <strong className="security-model-value">XGBoost V1</strong>
+            <strong className="security-model-value">{securityConfig?.model?.name || "Unavailable"}</strong>
             <small>Backend model identifier</small>
           </article>
         </div>
@@ -507,12 +565,12 @@ export default function PersonalWorkspacePages({ page }) {
             <div className="security-session-grid">
               <div>
                 <span>Idle timeout</span>
-                <strong>30 minutes</strong>
+                <strong>{formatDuration(securityConfig?.session?.idle_timeout_seconds)}</strong>
                 <small>Expires after inactivity.</small>
               </div>
               <div>
                 <span>Absolute lifetime</span>
-                <strong>8 hours</strong>
+                <strong>{formatDuration(securityConfig?.session?.absolute_timeout_seconds)}</strong>
                 <small>Maximum session age.</small>
               </div>
             </div>
@@ -533,9 +591,9 @@ export default function PersonalWorkspacePages({ page }) {
             <span className="security-count">{securityActivities.length} events</span>
           </div>
 
-          {securityError ? (
+          {securityActivityError ? (
             <div className="security-empty">
-              Activity could not be loaded. Use Refresh security data to try again.
+              {securityActivityError} Use Refresh security data to try again.
             </div>
           ) : securityActivities.length ? (
             <div className="security-timeline">
@@ -575,15 +633,19 @@ export default function PersonalWorkspacePages({ page }) {
             </div>
             <div className="security-model-card">
               <span>ACTIVE BACKEND MODEL</span>
-              <strong>XGBoost V1</strong>
+              <strong>{securityConfig?.model?.name || "Unavailable"}</strong>
               <p>
                 The model evaluates simulated transaction features and returns
                 a risk assessment used by DT-UPI's decision workflow.
               </p>
             </div>
             <div className="security-info-list">
+              <div><span>Model readiness</span><strong>{securityConfig?.model?.loaded ? "Ready" : "Unavailable"}</strong></div>
+              <div><span>SHAP readiness</span><strong>{securityConfig?.explainability?.loaded ? "Ready" : "Unavailable"}</strong></div>
               <div><span>Risk outcomes</span><strong>APPROVE · REVIEW · BLOCK</strong></div>
-              <div><span>Explainability</span><strong>SHAP explanations</strong></div>
+              <div><span>Review threshold</span><strong>{securityConfig?.risk_thresholds?.review != null ? `${Number(securityConfig.risk_thresholds.review) <= 1 ? Number(securityConfig.risk_thresholds.review) * 100 : Number(securityConfig.risk_thresholds.review)}%` : "Unavailable"}</strong></div>
+              <div><span>Block threshold</span><strong>{securityConfig?.risk_thresholds?.block != null ? `${Number(securityConfig.risk_thresholds.block) <= 1 ? Number(securityConfig.risk_thresholds.block) * 100 : Number(securityConfig.risk_thresholds.block)}%` : "Unavailable"}</strong></div>
+              <div><span>Explainability</span><strong>{securityConfig?.explainability?.loaded ? "SHAP TreeExplainer · Ready" : "Unavailable"}</strong></div>
             </div>
             <p className="security-footnote">
               This identifies the configured backend model; it is not a claim of independent security certification or real-world banking accuracy.
@@ -1091,6 +1153,14 @@ export default function PersonalWorkspacePages({ page }) {
   }
 
   if (page === "Transaction Analytics") {
+    const completedTransfers = personalTransfers.filter(t => String(t.status || "").toUpperCase() === "COMPLETED");
+    const pendingTransfers = personalTransfers.filter(t => String(t.status || "").toUpperCase() === "PENDING_REVIEW");
+    const rejectedTransfers = personalTransfers.filter(t => String(t.status || "").toUpperCase() === "REJECTED");
+    const failedTransfers = personalTransfers.filter(t => String(t.status || "").toUpperCase() === "FAILED");
+    const transferAmount = t => Number(t.amount ?? (Number(t.amount_paise || 0) / 100));
+    const settledTransferValue = completedTransfers.reduce((sum, t) => sum + transferAmount(t), 0);
+    const sentTransfers = completedTransfers.filter(t => String(t.direction || "").toUpperCase() === "SENT").length;
+    const receivedTransfers = completedTransfers.filter(t => String(t.direction || "").toUpperCase() === "RECEIVED").length;
     const decisionData = [
       { name: "Approved", value: approved.length, color: "#16a36a" },
       { name: "Review", value: review.length, color: "#e99a20" },
@@ -1120,8 +1190,8 @@ export default function PersonalWorkspacePages({ page }) {
       : 0;
 
     const analyticsCard = {
-      background: "#fff",
-      border: "1px solid #e8edf4",
+      background: "var(--ta-surface)",
+      border: "1px solid var(--ta-border)",
       borderRadius: 18,
       padding: 22,
       boxShadow: "0 5px 22px rgba(25,45,75,0.045)",
@@ -1130,7 +1200,7 @@ export default function PersonalWorkspacePages({ page }) {
 
     const chartTooltip = {
       borderRadius: 12,
-      border: "1px solid #e8edf4",
+      border: "1px solid var(--ta-border)",
       boxShadow: "0 8px 24px rgba(20,35,60,0.10)"
     };
 
@@ -1139,13 +1209,14 @@ export default function PersonalWorkspacePages({ page }) {
         title="Transaction Analytics"
         subtitle="A clear view of your payment activity, decisions and transaction risk."
       >
+        <div className="transaction-analytics-theme">
         <div style={{
           marginTop: 24,
           padding: "20px 22px",
           borderRadius: 18,
-          background: "#ffffff",
-          border: "1px solid #e8edf4",
-          color: "#172b46",
+          background: "var(--ta-surface)",
+          border: "1px solid var(--ta-border)",
+          color: "var(--ta-text)",
           boxShadow: "0 5px 22px rgba(25,45,75,0.045)",
           display: "flex",
           justifyContent: "space-between",
@@ -1158,7 +1229,7 @@ export default function PersonalWorkspacePages({ page }) {
               fontSize: 10,
               letterSpacing: 1.8,
               fontWeight: 800,
-              color: "#71839b",
+              color: "var(--ta-muted)",
               marginBottom: 8
             }}>
               PERSONAL ANALYTICS OVERVIEW
@@ -1168,26 +1239,39 @@ export default function PersonalWorkspacePages({ page }) {
             </div>
             <div style={{
               fontSize: 12,
-              color: "#758399",
+              color: "var(--ta-muted)",
               marginTop: 6
             }}>
-              Insights are calculated from your own recorded transactions.
+              AI-tested research transactions and completed demo-wallet transfers are tracked separately.
             </div>
           </div>
           <div style={{
             padding: "9px 13px",
             borderRadius: 10,
-            background: "#f3f7fc",
-            border: "1px solid #e5edf7",
+            background: "var(--ta-soft)",
+            border: "1px solid var(--ta-border)",
             color: "#356da8",
             fontSize: 12,
             fontWeight: 650
           }}>
             <Activity size={14} style={{ verticalAlign: "middle", marginRight: 7 }} />
-            {transactions.length} recorded transactions
+            {transactions.length} AI records · {personalTransfers.length} transfer records
           </div>
         </div>
 
+        <div style={{
+          marginTop: 22,
+          marginBottom: 10,
+          paddingBottom: 10,
+          borderBottom: "1px solid var(--ta-border)"
+        }}>
+          <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1.4, color: "#3971b8" }}>
+            AI RESEARCH ANALYTICS
+          </div>
+          <div style={{ fontSize: 12, color: "var(--ta-muted)", marginTop: 5 }}>
+            Transactions sent to the fraud-detection model for risk scoring and decision classification.
+          </div>
+        </div>
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))",
@@ -1202,11 +1286,11 @@ export default function PersonalWorkspacePages({ page }) {
             note="Your recorded payment count"
           />
           <Stat
-            label="Total transaction value"
+            label="Total value analysed by AI"
             value={money(totalAmount)}
-            icon={Wallet}
+            icon={BrainCircuit}
             color="#16a36a"
-            note="Combined value of recorded transactions"
+            note="Sum of simulated amounts analysed — not settled money"
           />
           <Stat
             label="Approval rate"
@@ -1224,11 +1308,36 @@ export default function PersonalWorkspacePages({ page }) {
           />
         </div>
 
+        <div style={{
+          marginTop: 22,
+          marginBottom: 10,
+          paddingBottom: 10,
+          borderBottom: "1px solid var(--ta-border)"
+        }}>
+          <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1.4, color: "#3971b8" }}>
+            PERSONAL TRANSFER ACTIVITY
+          </div>
+          <div style={{ fontSize: 12, color: "var(--ta-muted)", marginTop: 5 }}>
+            Completed money movements between demo accounts. These are separate from AI research simulations.
+          </div>
+        </div>
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))",
+          gap: 15,
+          marginTop: 15
+        }}>
+          <Stat label="Completed personal transfers" value={completedTransfers.length.toLocaleString("en-IN")} icon={CheckCircle2} color="#16a36a" note={`${sentTransfers} sent · ${receivedTransfers} received`} />
+          <Stat label="Settled transfer activity" value={money(settledTransferValue)} icon={Wallet} color="#2676c9" note="Completed sent and received transfers combined" />
+          <Stat label="Pending review" value={pendingTransfers.length} icon={Clock} color="#e99a20" note="Personal transfers awaiting review" />
+          <Stat label="Rejected / failed" value={rejectedTransfers.length + failedTransfers.length} icon={ShieldAlert} color="#e05252" note={`${rejectedTransfers.length} rejected · ${failedTransfers.length} failed`} />
+        </div>
+
         {loading ? (
           <Section title="Preparing your analytics" subtitle="Loading your personal transaction records." icon={RefreshCw}>
             <p style={styles.muted}>Please wait while your analytics are loaded...</p>
           </Section>
-        ) : transactions.length === 0 ? (
+        ) : transactions.length === 0 && personalTransfers.length === 0 ? (
           <Section title="Your analytics will appear here" subtitle="There are no personal transactions to analyse yet." icon={Activity}>
             <div style={{
               textAlign: "center",
@@ -1262,7 +1371,7 @@ export default function PersonalWorkspacePages({ page }) {
             }}>
               <section style={analyticsCard}>
                 <div style={{ marginBottom: 12 }}>
-                  <h3 style={{ margin: 0, fontSize: 16, color: "#172b46" }}>
+                  <h3 style={{ margin: 0, fontSize: 16, color: "var(--ta-text)" }}>
                     Payment decision breakdown
                   </h3>
                   <p style={{ ...styles.muted, fontSize: 12, marginTop: 5 }}>
@@ -1300,7 +1409,7 @@ export default function PersonalWorkspacePages({ page }) {
                     <div key={item.name} style={{
                       padding: "11px 8px",
                       borderRadius: 11,
-                      background: "#f7f9fc",
+                      background: "var(--ta-soft)",
                       textAlign: "center"
                     }}>
                       <div style={{
@@ -1310,13 +1419,13 @@ export default function PersonalWorkspacePages({ page }) {
                         background: item.color,
                         margin: "0 auto 7px"
                       }} />
-                      <div style={{ fontSize: 18, fontWeight: 750, color: "#172b46" }}>
+                      <div style={{ fontSize: 18, fontWeight: 750, color: "var(--ta-text)" }}>
                         {item.value}
                       </div>
-                      <div style={{ fontSize: 11, color: "#758399", marginTop: 3 }}>
+                      <div style={{ fontSize: 11, color: "var(--ta-muted)", marginTop: 3 }}>
                         {item.name}
                       </div>
-                      <div style={{ fontSize: 10, color: "#98a3b2", marginTop: 3 }}>
+                      <div style={{ fontSize: 10, color: "var(--ta-muted)", marginTop: 3 }}>
                         {transactions.length
                           ? `${(item.value / transactions.length * 100).toFixed(1)}%`
                           : "0%"}
@@ -1328,7 +1437,7 @@ export default function PersonalWorkspacePages({ page }) {
 
               <section style={analyticsCard}>
                 <div style={{ marginBottom: 12 }}>
-                  <h3 style={{ margin: 0, fontSize: 16, color: "#172b46" }}>
+                  <h3 style={{ margin: 0, fontSize: 16, color: "var(--ta-text)" }}>
                     Transaction risk profile
                   </h3>
                   <p style={{ ...styles.muted, fontSize: 12, marginTop: 5 }}>
@@ -1341,7 +1450,7 @@ export default function PersonalWorkspacePages({ page }) {
                       data={riskData}
                       margin={{ top: 12, right: 12, left: -18, bottom: 5 }}
                     >
-                      <CartesianGrid stroke="#edf1f6" strokeDasharray="3 3" vertical={false} />
+                      <CartesianGrid stroke="var(--ta-border)" strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="name" tick={{ fill: "#758399", fontSize: 12 }} axisLine={false} tickLine={false} />
                       <YAxis allowDecimals={false} tick={{ fill: "#758399", fontSize: 11 }} axisLine={false} tickLine={false} />
                       <Tooltip contentStyle={chartTooltip} />
@@ -1370,11 +1479,11 @@ export default function PersonalWorkspacePages({ page }) {
                       gap: 10,
                       fontSize: 12
                     }}>
-                      <span style={{ display: "flex", alignItems: "center", gap: 8, color: "#34445b", fontWeight: 650 }}>
+                      <span style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--ta-text-secondary)", fontWeight: 650 }}>
                         <span style={{ width: 8, height: 8, borderRadius: "50%", background: color }} />
                         {label}
                       </span>
-                      <span style={{ color: "#8995a5" }}>{range}</span>
+                      <span style={{ color: "var(--ta-muted)" }}>{range}</span>
                     </div>
                   ))}
                 </div>
@@ -1416,10 +1525,10 @@ export default function PersonalWorkspacePages({ page }) {
                   <div key={item.title} style={{
                     padding: 15,
                     borderRadius: 13,
-                    background: "#f7f9fc",
+                    background: "var(--ta-soft)",
                     borderLeft: `3px solid ${item.color}`
                   }}>
-                    <strong style={{ fontSize: 13, color: "#253750" }}>
+                    <strong style={{ fontSize: 13, color: "var(--ta-text)" }}>
                       {item.title}
                     </strong>
                     <p style={{ ...styles.muted, fontSize: 12, margin: "6px 0 0" }}>
@@ -1438,6 +1547,7 @@ export default function PersonalWorkspacePages({ page }) {
             </Section>
           </>
         )}
+        </div>
       </Layout>
     );
   }

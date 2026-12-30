@@ -127,6 +127,41 @@ def init_db():
         """)
 
         connection.execute("""
+            CREATE TABLE IF NOT EXISTS user_demo_accounts (
+                user_id INTEGER PRIMARY KEY,
+                account_id TEXT NOT NULL UNIQUE,
+                upi_id TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                simulated_balance REAL NOT NULL DEFAULT 50000,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+                FOREIGN KEY (account_id) REFERENCES virtual_accounts(account_id)
+            )
+        """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS wallet_ledger (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                account_id TEXT NOT NULL,
+                operation TEXT NOT NULL CHECK (
+                    operation IN ('ADD_FUNDS', 'WITHDRAW', 'ADJUSTMENT')
+                ),
+                amount_paise INTEGER NOT NULL CHECK (amount_paise > 0),
+                balance_before_paise INTEGER NOT NULL CHECK (balance_before_paise >= 0),
+                balance_after_paise INTEGER NOT NULL CHECK (balance_after_paise >= 0),
+                reason TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+                FOREIGN KEY (account_id) REFERENCES virtual_accounts(account_id)
+            )
+        """)
+
+        connection.execute("""
+            CREATE INDEX IF NOT EXISTS idx_wallet_ledger_user
+            ON wallet_ledger(user_id, id DESC)
+        """)
+
+        connection.execute("""
             CREATE TABLE IF NOT EXISTS merchants (
                 merchant_id TEXT PRIMARY KEY,
                 merchant_name TEXT UNIQUE NOT NULL,
@@ -534,12 +569,31 @@ def save_transaction(data, account_id=None, user_id=None):
 
         if user_id is not None:
             user = connection.execute(
-                "SELECT id FROM users WHERE id = ? AND status = 'ACTIVE'",
+                "SELECT id, role FROM users WHERE id = ? AND status = 'ACTIVE'",
                 (user_id,)
             ).fetchone()
 
             if not user:
                 raise ValueError("Invalid transaction owner.")
+
+            if user["role"] == "simulation_user":
+                personal_account = connection.execute("""
+                    SELECT account_id
+                    FROM user_demo_accounts
+                    WHERE user_id = ?
+                """, (user_id,)).fetchone()
+
+                if not personal_account:
+                    raise ValueError(
+                        "Create your demo account before simulating transactions."
+                    )
+
+                owned_account_id = personal_account["account_id"]
+
+                if account_id and account_id != owned_account_id:
+                    raise ValueError("You cannot use another user's demo account.")
+
+                account_id = owned_account_id
 
         if account_id:
             account = connection.execute("""
@@ -612,6 +666,232 @@ def save_transaction(data, account_id=None, user_id=None):
             user_id,
             data.get("simulation_scenario", "UNSPECIFIED")
         ))
+
+
+def get_user_demo_account(user_id):
+    with get_connection() as connection:
+        row = connection.execute("""
+            SELECT
+                d.user_id,
+                d.account_id,
+                d.upi_id,
+                d.simulated_balance,
+                d.created_at,
+                a.user_name,
+                a.bank_id,
+                b.bank_name
+            FROM user_demo_accounts d
+            JOIN virtual_accounts a ON a.account_id = d.account_id
+            JOIN virtual_banks b ON b.bank_id = a.bank_id
+            WHERE d.user_id = ?
+        """, (user_id,)).fetchone()
+
+        return dict(row) if row else None
+
+
+def create_user_demo_account(user_id, bank_id):
+    with get_connection() as connection:
+        user = connection.execute("""
+            SELECT id, full_name, role, status
+            FROM users
+            WHERE id = ?
+        """, (user_id,)).fetchone()
+
+        if not user or user["role"] != "simulation_user" or user["status"] != "ACTIVE":
+            raise ValueError("An active Simulation User account is required.")
+
+        existing = connection.execute("""
+            SELECT
+                d.user_id,
+                d.account_id,
+                d.upi_id,
+                d.simulated_balance,
+                d.created_at,
+                a.user_name,
+                a.bank_id,
+                b.bank_name
+            FROM user_demo_accounts d
+            JOIN virtual_accounts a ON a.account_id = d.account_id
+            JOIN virtual_banks b ON b.bank_id = a.bank_id
+            WHERE d.user_id = ?
+        """, (user_id,)).fetchone()
+
+        if existing:
+            return dict(existing)
+
+        bank = connection.execute("""
+            SELECT bank_id
+            FROM virtual_banks
+            WHERE bank_id = ?
+        """, (bank_id,)).fetchone()
+
+        if not bank:
+            raise ValueError("Select a valid DT-UPI demo bank.")
+
+        account_id = "DT-" + uuid.uuid4().hex[:12].upper()
+        upi_id = f"demo{user_id}{uuid.uuid4().hex[:6]}@dtupi"
+
+        connection.execute("""
+            INSERT INTO virtual_accounts
+                (account_id, user_name, bank_id, account_type)
+            VALUES (?, ?, ?, 'PERSONAL_DEMO')
+        """, (account_id, user["full_name"], bank_id))
+
+        connection.execute("""
+            INSERT INTO user_demo_accounts
+                (user_id, account_id, upi_id, simulated_balance)
+            VALUES (?, ?, ?, 50000)
+        """, (user_id, account_id, upi_id))
+
+    return get_user_demo_account(user_id)
+
+
+
+def update_user_demo_account(user_id, bank_id, upi_id):
+    upi_id = upi_id.strip().lower()
+
+    with get_connection() as connection:
+        account = connection.execute("""
+            SELECT account_id
+            FROM user_demo_accounts
+            WHERE user_id = ?
+        """, (user_id,)).fetchone()
+
+        if not account:
+            raise ValueError("Create your demo account first.")
+
+        bank = connection.execute("""
+            SELECT bank_id FROM virtual_banks WHERE bank_id = ?
+        """, (bank_id,)).fetchone()
+
+        if not bank:
+            raise ValueError("Select a valid DT-UPI demo bank.")
+
+        duplicate = connection.execute("""
+            SELECT user_id FROM user_demo_accounts
+            WHERE upi_id = ? COLLATE NOCASE AND user_id != ?
+        """, (upi_id, user_id)).fetchone()
+
+        if duplicate:
+            raise ValueError("This demo UPI ID is already in use.")
+
+        connection.execute("""
+            UPDATE user_demo_accounts
+            SET upi_id = ?
+            WHERE user_id = ?
+        """, (upi_id, user_id))
+
+        connection.execute("""
+            UPDATE virtual_accounts
+            SET bank_id = ?
+            WHERE account_id = ?
+        """, (bank_id, account["account_id"]))
+
+    return get_user_demo_account(user_id)
+
+
+def apply_wallet_operation(user_id, operation, amount, reason):
+    from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+
+    operation = str(operation).upper().strip()
+    reason = str(reason).strip()
+
+    if operation not in ("ADD_FUNDS", "WITHDRAW", "ADJUSTMENT"):
+        raise ValueError("Unsupported wallet operation.")
+
+    if not reason or len(reason) > 200:
+        raise ValueError("Enter a reason between 1 and 200 characters.")
+
+    try:
+        amount_decimal = Decimal(str(amount))
+        if not amount_decimal.is_finite() or amount_decimal <= 0:
+            raise ValueError
+        amount_paise = int(
+            (amount_decimal * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+        )
+    except (InvalidOperation, ValueError, TypeError):
+        raise ValueError("Enter a valid positive amount.")
+
+    if amount_paise < 1 or amount_paise > 100000000000:
+        raise ValueError("Amount is outside the permitted wallet limit.")
+
+    with get_connection() as connection:
+        connection.execute("BEGIN IMMEDIATE")
+
+        account = connection.execute("""
+            SELECT account_id, simulated_balance
+            FROM user_demo_accounts
+            WHERE user_id = ?
+        """, (user_id,)).fetchone()
+
+        if not account:
+            raise ValueError("Create your demo account first.")
+
+        before_paise = int(
+            (Decimal(str(account["simulated_balance"])) * 100).quantize(
+                Decimal("1"), rounding=ROUND_HALF_UP
+            )
+        )
+
+        if operation == "ADD_FUNDS":
+            after_paise = before_paise + amount_paise
+        elif operation == "WITHDRAW":
+            after_paise = before_paise - amount_paise
+        else:
+            after_paise = amount_paise
+            amount_paise = abs(after_paise - before_paise)
+
+        if after_paise < 0:
+            raise ValueError("Insufficient demo wallet balance.")
+
+        if operation == "ADJUSTMENT" and amount_paise == 0:
+            raise ValueError("The requested balance is already current.")
+
+        connection.execute("""
+            UPDATE user_demo_accounts
+            SET simulated_balance = ?
+            WHERE user_id = ?
+        """, (after_paise / 100, user_id))
+
+        connection.execute("""
+            INSERT INTO wallet_ledger (
+                user_id, account_id, operation, amount_paise,
+                balance_before_paise, balance_after_paise, reason
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (
+            user_id, account["account_id"], operation, amount_paise,
+            before_paise, after_paise, reason
+        ))
+
+        row = connection.execute("""
+            SELECT id, operation, amount_paise, balance_before_paise,
+                   balance_after_paise, reason, created_at
+            FROM wallet_ledger
+            WHERE user_id = ?
+            ORDER BY id DESC
+            LIMIT 1
+        """, (user_id,)).fetchone()
+
+    return {
+        "balance": after_paise / 100,
+        "entry": dict(row),
+    }
+
+
+def get_wallet_ledger(user_id, limit=100):
+    limit = max(1, min(int(limit), 500))
+
+    with get_connection() as connection:
+        rows = connection.execute("""
+            SELECT id, operation, amount_paise, balance_before_paise,
+                   balance_after_paise, reason, created_at
+            FROM wallet_ledger
+            WHERE user_id = ?
+            ORDER BY id DESC
+            LIMIT ?
+        """, (user_id, limit)).fetchall()
+
+        return [dict(row) for row in rows]
 
 
 def get_user_transactions(user_id, limit=100):
@@ -737,15 +1017,17 @@ def get_user_network_data(user_id):
     """Return only graph nodes connected to this user's transactions."""
     with get_connection() as connection:
         rows = connection.execute("""
-            SELECT transaction_id, amount, decision, model, risk_percentage,
-                   sender_account_id, receiver_merchant_id, bank_id
+            SELECT transaction_id, amount, merchant, transaction_type,
+                   fraud_probability, risk_percentage, decision, timestamp,
+                   model, simulation, sender_account_id,
+                   receiver_merchant_id, bank_id, explanation
             FROM transactions
             WHERE user_id = ?
             ORDER BY id DESC
             LIMIT 500
         """, (user_id,)).fetchall()
 
-        transactions = [dict(row) for row in rows]
+        transactions = _format_transactions(rows)
 
         account_ids = list({
             row["sender_account_id"]
