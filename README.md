@@ -110,67 +110,69 @@ flowchart TB
 5. SHAP supports the explanation of model predictions.
 6. SQLite stores application records.
 7. Results are presented through dashboards, alerts, and analytics.
-
 ## 5. Admin Workspace
 
 A centralized administrative environment for platform management, operational monitoring, AI intelligence, and system configuration.
 
-No.	Module	Functionality
-01	📊 Overview	Platform-wide operational dashboard
-02	🧠 Digital Twin	Digital twin monitoring and visualization
-03	💳 Transactions	Transaction monitoring and management
-04	🧪 Simulator	Transaction simulation controls
-05	🤖 AI Intelligence	AI risk and fraud intelligence
-06	🛡️ Adversarial Testing	Adversarial model testing
-07	🔬 Research Studio	Research experiments and analysis
-08	📈 Drift Monitor	Model and data drift monitoring
-09	🔄 Resilience Lab	System resilience experiments
-10	🖥️ System Observability	System health and operational monitoring
-11	📦 Model Registry	Machine learning model management
-12	⚖️ Risk Rules	Risk policies and threshold configuration
-13	📋 Audit & Compliance	Audit records and compliance monitoring
-14	🔔 Notification Centre	Administrative notifications
-15	👥 User Management	User accounts, roles, and status management
-16	⚙️ Settings & Configuration	Platform configuration
-17	🕵️ Investigations	Fraud investigation management
+| No. | Module | Functionality |
+|:---:|--------|---------------|
+| 01 | 📊 Overview | Platform-wide operational dashboard |
+| 02 | 🧠 Digital Twin | Digital twin monitoring and visualization |
+| 03 | 💳 Transactions | Transaction monitoring and management |
+| 04 | 🧪 Simulator | Transaction simulation controls |
+| 05 | 🤖 AI Intelligence | AI risk and fraud intelligence |
+| 06 | 🛡️ Adversarial Testing | Adversarial model testing |
+| 07 | 🔬 Research Studio | Research experiments and analysis |
+| 08 | 📈 Drift Monitor | Model and data drift monitoring |
+| 09 | 🔄 Resilience Lab | System resilience experiments |
+| 10 | 🖥️ System Observability | System health and operational monitoring |
+| 11 | 📦 Model Registry | Machine learning model management |
+| 12 | ⚖️ Risk Rules | Risk policies and threshold configuration |
+| 13 | 📋 Audit & Compliance | Audit records and compliance monitoring |
+| 14 | 🔔 Notification Centre | Administrative notifications |
+| 15 | 👥 User Management | User accounts, roles, and status management |
+| 16 | ⚙️ Settings & Configuration | Platform configuration |
+| 17 | 🕵️ Investigations | Fraud investigation management |
 
 ## 6. Fraud Analyst Workspace
 
 A dedicated fraud intelligence environment designed to help analysts examine suspicious transaction patterns, prioritize alerts, investigate cases, and explore financial networks.
 
-🔎 Fraud Analyst Tools
+### 🔎 Fraud Analyst Tools
 
-Tool	Functionality
-🚨 Alert Triage Centre	Review and prioritize fraud alerts with navigation to linked investigation cases.
-📊 Case Analytics	Analyze case volume, severity, status, and transaction statistics.
-🕸️ Fraud Network Explorer	Explore relationships between banks, accounts, merchants, and transactions through an interactive network graph.
-🕵️ Investigations	Review investigation cases, evidence, and case status.
-🎯 UPI Fraud Campaign Intelligence	Analyze potential coordinated fraud campaigns and suspicious transaction patterns.
-📂 Case Evidence Review	Examine transaction and evidence details associated with investigation cases.
-📈 Fraud Intelligence	Access relevant fraud intelligence and analytical insights.
-📩 Analyst Help & Support	Access analyst support information and assistance.
+| Tool | Functionality |
+|------|---------------|
+| 🚨 Alert Triage Centre | Review and prioritize fraud alerts with navigation to linked investigation cases. |
+| 📊 Case Analytics | Analyze case volume, severity, status, and transaction statistics. |
+| 🕸️ Fraud Network Explorer | Explore relationships between banks, accounts, merchants, and transactions through an interactive network graph. |
+| 🕵️ Investigations | Review investigation cases, evidence, and case status. |
+| 🎯 UPI Fraud Campaign Intelligence | Analyze potential coordinated fraud campaigns and suspicious transaction patterns. |
+| 📂 Case Evidence Review | Examine transaction and evidence details associated with investigation cases. |
+| 📈 Fraud Intelligence | Access relevant fraud intelligence and analytical insights. |
+| 📩 Analyst Help & Support | Access analyst support information and assistance. |
 
 ## 7. Simulation User Workspace
 
 A personal financial simulation environment that allows users to simulate UPI transactions, explore transaction history, and understand AI-generated risk insights.
 
-No.	Module	Functionality
-01	📊 My Dashboard	Personal financial activity overview
-02	💳 UPI Transaction Simulator	Simulate UPI transactions
-03	📜 My Transactions	View personal transaction history
-04	🤖 My AI Risk Insights	Understand AI-generated transaction risk
-05	📈 Transaction Analytics	Visualize personal transaction activity
-06	🧠 My Digital Twin	Explore personal transaction behaviour
-07	🔔 Notification Centre	View transaction alerts and notifications
-08	👤 My Profile	Manage profile information
-09	🔐 Security & Privacy	Review account security and privacy settings
-10	🆘 Help & Support	Access support information
+| No. | Module | Functionality |
+|:---:|--------|---------------|
+| 01 | 📊 My Dashboard | Personal financial activity overview |
+| 02 | 💳 UPI Transaction Simulator | Simulate UPI transactions |
+| 03 | 📜 My Transactions | View personal transaction history |
+| 04 | 🤖 My AI Risk Insights | Understand AI-generated transaction risk |
+| 05 | 📈 Transaction Analytics | Visualize personal transaction activity |
+| 06 | 🧠 My Digital Twin | Explore personal transaction behaviour |
+| 07 | 🔔 Notification Centre | View transaction alerts and notifications |
+| 08 | 👤 My Profile | Manage profile information |
+| 09 | 🔐 Security & Privacy | Review account security and privacy settings |
+| 10 | 🆘 Help & Support | Access support information |
 
 ## 8. AI Fraud Detection
 
 The current backend is configured to use an XGBoost V1 classification model for transaction risk evaluation.
 
-📊 Model Input Features
+### 📊 Model Input Features
 
 The model uses the following transaction features:
 
@@ -180,21 +182,21 @@ The model uses the following transaction features:
 4. Destination account balance.
 5. Transaction type.
 
-💳 Supported Transaction Types
+### 💳 Supported Transaction Types
 
-CASH_IN · CASH_OUT · DEBIT · PAYMENT · TRANSFER
+`CASH_IN` · `CASH_OUT` · `DEBIT` · `PAYMENT` · `TRANSFER`
 
-🔍 Explainable AI
+### 🔍 Explainable AI
 
 SHAP TreeExplainer supports model explainability by identifying the contribution of individual transaction features to model predictions.
 
-🚦 Risk Decisions
+### 🚦 Risk Decisions
 
 Backend risk rules and thresholds support transaction decisions such as:
 
-* 🟢 Normal
-* 🟡 Review
-* 🔴 Block
+- 🟢 Normal
+- 🟡 Review
+- 🔴 Block
 
 The configured risk thresholds are managed through backend risk rules.
 
@@ -202,14 +204,14 @@ The configured risk thresholds are managed through backend risk rules.
 
 DT-UPI incorporates security-oriented application features:
 
-* 🔑 User registration and login.
-* 🔐 Password hashing.
-* 👥 Role-based access control.
-* 🛡️ Protected administrative operations.
-* 📩 Email-based OTP workflows where configured.
-* ✅ Frontend and backend input validation.
-* 🔒 Session-based authentication.
-* 📋 Audit and notification management.
+- 🔑 User registration and login.
+- 🔐 Password hashing.
+- 👥 Role-based access control.
+- 🛡️ Protected administrative operations.
+- 📩 Email-based OTP workflows where configured.
+- ✅ Frontend and backend input validation.
+- 🔒 Session-based authentication.
+- 📋 Audit and notification management.
 
 Production deployment requires appropriate secret management, HTTPS, secure cookie configuration, and production-ready infrastructure.
 
