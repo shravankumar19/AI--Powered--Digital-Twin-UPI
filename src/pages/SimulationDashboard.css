@@ -344,3 +344,158 @@ html[data-theme="dark"] .simdash .simdash-empty-transactions p,
 html[data-project-theme="neural"] .simdash .simdash-empty-transactions p {
   color: var(--dt-muted);
 }
+
+
+/* Personal DT-UPI demo account */
+.simdash-demo-account {
+  margin-top: 20px;
+}
+
+.simdash-demo-bank {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #2874c7;
+  margin-bottom: 17px;
+}
+
+.simdash-demo-bank strong {
+  font-size: 13px;
+}
+
+.simdash-demo-bank > span {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: #239568;
+  background: #eaf8f1;
+  padding: 6px 9px;
+  border-radius: 20px;
+}
+
+.simdash-demo-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid #e4ebf4;
+  border-radius: 13px;
+  background: #f7faff;
+}
+
+.simdash-demo-details > div {
+  min-width: 0;
+}
+
+.simdash-demo-details span {
+  display: block;
+  color: #8995a6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  margin-bottom: 7px;
+}
+
+.simdash-demo-details strong {
+  display: block;
+  color: #26364d;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.simdash-demo-details .simdash-demo-balance {
+  color: #1677d2;
+  font-size: 17px;
+}
+
+.simdash-demo-note,
+.simdash-demo-message {
+  color: #8995a6;
+  font-size: 10px;
+  margin: 13px 0 0;
+}
+
+.simdash-demo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #e4ebf4;
+  border-radius: 13px;
+  background: #f7faff;
+}
+
+.simdash-demo-empty strong {
+  color: #26364d;
+  font-size: 12px;
+}
+
+.simdash-demo-empty p {
+  color: #8995a6;
+  font-size: 10px;
+  margin: 5px 0 0;
+  line-height: 1.6;
+}
+
+.simdash-demo-empty button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #176ac0;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+html[data-theme="dark"] .simdash .simdash-demo-details,
+html[data-project-theme="neural"] .simdash .simdash-demo-details,
+html[data-theme="dark"] .simdash .simdash-demo-empty,
+html[data-project-theme="neural"] .simdash .simdash-demo-empty {
+  background: var(--dt-card-soft);
+  border-color: var(--dt-line);
+}
+
+html[data-theme="dark"] .simdash .simdash-demo-details strong,
+html[data-project-theme="neural"] .simdash .simdash-demo-details strong,
+html[data-theme="dark"] .simdash .simdash-demo-empty strong,
+html[data-project-theme="neural"] .simdash .simdash-demo-empty strong {
+  color: var(--dt-page-text);
+}
+
+html[data-theme="dark"] .simdash .simdash-demo-details span,
+html[data-project-theme="neural"] .simdash .simdash-demo-details span,
+html[data-theme="dark"] .simdash .simdash-demo-note,
+html[data-project-theme="neural"] .simdash .simdash-demo-note,
+html[data-theme="dark"] .simdash .simdash-demo-message,
+html[data-project-theme="neural"] .simdash .simdash-demo-message,
+html[data-theme="dark"] .simdash .simdash-demo-empty p,
+html[data-project-theme="neural"] .simdash .simdash-demo-empty p {
+  color: var(--dt-muted);
+}
+
+@media (max-width: 760px) {
+  .simdash-demo-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simdash-demo-empty {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 440px) {
+  .simdash-demo-details {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    padding: 13px;
+  }
+}

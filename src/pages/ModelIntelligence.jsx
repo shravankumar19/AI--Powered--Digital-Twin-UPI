@@ -71,6 +71,8 @@ export default function ModelIntelligence({ transactions = [] }) {
   return (
     <section className="model-intelligence">
 
+      <div className="model-overview-grid">
+      <div className="model-overview-card model-heading-box">
       <div className="model-intelligence-heading">
         <div>
           <span className="model-eyebrow">AI MONITORING</span>
@@ -88,8 +90,11 @@ export default function ModelIntelligence({ transactions = [] }) {
         </span>
       </div>
 
+      </div>
+
       {/* Saved model records */}
 
+      <div className="model-overview-card model-version-box">
       <div className="model-version-grid">
         {Object.entries(stats.models).map(([name, count]) => (
           <div className="model-version-card" key={name}>
@@ -109,8 +114,11 @@ export default function ModelIntelligence({ transactions = [] }) {
         )}
       </div>
 
+      </div>
+
       {/* Model performance evaluation */}
 
+      <div className="model-overview-card model-evaluation-box">
       <div className="model-performance-section">
         <div className="model-section-heading">
           <div>
@@ -275,8 +283,11 @@ export default function ModelIntelligence({ transactions = [] }) {
         </small>
       </div>
 
+      </div>
+
       {/* Live risk distribution */}
 
+      <div className="model-overview-card model-comparison-box">
       <div className="model-performance-section">
         <div className="model-section-heading">
           <div>
@@ -393,6 +404,9 @@ export default function ModelIntelligence({ transactions = [] }) {
           ranking metrics. Precision and recall are measured at
           the stated classification threshold.
         </small>
+      </div>
+
+      </div>
       </div>
 
       {/* Live risk distribution */}

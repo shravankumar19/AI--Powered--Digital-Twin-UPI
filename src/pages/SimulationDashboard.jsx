@@ -3,7 +3,8 @@ import {
   Activity, ArrowDownRight, ArrowUpRight, BrainCircuit,
   CheckCircle2, Clock3, RefreshCw, Send, ShieldAlert,
   ShieldCheck, Wallet, Network, ReceiptText, Sparkles,
-  ChartNoAxesCombined, ChevronRight, AlertTriangle
+  ChartNoAxesCombined, ChevronRight, AlertTriangle,
+  CreditCard, Landmark
 } from "lucide-react";
 import "./SimulationDashboard.css";
 
@@ -28,6 +29,9 @@ export default function SimulationDashboard({ user, onNavigate }) {
   const [twin, setTwin] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [demoAccount, setDemoAccount] = useState(null);
+  const [demoAccountLoading, setDemoAccountLoading] = useState(true);
+  const [demoAccountError, setDemoAccountError] = useState("");
 
   const loadDashboard = useCallback(async () => {
     setLoading(true);
@@ -61,6 +65,32 @@ export default function SimulationDashboard({ user, onNavigate }) {
         setTwin(await twinResponse.json());
       } else {
         setTwin(null);
+      }
+
+      // Demo account is loaded independently so its failure
+      // cannot interrupt the existing dashboard data.
+      try {
+        const accountResponse = await fetch(`${API}/my/demo-account`, {
+          credentials: "include",
+          headers: { Accept: "application/json" }
+        });
+
+        if (!accountResponse.ok) {
+          throw new Error(
+            accountResponse.status === 401 || accountResponse.status === 403
+              ? "Please sign in again to view your demo account."
+              : "Unable to load demo account details."
+          );
+        }
+
+        const accountData = await accountResponse.json();
+        setDemoAccount(accountData.account || null);
+        setDemoAccountError("");
+      } catch (accountError) {
+        setDemoAccount(null);
+        setDemoAccountError(accountError.message || "Demo account unavailable.");
+      } finally {
+        setDemoAccountLoading(false);
       }
     } catch (err) {
       setError(err.message || "Unable to connect to DT-UPI.");
@@ -163,6 +193,61 @@ export default function SimulationDashboard({ user, onNavigate }) {
           <div className="simdash-float float-one"><ShieldCheck size={17} /> Safe research simulation</div>
           <div className="simdash-float float-two"><BrainCircuit size={17} /> AI risk analysis</div>
         </div>
+      </section>
+
+      <section className="simdash-card simdash-demo-account">
+        <div className="simdash-card-heading">
+          <div>
+            <h3>My Demo Account</h3>
+            <p>Your personal DT-UPI simulated banking account</p>
+          </div>
+          <div className="simdash-card-icon"><CreditCard size={19} /></div>
+        </div>
+
+        {demoAccountLoading ? (
+          <p className="simdash-demo-message">Loading your demo account...</p>
+        ) : demoAccount ? (
+          <>
+            <div className="simdash-demo-bank">
+              <Landmark size={19} />
+              <strong>{demoAccount.bank_name}</strong>
+              <span>ACTIVE DEMO ACCOUNT</span>
+            </div>
+            <div className="simdash-demo-details">
+              <div>
+                <span>ACCOUNT HOLDER</span>
+                <strong>{demoAccount.user_name}</strong>
+              </div>
+              <div>
+                <span>DEMO ACCOUNT ID</span>
+                <strong>{demoAccount.account_id}</strong>
+              </div>
+              <div>
+                <span>DEMO UPI ID</span>
+                <strong>{demoAccount.upi_id}</strong>
+              </div>
+              <div>
+                <span>SIMULATED BALANCE</span>
+                <strong className="simdash-demo-balance">
+                  {money(demoAccount.simulated_balance)}
+                </strong>
+              </div>
+            </div>
+            <p className="simdash-demo-note">
+              Fictional account for DT-UPI research simulations. No real money is held or transferred.
+            </p>
+          </>
+        ) : (
+          <div className="simdash-demo-empty">
+            <div>
+              <strong>{demoAccountError || "Your personal demo account is not set up yet."}</strong>
+              <p>Create your fictional account to associate your simulations with your own DT-UPI account.</p>
+            </div>
+            <button onClick={() => go("Account Settings")}>
+              <CreditCard size={15} /> Set up Demo Account <ChevronRight size={15} />
+            </button>
+          </div>
+        )}
       </section>
 
       <div className="simdash-section-heading">

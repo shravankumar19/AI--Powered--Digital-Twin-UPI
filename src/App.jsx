@@ -39,6 +39,7 @@ import MyAIRiskInsights from "./pages/MyAIRiskInsights.jsx";
 import SimulationDashboard from "./pages/SimulationDashboard.jsx";
 import MyProfile from "./pages/MyProfile.jsx";
 import AccountSettings from "./pages/AccountSettings.jsx";
+import MyAccount from "./pages/MyAccount.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 import AnalystHelpSupport from "./pages/AnalystHelpSupport.jsx";
 
@@ -103,6 +104,7 @@ const allowedPages = {
 
   simulation_user: [
     "Overview",
+    "My Account",
     "UPI Transaction Simulator",
     "My Transactions",
     "My AI Risk Insights",
@@ -348,6 +350,9 @@ function SimulationUserPage({ page, user, onUserUpdated }) {
 
     case "My Profile":
       return <MyProfile user={user} />;
+
+    case "My Account":
+      return <MyAccount user={user} />;
 
     case "Account Settings":
       return <AccountSettings />;

@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  Settings, Bell, ShieldCheck, Palette,
-  Save, RotateCcw, CheckCircle2, Info
+  Palette, Bell, ShieldCheck, Info, Check, Save, RotateCcw,
+  Sun, ShieldAlert, Sparkles, CheckCircle2
 } from "lucide-react";
+import "./AccountSettings.css";
+
+const STORAGE_KEY = "dtupi-account-settings";
 
 const defaults = {
   appearance: "Fraud Investigation",
@@ -16,236 +19,277 @@ const defaults = {
   analyticsConsent: true,
 };
 
-const sections = [
+const themeOptions = [
   {
-    title: "Notification preferences",
-    description: "Choose which personal account notifications you want to receive.",
-    icon: Bell,
+    value: "Payment Intelligence",
+    description: "Clean, light workspace",
+    kind: "payment",
+    icon: Sun,
+  },
+  {
+    value: "Fraud Investigation",
+    description: "Dark, focused workspace",
+    kind: "fraud",
+    icon: ShieldAlert,
+  },
+  {
+    value: "Neural Analytics",
+    description: "Neural-inspired workspace",
+    kind: "neural",
+    icon: Sparkles,
+  },
+];
+
+const notificationGroups = [
+  {
+    label: "Alerts",
     options: [
-      ["transactionAlerts", "Transaction alerts", "Updates when a simulated transaction is processed."],
-      ["fraudAlerts", "Fraud risk alerts", "Alerts when a transaction receives a high-risk assessment."],
-      ["behaviourAlerts", "Behavioural alerts", "Updates about unusual changes in your transaction behaviour."],
-      ["emailAlerts", "Email notifications", "Preference for receiving account notifications by email."],
-      ["monthlySummary", "Monthly activity summary", "A monthly overview of your simulated financial activity."],
-      ["productUpdates", "Platform updates", "Information about new DT-UPI features."],
+      ["transactionAlerts", "Transaction alerts", "Get a message when a simulated transaction is processed."],
+      ["fraudAlerts", "Fraud risk alerts", "Get a message when a transaction is rated high risk."],
+      ["behaviourAlerts", "Behavioural alerts", "Get a message about unusual changes in your transaction behaviour."],
     ],
   },
   {
-    title: "Privacy preferences",
-    description: "Control how personal information is displayed in your workspace.",
-    icon: ShieldCheck,
+    label: "Updates",
     options: [
-      ["maskAmounts", "Mask transaction amounts", "Hide displayed transaction amounts where supported."],
-      ["analyticsConsent", "Personal analytics", "Allow your workspace to display insights based on your transaction history."],
+      ["emailAlerts", "Email notifications", "Preference for receiving account notifications by email."],
+      ["monthlySummary", "Monthly activity summary", "A monthly overview of your simulated financial activity."],
+      ["productUpdates", "Platform updates", "News about new DT-UPI features."],
     ],
   },
 ];
 
-export default function AccountSettings() {
-  const [settings, setSettings] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("dtupi-account-settings") || "{}");
-      return { ...defaults, ...saved };
-    } catch {
+const privacyOptions = [
+  ["maskAmounts", "Mask transaction amounts", "Hide amounts on screens where supported, such as ••••••."],
+  ["analyticsConsent", "Personal analytics", "Show insights based on your own transaction history."],
+];
+
+function readSettings() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (!stored || typeof stored !== "object" || Array.isArray(stored)) {
       return { ...defaults };
     }
-  });
+    return {
+      ...defaults,
+      ...stored,
+      appearance: themeOptions.some(t => t.value === stored.appearance)
+        ? stored.appearance
+        : defaults.appearance,
+    };
+  } catch {
+    return { ...defaults };
+  }
+}
 
-  const [message, setMessage] = useState("");
+function sameSettings(a, b) {
+  return Object.keys(defaults).every(key => a[key] === b[key]);
+}
 
-  const update = (key, value) => {
-    setSettings(previous => ({ ...previous, [key]: value }));
-    if (key === "appearance") {
-      try {
-        const saved = JSON.parse(localStorage.getItem("dtupi-account-settings") || "{}");
-        localStorage.setItem("dtupi-account-settings", JSON.stringify({ ...defaults, ...saved, appearance: value }));
-      } catch {}
-      window.dispatchEvent(new CustomEvent("dtupi:theme-change", { detail: value }));
-    }
-    setMessage("");
-  };
-
-  const save = () => {
-    try {
-      localStorage.setItem("dtupi-account-settings", JSON.stringify(settings));
-      window.dispatchEvent(new CustomEvent("dtupi:theme-change", { detail: settings.appearance }));
-      setMessage("Preferences saved successfully.");
-    } catch {
-      setMessage("Unable to save preferences. Check your browser storage.");
-    }
-  };
-
-  const reset = () => {
-    if (!window.confirm("Reset your account preferences to their defaults?")) return;
-    setSettings({ ...defaults });
-    localStorage.removeItem("dtupi-account-settings");
-    window.dispatchEvent(new CustomEvent("dtupi:theme-change", { detail: "Fraud Investigation" }));
-    setMessage("Default preferences restored.");
-  };
-
-  const card = {
-    background: "#fff",
-    border: "1px solid #e6eaf0",
-    borderRadius: 17,
-    padding: 23,
-    boxShadow: "0 3px 14px rgba(20,35,60,0.035)",
-  };
-
-  const toggle = (key, title, description) => (
-    <div key={key} style={{
-      display: "flex", justifyContent: "space-between",
-      alignItems: "center", gap: 15, padding: "15px 0",
-      borderBottom: "1px solid #f0f2f5",
-    }}>
-      <div>
-        <strong style={{ fontSize: 13, color: "#26364d" }}>{title}</strong>
-        <p style={{ margin: "5px 0 0", color: "#8994a5", fontSize: 12, lineHeight: 1.5 }}>
-          {description}
-        </p>
-      </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={settings[key]}
-        aria-label={title}
-        onClick={() => update(key, !settings[key])}
-        style={{
-          width: 46, height: 26, border: 0, borderRadius: 20,
-          padding: 3, cursor: "pointer", flexShrink: 0,
-          background: settings[key] ? "#1677e8" : "#cbd2dc",
-          transition: "background .2s",
-        }}
-      >
-        <span style={{
-          display: "block", width: 20, height: 20,
-          borderRadius: "50%", background: "#fff",
-          transform: settings[key] ? "translateX(20px)" : "translateX(0)",
-          transition: "transform .2s",
-        }} />
-      </button>
+function ThemePreview({ kind }) {
+  return (
+    <div className={`as-preview as-preview-${kind}`} aria-hidden="true">
+      <span className="as-preview-bar" />
+      <div className="as-preview-row"><i /><i /></div>
+      <div className="as-preview-row"><i /><i /></div>
     </div>
   );
+}
 
+function SettingSwitch({ settingKey, title, description, value, onChange }) {
   return (
-    <div className="account-settings-root" style={{ padding: 30, minHeight: "calc(100vh - 100px)", background: "#f5f7fb" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <div style={{ color: "#3478d4", fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 10 }}>
-          ACCOUNT PREFERENCES
-        </div>
-        <h1 style={{ color: "#1c2940", fontSize: 30, letterSpacing: -1, margin: "0 0 8px" }}>
-          Account Settings
-        </h1>
-        <p style={{ color: "#7b8798", margin: "0 0 25px", lineHeight: 1.6 }}>
-          Manage your notifications and privacy preferences.
-        </p>
-
-        <section style={{ ...card, marginBottom: 20 }}>
-          <div style={{ display: "flex", gap: 13, alignItems: "center", marginBottom: 16 }}>
-            <div style={{ width: 43, height: 43, borderRadius: 13, background: "#edf4ff", color: "#1677e8", display: "grid", placeItems: "center" }}>
-              <Palette size={21} />
-            </div>
-            <div>
-              <h3 style={{ margin: 0, fontSize: 16 }}>Application theme</h3>
-              <p style={{ color: "#8994a5", fontSize: 12, margin: "5px 0 0" }}>
-                Choose the visual theme for your DT-UPI workspace.
-              </p>
-            </div>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 10 }}>
-            {[
-              ["Payment Intelligence", "Clean light workspace"],
-              ["Fraud Investigation", "Dark investigation workspace"],
-              ["Neural Analytics", "Neural-inspired workspace"],
-            ].map(([value, description]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={settings.appearance === value}
-                onClick={() => update("appearance", value)}
-                style={{
-                  padding: "15px 13px",
-                  textAlign: "left",
-                  borderRadius: 12,
-                  border: settings.appearance === value ? "2px solid #1677e8" : "1px solid #e2e8f0",
-                  background: settings.appearance === value ? "#eff6ff" : "#fff",
-                  color: "#26364d",
-                  cursor: "pointer",
-                }}
-              >
-                <strong style={{ display: "block", fontSize: 13 }}>{value}</strong>
-                <span style={{ display: "block", marginTop: 6, fontSize: 11, color: "#8994a5" }}>
-                  {description}
-                </span>
-                {settings.appearance === value && (
-                  <span style={{ display: "block", marginTop: 9, color: "#1677e8", fontSize: 11, fontWeight: 700 }}>
-                    ACTIVE THEME
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {sections.map(section => {
-          const Icon = section.icon;
-          return (
-            <section key={section.title} style={{ ...card, marginBottom: 20 }}>
-              <div style={{ display: "flex", gap: 13, alignItems: "center", marginBottom: 8 }}>
-                <div style={{ width: 43, height: 43, borderRadius: 13, background: "#edf4ff", color: "#1677e8", display: "grid", placeItems: "center" }}>
-                  <Icon size={21} />
-                </div>
-                <div>
-                  <h3 style={{ margin: 0, fontSize: 16 }}>{section.title}</h3>
-                  <p style={{ color: "#8994a5", fontSize: 12, margin: "5px 0 0" }}>{section.description}</p>
-                </div>
-              </div>
-              {section.options.map(option => toggle(...option))}
-            </section>
-          );
-        })}
-
-        <div style={{ ...card, background: "#f0f6ff", borderColor: "#dfebff", display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 20 }}>
-          <Info size={19} color="#3478d4" />
-          <p style={{ color: "#526b8d", fontSize: 12, lineHeight: 1.6, margin: 0 }}>
-            These are personal workspace preferences stored in this browser. They do not change your account permissions, backend security controls or actual email delivery settings.
-          </p>
-        </div>
-
-        {message && (
-          <p role="status" style={{ color: "#218653", fontSize: 13, display: "flex", gap: 8, alignItems: "center" }}>
-            <CheckCircle2 size={17} /> {message}
-          </p>
-        )}
-
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "flex-end" }}>
-          <button onClick={reset} style={secondaryButton}>
-            <RotateCcw size={16} /> Reset defaults
-          </button>
-          <button onClick={save} style={primaryButton}>
-            <Save size={16} /> Save preferences
-          </button>
-        </div>
+    <div className="as-setting-row">
+      <div className="as-setting-copy">
+        <strong>{title}</strong>
+        <span>{description}</span>
+      </div>
+      <div className="as-switch-control">
+        <span className={`as-switch-state ${value ? "is-on" : "is-off"}`}>
+          {value ? "On" : "Off"}
+        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={value}
+          aria-label={title}
+          className={`as-switch ${value ? "is-on" : ""}`}
+          onClick={() => onChange(settingKey, !value)}
+        >
+          <span />
+        </button>
       </div>
     </div>
   );
 }
 
-const fieldStyle = {
-  padding: "12px 13px", border: "1px solid #dfe4ec",
-  borderRadius: 10, background: "#fff", color: "#26364d",
-  fontSize: 13, outlineColor: "#1677e8",
-};
+export default function AccountSettings() {
+  const [settings, setSettings] = useState(readSettings);
+  const [savedSettings, setSavedSettings] = useState(readSettings);
+  const [toast, setToast] = useState("");
 
-const primaryButton = {
-  display: "flex", alignItems: "center", gap: 8,
-  padding: "12px 18px", border: 0, borderRadius: 11,
-  background: "#1677e8", color: "#fff", fontWeight: 700,
-  cursor: "pointer",
-};
+  const dirty = useMemo(
+    () => !sameSettings(settings, savedSettings),
+    [settings, savedSettings]
+  );
 
-const secondaryButton = {
-  display: "flex", alignItems: "center", gap: 8,
-  padding: "12px 18px", border: "1px solid #dfe4ec",
-  borderRadius: 11, background: "#fff", color: "#526176",
-  fontWeight: 650, cursor: "pointer",
-};
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = window.setTimeout(() => setToast(""), 2400);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const update = (key, value) => {
+    setSettings(previous => ({ ...previous, [key]: value }));
+    setToast("");
+  };
+
+  const save = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      setSavedSettings({ ...settings });
+      window.dispatchEvent(
+        new CustomEvent("dtupi:theme-change", { detail: settings.appearance })
+      );
+      setToast("Preferences saved successfully.");
+    } catch {
+      setToast("Unable to save. Check your browser storage permissions.");
+    }
+  };
+
+  const reset = () => {
+    setSettings({ ...defaults });
+    setToast("");
+  };
+
+  return (
+    <main className="account-settings-root">
+      <div className="as-content">
+        <header className="as-heading">
+          <span className="as-eyebrow"><i /> ACCOUNT PREFERENCES</span>
+          <h1>Account Settings</h1>
+          <p>Customise your workspace theme, notifications and privacy.</p>
+        </header>
+
+        <div className="as-info">
+          <span className="as-info-icon"><Info size={17} /></span>
+          <p>
+            These preferences are saved in this browser. They don't change
+            your account permissions, backend security controls or email
+            delivery settings.
+          </p>
+        </div>
+
+        <section className="as-card as-theme-card">
+          <div className="as-card-heading">
+            <span className="as-icon as-icon-violet"><Palette size={20} /></span>
+            <div>
+              <h2>Application theme</h2>
+              <p>Choose how your DT-UPI workspace looks.</p>
+            </div>
+          </div>
+
+          <div className="as-themes" role="radiogroup" aria-label="Application theme">
+            {themeOptions.map(option => {
+              const Icon = option.icon;
+              const selected = settings.appearance === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  className={`as-theme-option ${selected ? "selected" : ""}`}
+                  onClick={() => update("appearance", option.value)}
+                >
+                  <span className="as-theme-check"><Check size={14} /></span>
+                  <ThemePreview kind={option.kind} />
+                  <span className="as-theme-title"><Icon size={16} /> {option.value}</span>
+                  <small>{option.description}</small>
+                  {selected && <span className="as-active-label">SELECTED THEME</span>}
+                </button>
+              );
+            })}
+          </div>
+          <p className="as-hint">Your selection is a draft until you save your preferences.</p>
+        </section>
+
+        <section className="as-card">
+          <div className="as-card-heading">
+            <span className="as-icon as-icon-indigo"><Bell size={20} /></span>
+            <div>
+              <h2>Notifications</h2>
+              <p>Choose which messages you receive.</p>
+            </div>
+          </div>
+
+          {notificationGroups.map(group => (
+            <div className="as-setting-group" key={group.label}>
+              <h3 className="as-group-label">{group.label}</h3>
+              {group.options.map(([key, title, description]) => (
+                <SettingSwitch
+                  key={key}
+                  settingKey={key}
+                  title={title}
+                  description={description}
+                  value={Boolean(settings[key])}
+                  onChange={update}
+                />
+              ))}
+            </div>
+          ))}
+        </section>
+
+        <section className="as-card">
+          <div className="as-card-heading">
+            <span className="as-icon as-icon-green"><ShieldCheck size={20} /></span>
+            <div>
+              <h2>Privacy</h2>
+              <p>Control how personal information appears in your workspace.</p>
+            </div>
+          </div>
+
+          {privacyOptions.map(([key, title, description]) => (
+            <SettingSwitch
+              key={key}
+              settingKey={key}
+              title={title}
+              description={description}
+              value={Boolean(settings[key])}
+              onChange={update}
+            />
+          ))}
+        </section>
+
+        <div className="as-footnote">
+          <Info size={18} />
+          <p>
+            These are personal workspace preferences stored in this browser.
+            They do not change your account permissions, backend security
+            controls or actual email delivery settings.
+          </p>
+        </div>
+      </div>
+
+      <div className={`as-savebar ${dirty ? "visible" : ""}`} role="region" aria-label="Save changes" aria-hidden={!dirty}>
+        <div className="as-save-status">
+          <i />
+          <span>You have unsaved changes</span>
+        </div>
+        <div className="as-actions">
+          <button type="button" className="as-button secondary" onClick={reset}>
+            <RotateCcw size={16} /> Reset defaults
+          </button>
+          <button type="button" className="as-button primary" onClick={save} disabled={!dirty}>
+            <Save size={16} /> Save preferences
+          </button>
+        </div>
+      </div>
+
+      {toast && (
+        <div className="as-toast" role="status" aria-live="polite">
+          <CheckCircle2 size={17} /> {toast}
+        </div>
+      )}
+    </main>
+  );
+}

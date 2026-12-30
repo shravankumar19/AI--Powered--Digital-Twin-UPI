@@ -217,7 +217,7 @@ export default function MyAIRiskInsights() {
       items.push({
         level: "warning",
         title: "Manual review recommended",
-        message: `${metrics.review.length} transactions were classified for further review.`,
+        message: `${metrics.review.length} ${metrics.review.length === 1 ? "transaction was" : "transactions were"} classified for further review.`,
         icon: Clock
       });
     }
@@ -226,7 +226,7 @@ export default function MyAIRiskInsights() {
       items.push({
         level: "warning",
         title: "Blocked activity recorded",
-        message: `${metrics.blocked.length} transactions received a BLOCK decision from the model.`,
+        message: `${metrics.blocked.length} ${metrics.blocked.length === 1 ? "transaction received" : "transactions received"} a BLOCK decision from the model.`,
         icon: ShieldAlert
       });
     }

@@ -183,6 +183,16 @@ html[data-project-theme="neural"] textarea::placeholder {
 */
 
 /* Fraud Investigation */
+/* Fraud Investigation shared workspace tokens */
+html[data-theme="dark"] {
+  --dt-work-bg: #111b29;
+  --dt-work-surface: #182536;
+  --dt-work-raised: #202f42;
+  --dt-work-border: #344459;
+  --dt-work-text: #edf3fb;
+  --dt-work-muted: #a1aec0;
+}
+
 html[data-theme="dark"] {
   --text-primary: #edf3fb;
   --text-secondary: #a1aec0;
@@ -582,3 +592,265 @@ html:is([data-theme="dark"], [data-project-theme="neural"]) textarea::placeholde
 
 /* Keep semantic alerts, decisions, badges and primary action buttons
    under their existing page-specific colour rules. */
+
+/* DT-UPI WORKSPACE THEME COVERAGE */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  article, [class*="card"], [class*="panel"], [class*="metric"],
+  [class*="widget"], [class*="stat"], [class*="summary"],
+  [class*="table-wrap"], [class*="chart-container"],
+  [class*="preview"], [class*="detail"]
+) {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text);
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  h1, h2, h3, h4, h5, h6, p, label, th, td
+) {
+  color: var(--text) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  small, time, [class*="subtitle"], [class*="description"], [class*="muted"]
+) {
+  color: var(--text-secondary) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  input, select, textarea
+) {
+  background-color: var(--input-bg) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main table :is(th, td) {
+  border-color: var(--border) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  input, textarea
+)::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+/* =========================================================
+   DT-UPI FULL WORKSPACE THEME COVERAGE — FINAL OVERRIDE
+   Applies only to Fraud Investigation and Neural Analytics.
+   Payment Intelligence remains unchanged.
+   ========================================================= */
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Workspace cards, panels, sections and data surfaces */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  article,
+  [class*="card"],
+  [class*="panel"],
+  [class*="metric"],
+  [class*="widget"],
+  [class*="stat"],
+  [class*="summary"],
+  [class*="preview"],
+  [class*="detail"],
+  [class*="table-wrap"],
+  [class*="chart-container"],
+  [class*="workspace"],
+  [class*="section"],
+  [class*="list-container"],
+  [class*="content-box"]
+) {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text);
+}
+
+/* Common nested surfaces */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  [class*="inner-card"],
+  [class*="sub-card"],
+  [class*="info-box"],
+  [class*="empty-state"],
+  [class*="table-container"],
+  [class*="chart-panel"]
+) {
+  background-color: var(--surface-soft) !important;
+  border-color: var(--border) !important;
+}
+
+/* Main readable text — avoid forcing semantic badges/buttons */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  h1, h2, h3, h4, h5, h6,
+  p, label, th, td, strong, b
+) {
+  color: var(--text) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  small, time, [class*="subtitle"],
+  [class*="description"], [class*="muted"],
+  [class*="helper"], [class*="caption"]
+) {
+  color: var(--text-secondary) !important;
+}
+
+/* Controls and editable fields */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  input, select, textarea
+) {
+  background: var(--input-bg) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  input, textarea
+)::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+/* Table surfaces */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main table {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main table :is(th, td) {
+  border-color: var(--border) !important;
+}
+
+/* Common white action controls that are not semantic status badges */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  button[class*="refresh"],
+  button[class*="cancel"],
+  button[class*="filter"],
+  button[class*="export"],
+  button[class*="secondary"]
+) {
+  background-color: var(--surface-soft) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* Preserve semantic status colours and branded/gradient hero surfaces. */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main :is(
+  [class*="decision"],
+  [class*="status"],
+  [class*="badge"],
+  [class*="risk-band"],
+  [class*="risk-label"],
+  [class*="error"],
+  [class*="warning"],
+  [class*="success"],
+  [class*="hero"],
+  [class*="gradient"]
+) {
+  background-image: revert-layer;
+}
+
+
+/* ==========================================================
+   DT-UPI PERSONAL WORKSPACE — CONSISTENT DARK THEME SURFACES
+   Payment Intelligence (light theme) is intentionally excluded.
+   ========================================================== */
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main {
+  color: var(--dt-work-text) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main
+:is(.mytx-page, .risk-page, .twin-page, .notification-page) {
+  color: var(--dt-work-text) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main
+:is(.mytx-page, .risk-page, .twin-page, .notification-page)
+:is(.mytx-stat, .mytx-panel, .mytx-detail-section,
+    .risk-stat-card, .risk-panel,
+    .twin-stat-card, .twin-panel,
+    .notification-summary, .notification-stat,
+    .notification-panel, .notification-item) {
+  background: var(--dt-work-surface) !important;
+  color: var(--dt-work-text) !important;
+  border-color: var(--dt-work-border) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main
+:is(.mytx-page, .risk-page, .twin-page, .notification-page)
+:is(h1,h2,h3,h4,p,label,th,td,.mytx-amount,
+    .mytx-transaction strong,.mytx-panel-title,
+    .risk-header h1,.risk-stat-card strong,
+    .twin-header h1,.twin-stat-card strong) {
+  color: var(--dt-work-text) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main
+:is(.mytx-page, .risk-page, .twin-page, .notification-page)
+:is(small,.mytx-date,.mytx-transaction small,
+    .mytx-heading p,.risk-header p,.twin-header p) {
+  color: var(--dt-work-muted) !important;
+}
+
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main
+:is(.mytx-page, .risk-page, .twin-page, .notification-page)
+:is(input,select,textarea) {
+  background: var(--dt-work-raised) !important;
+  color: var(--dt-work-text) !important;
+  border-color: var(--dt-work-border) !important;
+}
+
+/* Transaction Analytics inline white surfaces */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main
+[style*="#ffffff"],
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main
+[style*="#fff"] {
+  background-color: var(--dt-work-surface) !important;
+  border-color: var(--dt-work-border) !important;
+  color: var(--dt-work-text) !important;
+}
+
+/* Preserve semantic fraud-decision and risk indicator colours */
+html:is([data-theme="dark"], [data-project-theme="neural"]) .main
+:is(.mytx-decision,.mytx-risk,.mytx-behaviour-badge,
+    .risk-error,.risk-stat-icon,.mytx-error) {
+  background-image: revert !important;
+}
+
+
+
+/* DT-UPI TRANSACTION ANALYTICS THEME */
+.transaction-analytics-theme {
+  --ta-surface: #ffffff;
+  --ta-soft: #f7f9fc;
+  --ta-border: #e8edf4;
+  --ta-text: #172b46;
+  --ta-text-secondary: #34445b;
+  --ta-muted: #758399;
+}
+
+html[data-theme="dark"] .transaction-analytics-theme {
+  --ta-surface: #182536;
+  --ta-soft: #202f42;
+  --ta-border: #344459;
+  --ta-text: #edf3fb;
+  --ta-text-secondary: #c4d0df;
+  --ta-muted: #a1aec0;
+}
+
+html[data-project-theme="neural"] .transaction-analytics-theme {
+  --ta-surface: #211936;
+  --ta-soft: #2b2043;
+  --ta-border: #403257;
+  --ta-text: #f2eaff;
+  --ta-text-secondary: #d2c4e8;
+  --ta-muted: #b8a9ce;
+}
