@@ -1,14 +1,28 @@
-# AI-Powered Digital Twin for UPI Transaction Intelligence and Fraud Detection.
+<h1 align="center">AI-Powered Digital Twin for UPI Transaction Intelligence and Fraud Detection</h1>
 
 <p align="center">
-
-DT-UPI | Digital Twin for UPI
-
-Simulate. Analyze. Explain. Investigate.
-
-An intelligent full-stack platform for UPI transaction simulation, AI-powered fraud detection, explainable risk analysis, and financial transaction intelligence.
-
+  <b>DT-UPI | Digital Twin for UPI</b><br/>
+  Simulate. Analyze. Explain. Investigate.
 </p>
+
+<p align="center">
+  An intelligent full-stack platform for UPI transaction simulation, AI-powered fraud detection,
+  explainable risk analysis, and financial transaction intelligence.
+</p>
+
+<p align="center">
+  <a href="https://65.1.95.79" target="_blank">
+    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-Visit_DT--UPI-success?style=for-the-badge" alt="Live Demo"/>
+  </a>
+</p>
+
+<p align="center">
+  <b>Live Website:</b> <a href="https://65.1.95.79">https://65.1.95.79</a>
+</p>
+
+> **Note:** DT-UPI is an academic and research-oriented simulation platform. Transactions and fraud detection results are simulated and do not represent real bank or UPI transactions.
+</p>
+
 
 ---
 
