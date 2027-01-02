@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FlaskConical, Activity, Database, Play, RotateCcw,
@@ -8,9 +9,7 @@ import {
 } from "lucide-react";
 import "./ResearchStudio.css";
 
-const API_BASE = (
-  import.meta.env.VITE_API_URL || "http://localhost:8000"
-).replace(/\/$/, "");
+
 
 const researchConcepts = [
   {

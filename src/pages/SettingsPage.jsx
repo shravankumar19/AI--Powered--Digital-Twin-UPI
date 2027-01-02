@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import {useMemo, useState, useEffect} from "react";
 import {
   Settings, Bell, Activity, Palette, Save, RotateCcw,
@@ -18,7 +19,7 @@ const initialSettings = {
   systemAlerts: true,
   modelAlerts: true,
   compactMode: false,
-  appearance: "Fraud Investigation",
+  appearance: "Payment Intelligence",
 };
 
 const allowed = {
@@ -113,7 +114,7 @@ export default function SettingsPage() {
   const refreshHealth = async () => {
     setHealth((previous) => ({ ...previous, loading: true, error: "" }));
 
-    const base = "http://localhost:8000";
+    const base = API_BASE;
     const request = async (path) => {
       const response = await fetch(`${base}${path}`, {
         method: "GET",

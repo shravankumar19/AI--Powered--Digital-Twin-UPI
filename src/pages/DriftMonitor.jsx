@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, AlertTriangle, ArrowRight, BrainCircuit,
@@ -6,9 +7,7 @@ import {
 } from "lucide-react";
 import "./DriftMonitor.css";
 
-const API_BASE = (
-  import.meta.env.VITE_API_URL || "http://localhost:8000"
-).replace(/\/$/, "");
+
 
 async function apiRequest(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {

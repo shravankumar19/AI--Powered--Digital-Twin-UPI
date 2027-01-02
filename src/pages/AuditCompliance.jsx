@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, ShieldCheck, ClipboardCheck, RefreshCw, Search,
@@ -6,7 +7,7 @@ import {
 } from "lucide-react";
 import "./AuditCompliance.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 
 async function api(path, options = {}) {
   const response = await fetch(`${API}${path}`, {

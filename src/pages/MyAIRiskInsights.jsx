@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
@@ -35,7 +36,7 @@ import {
 
 import "./MyAIRiskInsights.css";
 
-const API = "http://localhost:8000";
+
 
 const COLORS = {
   APPROVE: "#16a477",

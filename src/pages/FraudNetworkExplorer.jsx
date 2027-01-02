@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, AlertTriangle, ArrowRight, Building2, ChevronRight,
@@ -6,7 +7,7 @@ import {
 } from "lucide-react";
 import "./FraudNetworkExplorer.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 
 const number = value => Number(value || 0);
 const money = value => "₹" + number(value).toLocaleString("en-IN", {

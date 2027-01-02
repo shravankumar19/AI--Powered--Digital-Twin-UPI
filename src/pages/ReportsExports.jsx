@@ -1,3 +1,4 @@
+import { API_BASE as API_URL } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Download, FileSpreadsheet, RefreshCw, Search,
@@ -5,7 +6,7 @@ import {
 } from "lucide-react";
 import "./ReportsExports.css";
 
-const API_URL = "http://localhost:8000";
+
 
 function csvCell(value) {
   const text = value === null || value === undefined ? "" : String(value);

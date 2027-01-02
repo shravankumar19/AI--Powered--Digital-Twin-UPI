@@ -77,7 +77,7 @@ CATEGORY_HINTS = {
     },
     "Authentication and Profile": {
         "login", "signin", "password", "signup", "register",
-        "google", "email", "otp", "profile"
+        "email", "otp", "profile"
     },
     "Security and Privacy": {
         "security", "privacy", "safe", "data", "protect"
@@ -129,10 +129,6 @@ INTENT_RULES = [
     ),
     (
         ("reset password", "forgot password", "password recovery"),
-        "Authentication and Profile"
-    ),
-    (
-        ("google login", "google sign in", "google authentication"),
         "Authentication and Profile"
     ),
     (

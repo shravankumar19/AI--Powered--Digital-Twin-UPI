@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, ArrowDownRight, ArrowUpRight, BrainCircuit,
@@ -8,7 +9,7 @@ import {
 } from "lucide-react";
 import "./SimulationDashboard.css";
 
-const API = "http://localhost:8000";
+
 
 const money = value => "₹" + Number(value || 0).toLocaleString("en-IN", {
   maximumFractionDigits: 2

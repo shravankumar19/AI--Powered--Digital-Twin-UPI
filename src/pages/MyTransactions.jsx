@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   RefreshCw, Search, Activity, CheckCircle2, Clock,
@@ -8,7 +9,7 @@ import {
 } from "lucide-react";
 import "./MyTransactions.css";
 
-const API_BASE = "http://localhost:8000";
+
 
 export default function MyTransactions() {
   const [transactions, setTransactions] = useState([]);

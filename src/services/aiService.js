@@ -1,5 +1,6 @@
+import { API_BASE as API_URL } from "../config/api.js";
 
-const API_URL = "http://localhost:8000";
+
 
 export async function simulateTransaction(transaction) {
   const response = await fetch(

@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   BrainCircuit, ShieldCheck, Activity, Target, AlertTriangle, Cpu,
@@ -7,7 +8,7 @@ import {
 } from "lucide-react";
 import "./AIIntelligence.css";
 
-const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
+
 
 const researchModules = [
   {

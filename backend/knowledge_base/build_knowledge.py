@@ -62,7 +62,6 @@ CATEGORIES = {
         ("How do I log out?", "Use the logout action. POST /auth/logout records a logout audit event when possible and clears the session."),
         ("Does DT-UPI support email verification?", "The backend exposes email verification and OTP resend routes. Their availability in the interface depends on the frontend flow."),
         ("Can I reset my password?", "The backend exposes forgot-password and reset-password routes. Use the password recovery flow in the authentication interface."),
-        ("Is Google sign-in real?", "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity."),
         ("What roles exist in DT-UPI?", "The database defines admin, fraud_analyst and simulation_user roles."),
         ("Can a simulation user access admin risk settings?", "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst."),
         ("Why did my session expire?", "The backend checks the signed-in session and can reject a session that has expired or belongs to a disabled account. Sign in again."),

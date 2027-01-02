@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import { useEffect, useState } from "react";
 import {
   ShieldCheck, RefreshCw, Save, LockKeyhole,
@@ -5,7 +6,7 @@ import {
 } from "lucide-react";
 import "./RiskRules.css";
 
-const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
+
 
 
 
