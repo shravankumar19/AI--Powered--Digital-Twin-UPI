@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 import HelpSupport from "./HelpSupport.jsx";
 import "./MyDigitalTwinPremium.css";
 import "./SecurityCentre.css";
@@ -12,9 +13,10 @@ import {
   CheckCircle2, Clock, AlertTriangle, Sparkles,
   Wallet, Fingerprint, ChevronRight, Mail, Info} from "lucide-react";
 
-const API = "http://localhost:8000";
 
-export default function PersonalWorkspacePages({ page }) {
+
+export default function PersonalWorkspacePages({ page, user }) {
+  const preferencesStorageKey = `dtupi-account-settings:${user?.id ?? "unknown"}`;
   const [transactions, setTransactions] = useState([]);
   const [personalTransfers, setPersonalTransfers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,11 +33,21 @@ export default function PersonalWorkspacePages({ page }) {
   const [securityRefreshing, setSecurityRefreshing] = useState(false);
   const [securityPreferences, setSecurityPreferences] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("dtupi-account-settings") || "{}");
+      return JSON.parse(localStorage.getItem(preferencesStorageKey) || "{}");
     } catch {
       return {};
     }
   });
+
+  useEffect(() => {
+    try {
+      setSecurityPreferences(
+        JSON.parse(localStorage.getItem(preferencesStorageKey) || "{}")
+      );
+    } catch {
+      setSecurityPreferences({});
+    }
+  }, [preferencesStorageKey]);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -184,7 +196,7 @@ export default function PersonalWorkspacePages({ page }) {
 
       try {
         setSecurityPreferences(
-          JSON.parse(localStorage.getItem("dtupi-account-settings") || "{}")
+          JSON.parse(localStorage.getItem(preferencesStorageKey) || "{}")
         );
       } catch {
         setSecurityPreferences({});
@@ -706,7 +718,7 @@ export default function PersonalWorkspacePages({ page }) {
                     onClick={() => {
                       const next = { ...preferences, [key]: !enabled };
                       try {
-                        localStorage.setItem("dtupi-account-settings", JSON.stringify(next));
+                        localStorage.setItem(preferencesStorageKey, JSON.stringify(next));
                         setSecurityPreferences(next);
                       } catch {
                         setSecurityError("Could not save this browser preference.");

@@ -10127,246 +10127,6 @@
   {
     "id": "DTUPI-0761",
     "category": "Authentication and Profile",
-    "question": "Is Google sign-in real?",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0762",
-    "category": "Authentication and Profile",
-    "question": "Can you explain: is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0763",
-    "category": "Authentication and Profile",
-    "question": "Please help me understand is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0764",
-    "category": "Authentication and Profile",
-    "question": "I want to know is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0765",
-    "category": "Authentication and Profile",
-    "question": "Tell me about is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0766",
-    "category": "Authentication and Profile",
-    "question": "I have a question: is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0767",
-    "category": "Authentication and Profile",
-    "question": "How does this work: is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0768",
-    "category": "Authentication and Profile",
-    "question": "Help me with is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0769",
-    "category": "Authentication and Profile",
-    "question": "What should I know about is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0770",
-    "category": "Authentication and Profile",
-    "question": "I am confused about is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0771",
-    "category": "Authentication and Profile",
-    "question": "Give me information about is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0772",
-    "category": "Authentication and Profile",
-    "question": "Could you clarify is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0773",
-    "category": "Authentication and Profile",
-    "question": "Explain this in DT-UPI: is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0774",
-    "category": "Authentication and Profile",
-    "question": "Where can I find information about is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0775",
-    "category": "Authentication and Profile",
-    "question": "I need help regarding is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0776",
-    "category": "Authentication and Profile",
-    "question": "What happens with is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0777",
-    "category": "Authentication and Profile",
-    "question": "Can you guide me on is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0778",
-    "category": "Authentication and Profile",
-    "question": "I have doubts about is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0779",
-    "category": "Authentication and Profile",
-    "question": "Please describe is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0780",
-    "category": "Authentication and Profile",
-    "question": "How can I understand is google sign-in real",
-    "answer": "The current /auth/google/demo endpoint is a local-only demonstration. It does not contact Google or verify a Google identity.",
-    "keywords": [
-      "google",
-      "real",
-      "sign-in"
-    ],
-    "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "id": "DTUPI-0781",
-    "category": "Authentication and Profile",
     "question": "What roles exist in DT-UPI?",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
     "keywords": [
@@ -10378,7 +10138,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0782",
+    "id": "DTUPI-0762",
     "category": "Authentication and Profile",
     "question": "Can you explain: what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10391,7 +10151,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0783",
+    "id": "DTUPI-0763",
     "category": "Authentication and Profile",
     "question": "Please help me understand what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10404,7 +10164,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0784",
+    "id": "DTUPI-0764",
     "category": "Authentication and Profile",
     "question": "I want to know what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10417,7 +10177,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0785",
+    "id": "DTUPI-0765",
     "category": "Authentication and Profile",
     "question": "Tell me about what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10430,7 +10190,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0786",
+    "id": "DTUPI-0766",
     "category": "Authentication and Profile",
     "question": "I have a question: what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10443,7 +10203,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0787",
+    "id": "DTUPI-0767",
     "category": "Authentication and Profile",
     "question": "How does this work: what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10456,7 +10216,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0788",
+    "id": "DTUPI-0768",
     "category": "Authentication and Profile",
     "question": "Help me with what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10469,7 +10229,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0789",
+    "id": "DTUPI-0769",
     "category": "Authentication and Profile",
     "question": "What should I know about what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10482,7 +10242,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0790",
+    "id": "DTUPI-0770",
     "category": "Authentication and Profile",
     "question": "I am confused about what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10495,7 +10255,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0791",
+    "id": "DTUPI-0771",
     "category": "Authentication and Profile",
     "question": "Give me information about what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10508,7 +10268,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0792",
+    "id": "DTUPI-0772",
     "category": "Authentication and Profile",
     "question": "Could you clarify what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10521,7 +10281,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0793",
+    "id": "DTUPI-0773",
     "category": "Authentication and Profile",
     "question": "Explain this in DT-UPI: what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10534,7 +10294,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0794",
+    "id": "DTUPI-0774",
     "category": "Authentication and Profile",
     "question": "Where can I find information about what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10547,7 +10307,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0795",
+    "id": "DTUPI-0775",
     "category": "Authentication and Profile",
     "question": "I need help regarding what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10560,7 +10320,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0796",
+    "id": "DTUPI-0776",
     "category": "Authentication and Profile",
     "question": "What happens with what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10573,7 +10333,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0797",
+    "id": "DTUPI-0777",
     "category": "Authentication and Profile",
     "question": "Can you guide me on what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10586,7 +10346,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0798",
+    "id": "DTUPI-0778",
     "category": "Authentication and Profile",
     "question": "I have doubts about what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10599,7 +10359,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0799",
+    "id": "DTUPI-0779",
     "category": "Authentication and Profile",
     "question": "Please describe what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10612,7 +10372,7 @@
     "status": "verified_from_backend_or_project_scope"
   },
   {
-    "id": "DTUPI-0800",
+    "id": "DTUPI-0780",
     "category": "Authentication and Profile",
     "question": "How can I understand what roles exist in dt-upi",
     "answer": "The database defines admin, fraud_analyst and simulation_user roles.",
@@ -10621,6 +10381,326 @@
       "exist",
       "roles",
       "what"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0781",
+    "category": "Authentication and Profile",
+    "question": "Can a simulation user access admin risk settings?",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0782",
+    "category": "Authentication and Profile",
+    "question": "Can you explain: can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0783",
+    "category": "Authentication and Profile",
+    "question": "Please help me understand can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0784",
+    "category": "Authentication and Profile",
+    "question": "I want to know can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0785",
+    "category": "Authentication and Profile",
+    "question": "Tell me about can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0786",
+    "category": "Authentication and Profile",
+    "question": "I have a question: can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0787",
+    "category": "Authentication and Profile",
+    "question": "How does this work: can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0788",
+    "category": "Authentication and Profile",
+    "question": "Help me with can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0789",
+    "category": "Authentication and Profile",
+    "question": "What should I know about can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0790",
+    "category": "Authentication and Profile",
+    "question": "I am confused about can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0791",
+    "category": "Authentication and Profile",
+    "question": "Give me information about can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0792",
+    "category": "Authentication and Profile",
+    "question": "Could you clarify can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0793",
+    "category": "Authentication and Profile",
+    "question": "Explain this in DT-UPI: can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0794",
+    "category": "Authentication and Profile",
+    "question": "Where can I find information about can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0795",
+    "category": "Authentication and Profile",
+    "question": "I need help regarding can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0796",
+    "category": "Authentication and Profile",
+    "question": "What happens with can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0797",
+    "category": "Authentication and Profile",
+    "question": "Can you guide me on can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0798",
+    "category": "Authentication and Profile",
+    "question": "I have doubts about can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0799",
+    "category": "Authentication and Profile",
+    "question": "Please describe can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
+    ],
+    "status": "verified_from_backend_or_project_scope"
+  },
+  {
+    "id": "DTUPI-0800",
+    "category": "Authentication and Profile",
+    "question": "How can I understand can a simulation user access admin risk settings",
+    "answer": "No. Updating risk rules requires the admin role. Reading risk rules and inspecting model trees requires admin or fraud_analyst.",
+    "keywords": [
+      "access",
+      "admin",
+      "can",
+      "risk",
+      "settings",
+      "simulation",
+      "user"
     ],
     "status": "verified_from_backend_or_project_scope"
   },
@@ -13383,72 +13463,5 @@
       "what"
     ],
     "status": "verified_from_backend_or_project_scope"
-  },
-  {
-    "category": "Transactions and History",
-    "question": "How can I see my previous payments?",
-    "answer": "Open My Transactions to view transactions associated with your signed-in account. Only transactions created under that account appear in your personal history.",
-    "keywords": [
-      "previous payments",
-      "past payments",
-      "payment history",
-      "my transactions",
-      "records"
-    ],
-    "id": "DTUPI-1001",
-    "status": "project_specific_answer"
-  },
-  {
-    "category": "Transactions and History",
-    "question": "How can I view all my previous transactions?",
-    "answer": "Open My Transactions to view transactions associated with your signed-in account. Only transactions created under that account appear in your personal history.",
-    "keywords": [
-      "view transactions",
-      "past transactions",
-      "transaction records",
-      "history"
-    ],
-    "id": "DTUPI-1002",
-    "status": "project_specific_answer"
-  },
-  {
-    "category": "Transactions and History",
-    "question": "Why was my transaction blocked?",
-    "answer": "A BLOCK decision means the model's fraud probability reached or exceeded the configured block threshold. Open the transaction details and review its risk score and explanation. This is a simulated decision, not a real bank rejection.",
-    "keywords": [
-      "blocked transaction",
-      "why blocked",
-      "block decision",
-      "fraud probability",
-      "block threshold"
-    ],
-    "id": "DTUPI-1003",
-    "status": "project_specific_answer"
-  },
-  {
-    "category": "Transactions and History",
-    "question": "Why was my UPI payment rejected?",
-    "answer": "DT-UPI may show BLOCK when the model's fraud probability reaches or exceeds the configured block threshold. This is a research simulation decision, not a rejection by a real bank or UPI network.",
-    "keywords": [
-      "payment rejected",
-      "upi rejected",
-      "transaction blocked",
-      "block threshold"
-    ],
-    "id": "DTUPI-1004",
-    "status": "project_specific_answer"
-  },
-  {
-    "category": "Notifications",
-    "question": "Why am I not receiving notifications?",
-    "answer": "Open Notification Centre and check whether you are signed in to the expected account. Notifications are stored for individual users. REVIEW and BLOCK simulation decisions can generate alerts for the transaction creator and admin or fraud analyst users.",
-    "keywords": [
-      "missing notifications",
-      "alerts not received",
-      "notification problem",
-      "no alerts"
-    ],
-    "id": "DTUPI-1005",
-    "status": "project_specific_answer"
   }
 ]

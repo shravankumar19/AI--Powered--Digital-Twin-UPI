@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 import { useCallback, useEffect, useState } from "react";
 import {
   Activity, AlertTriangle, Clock3, Database, Radar,
@@ -5,7 +6,7 @@ import {
 } from "lucide-react";
 import "./UPIFraudCampaignIntelligence.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 
 const number = value => Number(value || 0).toLocaleString("en-IN");
 

@@ -1,3 +1,4 @@
+import { API_BASE as API_URL } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, AlertTriangle, CheckCircle2, Clock3,
@@ -9,7 +10,7 @@ import {
 } from "recharts";
 import "./CaseAnalytics.css";
 
-const API_URL = "http://localhost:8000";
+
 const COLORS = ["#2563eb", "#e59a24", "#16a36a", "#dc5353"];
 
 function Metric({ title, value, icon: Icon, tone, detail }) {

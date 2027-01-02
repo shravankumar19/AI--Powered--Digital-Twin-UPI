@@ -1,8 +1,9 @@
+import { API_BASE as API_URL } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Activity, RefreshCw, Search, ShieldCheck, Clock3 } from "lucide-react";
 import "./AuditLog.css";
 
-const API_URL = "http://localhost:8000";
+
 
 function getReadableDetails(details) {
   if (details === null || details === undefined || details === "") return [];

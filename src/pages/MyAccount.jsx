@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 import { useCallback, useEffect, useState } from "react";
 import {
   Wallet, Landmark, CreditCard, UserRound, AtSign,
@@ -7,7 +8,7 @@ import {
   Plus, Minus, ArrowLeftRight, Sparkles
 } from "lucide-react";
 
-const API = "http://localhost:8000";
+
 
 const banks = [
   { id: "BANK-001", name: "Virtual Bank Alpha" },

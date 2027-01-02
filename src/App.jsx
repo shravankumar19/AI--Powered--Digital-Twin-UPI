@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "./config/api.js";
 import { Activity, ArrowUpRight, BrainCircuit, RefreshCw, ShieldCheck, Wallet, Sparkles, Send } from "lucide-react";
 import "./pages/PersonalDashboard.css";
 
@@ -47,7 +48,7 @@ import { NotificationProvider } from "./NotificationContext.jsx";
 
 import "./App.css";
 
-const API_BASE = "http://localhost:8000";
+
 
 // Application pages
 const pages = {
@@ -145,7 +146,7 @@ function PersonalWorkspace({ user }) {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("http://localhost:8000/my/transactions", {
+      const response = await fetch(`${API_BASE}/my/transactions`, {
         credentials: "include",
         headers: { Accept: "application/json" },
       });
@@ -343,7 +344,7 @@ function SimulationUserPage({ page, user, onUserUpdated }) {
     case "My Digital Twin":
     case "Security & Privacy":
     case "Help & Support":
-      return <PersonalWorkspacePages page={page} />;
+      return <PersonalWorkspacePages page={page} user={user} />;
 
     case "Notification Centre":
       return <NotificationCentre />;
@@ -355,7 +356,7 @@ function SimulationUserPage({ page, user, onUserUpdated }) {
       return <MyAccount user={user} />;
 
     case "Account Settings":
-      return <AccountSettings />;
+      return <AccountSettings user={user} />;
 
     default:
       return <PersonalWorkspace user={user} />;
@@ -374,7 +375,7 @@ function App() {
     try {
       const saved = JSON.parse(localStorage.getItem("dtupi-account-settings") || "{}").appearance;
       return ["Payment Intelligence", "Fraud Investigation", "Neural Analytics"].includes(saved)
-        ? saved : "Fraud Investigation";
+        ? saved : "Payment Intelligence";
     } catch {
       return "Fraud Investigation";
     }
@@ -395,6 +396,34 @@ function App() {
     window.addEventListener("dtupi:theme-change", syncTheme);
     return () => window.removeEventListener("dtupi:theme-change", syncTheme);
   }, [appTheme]);
+
+  // Simulation users have independent appearance preferences.
+  useEffect(() => {
+    const allowed = ["Payment Intelligence", "Fraud Investigation", "Neural Analytics"];
+
+    if (currentUser?.role === "simulation_user" && currentUser.id != null) {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem(`dtupi-account-settings:${currentUser.id}`) || "{}"
+        ).appearance;
+        setAppTheme(allowed.includes(saved) ? saved : "Payment Intelligence");
+      } catch {
+        setAppTheme("Payment Intelligence");
+      }
+      return;
+    }
+
+    if (!currentUser && !checkingSession) {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem("dtupi-account-settings") || "{}"
+        ).appearance;
+        setAppTheme(allowed.includes(saved) ? saved : "Payment Intelligence");
+      } catch {
+        setAppTheme("Payment Intelligence");
+      }
+    }
+  }, [currentUser?.id, currentUser?.role, checkingSession]);
 
   useEffect(() => {
     const navigate = (event) => {

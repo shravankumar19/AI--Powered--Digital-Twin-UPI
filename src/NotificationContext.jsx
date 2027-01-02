@@ -1,3 +1,4 @@
+import { API_BASE as API_URL } from "./config/api.js";
 
 import {
   createContext,
@@ -11,7 +12,7 @@ import {
 
 const NotificationContext = createContext(null);
 
-const API_URL = "http://localhost:8000";
+
 
 function formatTime(value) {
   if (!value) return "Just now";

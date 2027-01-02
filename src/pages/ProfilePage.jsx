@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 import { useEffect, useState } from "react";
 import {
   UserRound, Mail, ShieldCheck, CalendarDays, Pencil,
@@ -6,7 +7,7 @@ import {
 } from "lucide-react";
 import "./ProfilePage.css";
 
-const API = "http://localhost:8000";
+
 
 const roleNames = {
   simulation_user: "Simulation User",

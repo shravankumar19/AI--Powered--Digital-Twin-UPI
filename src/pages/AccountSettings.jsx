@@ -64,9 +64,9 @@ const privacyOptions = [
   ["analyticsConsent", "Personal analytics", "Show insights based on your own transaction history."],
 ];
 
-function readSettings() {
+function readSettings(storageKey) {
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
     if (!stored || typeof stored !== "object" || Array.isArray(stored)) {
       return { ...defaults };
     }
@@ -122,10 +122,18 @@ function SettingSwitch({ settingKey, title, description, value, onChange }) {
   );
 }
 
-export default function AccountSettings() {
-  const [settings, setSettings] = useState(readSettings);
-  const [savedSettings, setSavedSettings] = useState(readSettings);
+export default function AccountSettings({ user }) {
+  const storageKey = `${STORAGE_KEY}:${user?.id ?? "unknown"}`;
+  const [settings, setSettings] = useState(() => readSettings(storageKey));
+  const [savedSettings, setSavedSettings] = useState(() => readSettings(storageKey));
   const [toast, setToast] = useState("");
+
+  useEffect(() => {
+    const next = readSettings(storageKey);
+    setSettings(next);
+    setSavedSettings(next);
+    setToast("");
+  }, [storageKey]);
 
   const dirty = useMemo(
     () => !sameSettings(settings, savedSettings),
@@ -145,7 +153,7 @@ export default function AccountSettings() {
 
   const save = () => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      localStorage.setItem(storageKey, JSON.stringify(settings));
       setSavedSettings({ ...settings });
       window.dispatchEvent(
         new CustomEvent("dtupi:theme-change", { detail: settings.appearance })

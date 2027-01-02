@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import { useState } from "react";
 import {
   Search, MessageCircle, Send, ShieldAlert,
@@ -58,7 +59,7 @@ export default function AnalystHelpSupport() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8000/support/assistant", {
+      const response = await fetch(`${API_BASE}/support/assistant`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

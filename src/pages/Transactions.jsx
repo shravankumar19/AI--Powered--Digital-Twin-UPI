@@ -1,3 +1,4 @@
+import { API_BASE as API_URL } from "../config/api.js";
 
 import { useEffect, useMemo, useState } from "react";
 
@@ -24,7 +25,7 @@ import {
 
 import "./Transactions.css";
 
-const API_URL = "http://localhost:8000";
+
 
 export default function Transactions() {
   const [transactions, setTransactions] = useState([]);

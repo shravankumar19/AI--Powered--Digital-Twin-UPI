@@ -31,6 +31,7 @@ from pwdlib import PasswordHash
 from sklearn.preprocessing import OneHotEncoder
 from starlette.middleware.sessions import SessionMiddleware
 
+
 from backend.database import (
     DB_PATH,
     create_notification,
@@ -161,7 +162,7 @@ app.add_middleware(
     session_cookie="dt_upi_session",
     max_age=60 * 60 * 8,
     same_site="lax",
-    https_only=False,
+    https_only=True,
 )
 
 password_hash = PasswordHash.recommended()
@@ -294,11 +295,6 @@ class ResetPasswordRequest(BaseModel):
     otp: str = Field(min_length=6, max_length=6)
     new_password: str = Field(min_length=8, max_length=128)
     confirm_password: str = Field(min_length=8, max_length=128)
-
-
-class GoogleDemoRequest(BaseModel):
-    full_name: str = Field(min_length=2, max_length=60)
-    email: str = Field(min_length=6, max_length=254)
 
 
 class RoleUpdateRequest(BaseModel):
@@ -862,8 +858,6 @@ def support_assistant(
          "Open Notification Centre to review alerts for your account. Some alerts may be generated when a simulated transaction is reviewed or blocked."),
         (("login", "sign in", "signin", "session", "password"),
          "Check your email and password, then sign in again. Sessions can expire after inactivity. Never share your password or OTP with anyone."),
-        (("google", "google sign"),
-         "Use the Google sign-in option on the authentication page if it is enabled. Public sign-ins should receive the simulation_user role."),
         (("digital twin", "twin"),
          "My Digital Twin presents behaviour and transaction insights derived from your activity in this research simulation."),
         (("privacy", "security", "safe", "otp"),
@@ -1141,67 +1135,6 @@ def logout_user(request: Request):
         "status": "success",
         "message": "Logged out successfully.",
     }
-
-
-@app.post("/auth/google/demo")
-def google_login_demo(data: GoogleDemoRequest, request: Request):
-    """
-    Local-only demonstration of the Google sign-in user experience.
-
-    This endpoint does NOT contact Google and does NOT verify a Google
-    identity. Never expose or enable it in a deployed environment.
-    """
-    client_host = request.client.host if request.client else None
-
-    if client_host not in ("127.0.0.1", "::1"):
-        raise HTTPException(
-            status_code=403,
-            detail="This demonstration is available only on the local machine.",
-        )
-
-    full_name = data.full_name.strip()
-    email = data.email.strip().lower()
-
-    if not re.fullmatch(r"[A-Za-z][A-Za-z.'-]{1,59}", full_name):
-        raise HTTPException(
-            status_code=400,
-            detail="Enter a valid name.",
-        )
-
-    if not validate_email(email):
-        raise HTTPException(
-            status_code=400,
-            detail="Enter a valid email address.",
-        )
-
-    if get_user_by_email(email):
-        raise HTTPException(
-            status_code=409,
-            detail="This email already has an account. Use the normal login.",
-        )
-
-    # The random password is not given to the user. It prevents this
-    # demo-created account from being logged into using a known password.
-    unusable_password_hash = password_hash.hash(secrets.token_urlsafe(48))
-
-    try:
-        user = create_user(full_name, email, unusable_password_hash)
-    except sqlite3.IntegrityError:
-        raise HTTPException(
-            status_code=409,
-            detail="An account with this email already exists.",
-        )
-
-    request.session.clear()
-    request.session["user_id"] = user["id"]
-
-    return {
-        "status": "success",
-        "message": "Local Google sign-in demo completed. Google identity was not verified.",
-        "demo_only": True,
-        "user": user,
-    }
-
 
 
 # RISK RULES

@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import { useMemo, useState } from "react";
 import {
   Search, Mail, BookOpen, ShieldCheck, ChevronDown, LifeBuoy,
@@ -186,7 +187,7 @@ export default function HelpSupport() {
     setSending(true);
 
     try {
-      const response = await fetch("http://localhost:8000/support/contact", {
+      const response = await fetch(`${API_BASE}/support/contact`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json", Accept: "application/json" },

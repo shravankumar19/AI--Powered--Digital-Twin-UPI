@@ -1,3 +1,4 @@
+import { API_BASE as API } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, AlertOctagon, AlertTriangle, ArrowDownUp, ArrowRight,
@@ -7,7 +8,7 @@ import {
 } from "lucide-react";
 import "./AlertTriageCentre.css";
 
-const API = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
+
 
 function asNumber(value) {
   const n = Number(value);

@@ -1,3 +1,4 @@
+import { API_BASE as API_URL } from "../config/api.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   BrainCircuit, Plus, Search, Box, Code2, FlaskConical, Rocket,
@@ -7,7 +8,7 @@ import {
 } from "lucide-react";
 import "./ModelRegistry.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 
 const statusOptions = ["Development", "Testing", "Production", "Archived"];
 const typeOptions = [

@@ -1,3 +1,4 @@
+import { API_BASE as API_URL } from "../config/api.js";
 
 import { useEffect, useState } from "react";
 import {
@@ -15,7 +16,7 @@ import {
 
 import "./Investigations.css";
 
-const API_URL = "http://localhost:8000";
+
 
 function formatAmount(value) {
   if (value === null || value === undefined) {

@@ -1,3 +1,4 @@
+import { API_BASE as API_URL } from "../config/api.js";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
@@ -20,7 +21,7 @@ import {
 } from "lucide-react";
 import "./UserManagement.css";
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
+
 
 const ROLE_LABELS = {
   admin: "Admin",

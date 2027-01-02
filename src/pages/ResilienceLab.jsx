@@ -1,3 +1,4 @@
+import { API_BASE as API_BASE } from "../config/api.js";
 import { useCallback, useEffect, useState } from "react";
 import {
   Activity, Server, Wifi, ShieldCheck, Play, RotateCcw,
@@ -7,9 +8,7 @@ import {
 } from "lucide-react";
 import "./ResilienceLab.css";
 
-const API_BASE = (
-  import.meta.env.VITE_API_URL || "http://localhost:8000"
-).replace(/\/$/, "");
+
 
 const scenarios = [
   {

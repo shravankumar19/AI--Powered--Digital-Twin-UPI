@@ -1,3 +1,4 @@
+import { API_BASE as API_URL } from "../config/api.js";
 
 import { useEffect, useMemo, useState, useCallback } from "react";
 import {
@@ -9,7 +10,7 @@ import {
 import "./DigitalTwin.css";
 import ModelIntelligence from "./ModelIntelligence";
 
-const API_URL = "http://localhost:8000";
+
 const MAX_VISIBLE_EDGES = 12;
 
 const normalizeSearch = value =>
